@@ -20,7 +20,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from approaches.base import Approach, Calls, Final, ToolOutput
+from approaches.base import Approach, Calls, Final, PolicyError, ToolOutput
 from common import tokens
 from config import MAX_ROUNDS, MAX_TOKENS, MODEL, cost_usd
 from evals.grade import grade
@@ -133,7 +133,11 @@ def run_question(approach: Approach, q: dict[str, Any], driver: Any, max_rounds:
 
     for n in range(1, max_rounds + 1):
         ctx = _breakdown(ledger)
-        turn = driver.next_turn(system, tools, messages)
+        try:
+            turn = driver.next_turn(system, tools, messages)
+        except PolicyError as e:  # the trajectory hit a tool error: FAIL this question, keep the run going
+            error = str(e)
+            break
         messages.append({"role": "assistant", "content": turn.blocks})
         out_parts = [p for p in (_block_text(b) for b in turn.blocks) if p]
         if turn.usage:  # live: the API's own numbers

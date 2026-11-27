@@ -20,10 +20,10 @@ from typing import Any
 
 import yaml
 
-from approaches.base import Approach, Calls, Final, ToolOutput
+from approaches.base import Approach, Calls, Final, ToolOutput, tool_json
 from approaches.mcp_tools.harness import audit_lines
 from common import sandbox, tokens
-from config import ROOT, RUNS, TOOL_TIMEOUT_S
+from config import ROOT, RUNS, TOOL_TIMEOUT_S, run_tag
 from tasks.compose import compose
 
 SKILLS = ROOT / "skills"
@@ -58,7 +58,8 @@ class SkillApproach(Approach):
         super().__init__(name="skill", label="B. Agent Skill")
         self.skills = {d.name: frontmatter(d / "SKILL.md") for d in sorted(SKILLS.iterdir()) if (d / "SKILL.md").exists()}
         RUNS.mkdir(exist_ok=True)
-        self.audit_path, self.io_path = RUNS / "audit-skill.jsonl", RUNS / "io-skill.jsonl"
+        tag = run_tag()
+        self.audit_path, self.io_path = RUNS / f"audit-skill-{tag}.jsonl", RUNS / f"io-skill-{tag}.jsonl"
 
     def _base(self) -> str:
         return ("You answer questions about a CNC plant. You have Agent Skills: folders of instructions and scripts. "
@@ -128,7 +129,7 @@ class SkillApproach(Approach):
         if asks_meaning:  # SKILL.md step 3: load the reference only when a definition is asked for
             calls.append(("read_file", {"path": "skills/factory-analyst/references/definitions.md"}))
         out = yield Calls(calls)
-        facts = json.loads(out[0].text)
+        facts = tool_json(out[0])
         yield Final(compose(task, q["lang"], facts))
 
 

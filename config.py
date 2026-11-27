@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
+import os
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RUNS = ROOT / "runs"          # audit logs and sandbox I/O logs (gitignored)
 REPORT = ROOT / "report"
+
+
+def run_tag() -> str:
+    """Unique per harness instance (pid + timestamp), so concurrent runs never share log or scratch files."""
+    return f"{os.getpid()}-{time.strftime('%Y%m%d-%H%M%S')}-{time.perf_counter_ns() % 1_000_000:06d}"
 
 MODEL = "claude-opus-5-5"
 MAX_TOKENS = 16000            # per request; adaptive thinking shares this budget

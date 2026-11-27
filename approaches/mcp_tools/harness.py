@@ -8,12 +8,11 @@ full JSON result goes back into the context.
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
-from approaches.base import Approach, Calls, Final, ToolOutput
+from approaches.base import Approach, Calls, Final, ToolOutput, tool_json
 from common.factory import api_tools, build, call_text
-from config import RUNS
+from config import RUNS, run_tag
 from factory_mcp.server import INSTRUCTIONS
 from tasks.compose import compose
 from tasks.family import FACTORS
@@ -29,7 +28,7 @@ def audit_lines(path) -> int:
 class McpTools(Approach):
     def __init__(self):
         super().__init__(name="mcp_tools", label="A. MCP tools")
-        self.audit_path = RUNS / "audit-mcp_tools.jsonl"
+        self.audit_path = RUNS / f"audit-mcp_tools-{run_tag()}.jsonl"
         RUNS.mkdir(exist_ok=True)
         self.server, self.audit = build(self.audit_path)
         self._tools = api_tools(self.server)
@@ -59,7 +58,7 @@ class McpTools(Approach):
     # ---------------------------------------------------------------- reference trajectories
     def reference_policy(self, q: dict[str, Any]):
         p, task = q["params"], q["task"]
-        j = lambda o: json.loads(o.text)  # noqa: E731
+        j = tool_json
         if task == "top_downtime":
             out = yield Calls([("search_records", {"query": "CNC-", "table": "machines", "limit": 20})])
             line_of = {r["machine_id"]: r["line"] for r in j(out[0])["rows"]}

@@ -6,3 +6,4 @@ runs/
 report/.token_cache.json
 approaches/code_exec/workspace/.scratch/
 .env
+report/dbg-scratch.json

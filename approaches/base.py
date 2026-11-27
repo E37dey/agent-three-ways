@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from typing import Any, Generator
 
@@ -29,6 +30,22 @@ class ToolOutput:
     is_error: bool = False
     kind: str = "mcp_result"      # one of CATEGORIES
     path: str | None = None       # file that was loaded, for the "what stayed out" accounting
+
+
+class PolicyError(Exception):
+    """A reference trajectory cannot continue (a tool failed or printed something unusable).
+
+    The runner records it as a FAIL for that question and moves on to the next one."""
+
+
+def tool_json(out: ToolOutput) -> Any:
+    """Parse a tool result the reference policy needs, or raise PolicyError instead of crashing the run."""
+    if out.is_error:
+        raise PolicyError(f"tool error: {out.text.strip()[:300]}")
+    try:
+        return json.loads(out.text)
+    except ValueError as e:
+        raise PolicyError(f"tool output is not JSON ({e}): {out.text.strip()[:300]}") from None
 
 
 @dataclass

@@ -13,16 +13,15 @@ E2B, or Anthropic's server-side code execution tool.
 
 from __future__ import annotations
 
-import json
 import textwrap
 from pathlib import Path
 from typing import Any
 
-from approaches.base import Approach, Calls, Final, ToolOutput
+from approaches.base import Approach, Calls, Final, ToolOutput, tool_json
 from approaches.mcp_tools.harness import audit_lines
 from approaches.skill.harness import offcontext_report
 from common import sandbox
-from config import RUNS, TOOL_TIMEOUT_S
+from config import RUNS, TOOL_TIMEOUT_S, run_tag
 from tasks.compose import compose
 
 WORKSPACE = Path(__file__).resolve().parent / "workspace"
@@ -58,7 +57,9 @@ class CodeExec(Approach):
     def __init__(self):
         super().__init__(name="code_exec", label="C. Agent-written code")
         RUNS.mkdir(exist_ok=True)
-        self.audit_path, self.io_path = RUNS / "audit-code_exec.jsonl", RUNS / "io-code_exec.jsonl"
+        tag = run_tag()  # per-instance paths: concurrent runs must not overwrite each other's scripts or logs
+        self.audit_path, self.io_path = RUNS / f"audit-code_exec-{tag}.jsonl", RUNS / f"io-code_exec-{tag}.jsonl"
+        self.scratch = SCRATCH / tag
         self._n = 0
 
     def system_prompt(self) -> str:
@@ -91,9 +92,9 @@ class CodeExec(Approach):
             code = args.get("code")
             if not isinstance(code, str) or not code.strip():
                 return ToolOutput("Error: code must be a non-empty string", True, "error")
-            SCRATCH.mkdir(exist_ok=True)
+            self.scratch.mkdir(parents=True, exist_ok=True)
             self._n += 1
-            f = SCRATCH / f"agent_{self._n:04d}.py"
+            f = self.scratch / f"agent_{self._n:04d}.py"
             f.write_text(code, encoding="utf-8")
             r = sandbox.run_file(f, [], cwd=WORKSPACE, extra_paths=[WORKSPACE], timeout=TOOL_TIMEOUT_S,
                                  env_extra={"AGENT3_AUDIT_LOG": str(self.audit_path), "AGENT3_IO_LOG": str(self.io_path)})
@@ -120,7 +121,7 @@ class CodeExec(Approach):
                  "late_line": ["late_work_orders"]}[task]
         yield Calls([("read_file", {"path": f"servers/factory/{n}.py"}) for n in needs])
         out = yield Calls([("run_python", {"code": agent_code(task, p)})])
-        facts = json.loads(out[0].text)
+        facts = tool_json(out[0])  # a run_python error fails this question instead of crashing the run
         yield Final(compose(task, q["lang"], facts))
 
 

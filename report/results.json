@@ -12,7 +12,7 @@
   },
   "prices_as_of": "2026-11-27",
   "max_rounds": 12,
-  "generated": "2026-11-27 14:41"
+  "generated": "2026-11-27 15:24"
  },
  "results": [
   {
@@ -38,7 +38,7 @@
     "final": 58
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.193,
+   "tool_latency_s": 0.188,
    "cost_usd": 0.119328,
    "cost_usd_ideal_cache": 0.099382,
    "passed": true,
@@ -202,7 +202,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.024,
+   "tool_latency_s": 0.018,
    "cost_usd": 0.119172,
    "cost_usd_ideal_cache": 0.099345,
    "passed": true,
@@ -366,7 +366,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.023,
+   "tool_latency_s": 0.017,
    "cost_usd": 0.119148,
    "cost_usd_ideal_cache": 0.099329,
    "passed": true,
@@ -530,7 +530,7 @@
     "final": 58
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.022,
+   "tool_latency_s": 0.018,
    "cost_usd": 0.115888,
    "cost_usd_ideal_cache": 0.095063,
    "passed": true,
@@ -694,7 +694,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.024,
+   "tool_latency_s": 0.021,
    "cost_usd": 0.119252,
    "cost_usd_ideal_cache": 0.099382,
    "passed": true,
@@ -1068,7 +1068,7 @@
     "final": 59
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.003,
+   "tool_latency_s": 0.002,
    "cost_usd": 0.02304,
    "cost_usd_ideal_cache": 0.016024,
    "passed": true,
@@ -1383,7 +1383,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.001,
+   "tool_latency_s": 0.002,
    "cost_usd": 0.023452,
    "cost_usd_ideal_cache": 0.016614,
    "passed": true,
@@ -1668,7 +1668,7 @@
     "final": 21
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.001,
+   "tool_latency_s": 0.002,
    "cost_usd": 0.024548,
    "cost_usd_ideal_cache": 0.018269,
    "passed": true,
@@ -1850,7 +1850,7 @@
     "final": 58
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.55,
+   "tool_latency_s": 1.487,
    "cost_usd": 0.014868,
    "cost_usd_ideal_cache": 0.009477,
    "passed": true,
@@ -1996,7 +1996,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.587,
+   "tool_latency_s": 1.537,
    "cost_usd": 0.01482,
    "cost_usd_ideal_cache": 0.009488,
    "passed": true,
@@ -2142,7 +2142,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.654,
+   "tool_latency_s": 1.556,
    "cost_usd": 0.01482,
    "cost_usd_ideal_cache": 0.009488,
    "passed": true,
@@ -2288,7 +2288,7 @@
     "final": 58
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.707,
+   "tool_latency_s": 1.702,
    "cost_usd": 0.014868,
    "cost_usd_ideal_cache": 0.009477,
    "passed": true,
@@ -2434,7 +2434,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.432,
+   "tool_latency_s": 1.551,
    "cost_usd": 0.014856,
    "cost_usd_ideal_cache": 0.009505,
    "passed": true,
@@ -2580,7 +2580,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.532,
+   "tool_latency_s": 1.633,
    "cost_usd": 0.014076,
    "cost_usd_ideal_cache": 0.00882,
    "passed": true,
@@ -2717,7 +2717,7 @@
     "final": 57
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.558,
+   "tool_latency_s": 1.667,
    "cost_usd": 0.015916,
    "cost_usd_ideal_cache": 0.010933,
    "passed": true,
@@ -2857,7 +2857,7 @@
     "final": 59
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 2.146,
+   "tool_latency_s": 1.489,
    "cost_usd": 0.016088,
    "cost_usd_ideal_cache": 0.011033,
    "passed": true,
@@ -2996,7 +2996,7 @@
     "final": 51
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.987,
+   "tool_latency_s": 1.6,
    "cost_usd": 0.013804,
    "cost_usd_ideal_cache": 0.008588,
    "passed": true,
@@ -3132,7 +3132,7 @@
     "final": 51
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 3.739,
+   "tool_latency_s": 1.646,
    "cost_usd": 0.013696,
    "cost_usd_ideal_cache": 0.008445,
    "passed": true,
@@ -3268,7 +3268,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 3.03,
+   "tool_latency_s": 1.715,
    "cost_usd": 0.014136,
    "cost_usd_ideal_cache": 0.008753,
    "passed": true,
@@ -3404,7 +3404,7 @@
     "final": 23
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 2.228,
+   "tool_latency_s": 1.539,
    "cost_usd": 0.013324,
    "cost_usd_ideal_cache": 0.008008,
    "passed": true,
@@ -3525,7 +3525,7 @@
     "final": 21
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 2.426,
+   "tool_latency_s": 1.625,
    "cost_usd": 0.013196,
    "cost_usd_ideal_cache": 0.007925,
    "passed": true,
@@ -3646,7 +3646,7 @@
     "final": 21
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 2.038,
+   "tool_latency_s": 1.628,
    "cost_usd": 0.01316,
    "cost_usd_ideal_cache": 0.007909,
    "passed": true,
@@ -3767,7 +3767,7 @@
     "final": 22
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.605,
+   "tool_latency_s": 1.453,
    "cost_usd": 0.013216,
    "cost_usd_ideal_cache": 0.007945,
    "passed": true,
@@ -3888,7 +3888,7 @@
     "final": 58
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.612,
+   "tool_latency_s": 1.512,
    "cost_usd": 0.028692,
    "cost_usd_ideal_cache": 0.020454,
    "passed": true,
@@ -4059,7 +4059,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.677,
+   "tool_latency_s": 1.46,
    "cost_usd": 0.028608,
    "cost_usd_ideal_cache": 0.020464,
    "passed": true,
@@ -4230,7 +4230,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.526,
+   "tool_latency_s": 1.658,
    "cost_usd": 0.028608,
    "cost_usd_ideal_cache": 0.020464,
    "passed": true,
@@ -4401,7 +4401,7 @@
     "final": 58
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.497,
+   "tool_latency_s": 2.132,
    "cost_usd": 0.028692,
    "cost_usd_ideal_cache": 0.020454,
    "passed": true,
@@ -4572,7 +4572,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.646,
+   "tool_latency_s": 1.998,
    "cost_usd": 0.028656,
    "cost_usd_ideal_cache": 0.020481,
    "passed": true,
@@ -4743,7 +4743,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.854,
+   "tool_latency_s": 2.068,
    "cost_usd": 0.015964,
    "cost_usd_ideal_cache": 0.009892,
    "passed": true,
@@ -4898,7 +4898,7 @@
     "final": 57
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.702,
+   "tool_latency_s": 1.996,
    "cost_usd": 0.016008,
    "cost_usd_ideal_cache": 0.009852,
    "passed": true,
@@ -5053,7 +5053,7 @@
     "final": 59
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.684,
+   "tool_latency_s": 1.716,
    "cost_usd": 0.016224,
    "cost_usd_ideal_cache": 0.009953,
    "passed": true,
@@ -5208,7 +5208,7 @@
     "final": 51
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.731,
+   "tool_latency_s": 1.57,
    "cost_usd": 0.015668,
    "cost_usd_ideal_cache": 0.009658,
    "passed": true,
@@ -5363,7 +5363,7 @@
     "final": 51
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.837,
+   "tool_latency_s": 1.652,
    "cost_usd": 0.014908,
    "cost_usd_ideal_cache": 0.009202,
    "passed": true,
@@ -5518,7 +5518,7 @@
     "final": 61
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.617,
+   "tool_latency_s": 1.645,
    "cost_usd": 0.015428,
    "cost_usd_ideal_cache": 0.009514,
    "passed": true,
@@ -5673,7 +5673,7 @@
     "final": 23
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.769,
+   "tool_latency_s": 1.597,
    "cost_usd": 0.015232,
    "cost_usd_ideal_cache": 0.009287,
    "passed": true,
@@ -5813,7 +5813,7 @@
     "final": 21
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.615,
+   "tool_latency_s": 1.647,
    "cost_usd": 0.015076,
    "cost_usd_ideal_cache": 0.009203,
    "passed": true,
@@ -5953,7 +5953,7 @@
     "final": 21
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.732,
+   "tool_latency_s": 1.634,
    "cost_usd": 0.015028,
    "cost_usd_ideal_cache": 0.009186,
    "passed": true,
@@ -6093,7 +6093,7 @@
     "final": 22
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.636,
+   "tool_latency_s": 1.471,
    "cost_usd": 0.015096,
    "cost_usd_ideal_cache": 0.009223,
    "passed": true,
