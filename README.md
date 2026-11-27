@@ -1,0 +1,86 @@
+# agent-three-ways
+
+אותה משימת ייצור, בשלוש דרכים: MCP tools, Agent Skill וקוד שהמודל כותב. מדוד, עם סט eval, ועם הסבר מה נכנס ל-context של המודל ומתי.
+
+הפרויקט נבנה כתשובה לשאלה מראיון FDE: "תראה לי את אותה משימה דרך MCP, דרך Skill ודרך code execution. מה ההבדל ב-context, בעלות ובבקרה?"
+
+## התשובה בשורה אחת לכל גישה
+
+- **MCP tools**: כל הגדרות הכלים וכל תוצאה נכנסות ל-context. הכי פשוט, הכי קל לבקר ולאשר, ויקר כשכלי מחזיר שורות במקום סיכום.
+- **Agent Skill**: רק name ו-description תמיד בפנים. גוף ה-SKILL.md נטען כשצריך, ה-references רק כשהם נדרשים, והסקריפטים רצים בלי שהקוד שלהם נכנס. הכי זול כאן, אבל מישהו צריך לכתוב את הסקריפטים מראש.
+- **Agent-written code**: המודל קורא רק את ה-wrappers שהוא צריך, כותב קוד, והנתונים זורמים בתוך התהליך. רק ה-stdout חוזר. גמיש, אבל עוד סבבים ודורש sandbox אמיתי.
+
+ההסבר המלא, צעד אחרי צעד: [docs/HOW_CONTEXT_WORKS.md](docs/HOW_CONTEXT_WORKS.md).
+
+## תוצאות (offline, הערכה)
+
+15 שאלות לכל גישה, 4 משפחות משימה, עברית ואנגלית. המספרים הם הערכה (`~`, אורך טקסט חלקי 3.5) מהרצת offline של מסלולי ייחוס דרך הכלים האמיתיים. לא נקרא אף מודל.
+
+| | A. MCP tools | B. Agent Skill | C. Agent-written code |
+|---|---:|---:|---:|
+| תשובות ייחוס שעוברות את ה-grader | 15/15 | 15/15 | 15/15 |
+| סבבים (קריאות למודל), ממוצע | 2.7 | 3.0 | 4.0 |
+| context בקריאה הגדולה, ממוצע | ~8,064 | ~1,278 | ~1,304 |
+| context בקריאה הגדולה, שיא | ~17,803 | ~1,549 | ~2,007 |
+| סכום input על כל הקריאות, ממוצע | ~13,071 | ~3,001 | ~3,412 |
+| עלות משוערת לשאלה, בלי cache | $0.056 | $0.014 | $0.020 |
+| תוצאות כלים שעובדו מחוץ ל-context, ממוצע | אין, הכול נכנס | ~5,368 | ~5,368 |
+| רשומות audit בשרת (15 שאלות) | 70 | 70 | 70 |
+
+שלוש הגישות עושות את אותן 70 קריאות לאותו שרת, עם אותו מיסוך ואותו audit. ההבדל הוא רק מה עובר דרך המודל. הטבלה המלאה, כולל פירוק לפי משפחת משימה: [report/RESULTS.md](report/RESULTS.md).
+
+![context by approach](report/context_by_approach.png)
+
+## מה יש פה
+
+```
+tasks/specs.yaml          15 השאלות (טקסט ופרמטרים)
+tasks/family.py           ההגדרות ופתרון ground truth ישירות מהנתונים
+evals/make_ground_truth.py  מחשב ground truth דטרמיניסטי וכותב evals/questions.yaml
+evals/grade.py            בודק תשובה חופשית בעברית או באנגלית: מזהים, מספרים עם סבולת, מונחים
+approaches/mcp_tools/     A: כלי השרת מ-list_tools, הרצה in-process דרך call_tool
+approaches/skill/         B: read_file ו-run_script, טעינה הדרגתית שאפשר לספור
+skills/factory-analyst/   ה-Skill עצמו: SKILL.md, references/, scripts/
+approaches/code_exec/     C: list_dir, read_file, run_python ו-wrappers שנוצרו מהשרת
+common/runner.py          לולאת כלים ידנית אחת לכל הגישות (עד 12 סבבים) ומדידה
+run.py                    offline (ברירת מחדל) או live
+report/                   results.json, RESULTS.md, context_by_approach.png
+```
+
+השרת הוא [factory-floor-mcp](../factory-floor-mcp) (FastMCP, קריאה בלבד, 10 כלים, מיסוך ו-audit). הוא מותקן כ-editable ולא משתנה מכאן. `common/tokens.py`, `common/factory.py` ו-`approaches/code_exec/gen_wrappers.py` הועתקו מ-agent-internals-lab והותאמו. יש הערה בראש כל קובץ.
+
+## הרצה offline (חינם, בלי מפתח)
+
+PowerShell, מתוך תיקיית הפרויקט:
+
+```powershell
+py -3.14 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pip install -e ..\factory-floor-mcp
+
+.venv\Scripts\python evals\make_ground_truth.py
+.venv\Scripts\python run.py --mode offline --tokens estimate
+.venv\Scripts\python report\make_report.py
+.venv\Scripts\python -m pytest
+```
+
+`--tokens auto` (ברירת המחדל) מנסה קודם את `messages.count_tokens`, שהוא endpoint חינמי. אם אין credentials הוא עובר להערכה ומסמן `~`. `--tokens estimate` לא נוגע ברשת בכלל.
+
+## הרצה live (בתשלום)
+
+```powershell
+$env:ANTHROPIC_API_KEY = "..."   # או ant auth login
+.venv\Scripts\python run.py --mode live --i-accept-cost --max-usd 5
+```
+
+בלי `--i-accept-cost` הסקריפט מסרב. בלי credentials הוא מסרב. לפני ההרצה הוא עושה קריאות `count_tokens` חינמיות, מדפיס הערכת עלות, ועוצר אם היא מעל `--max-usd`. המודל: `claude-opus-5-5` עם adaptive thinking, בלי `budget_tokens`, בלי `temperature`, ובלי `tool_choice` מאולץ. הוא מטפל ב-`stop_reason` של `tool_use`, `end_turn`, `pause_turn`, `max_tokens` ו-`refusal` (כולל `stop_details`). התוצאות נשמרות ב-`report/results-live.json` ולא דורסות את ה-offline. המחירים בקובץ `config.py` עם תאריך.
+
+## מגבלות, בכנות
+
+- הנתונים סינתטיים: קובץ דוגמה של 8 מכונות ו-86 ימים. בנתונים אמיתיים הפער לטובת קוד ו-Skill יגדל, כי התוצאות גדולות יותר.
+- כל המספרים הם הערכה. len/3.5 נמוך מהאמת בעברית, ותוצאות ה-MCP מלאות בעברית.
+- מצב live עוד לא רץ אף פעם. אין מפתח על המחשב, ואף קריאה בתשלום לא בוצעה. הקוד נבדק מול ה-SDK האמיתי עם transport מדומה בזיכרון.
+- ה-offline מריץ מסלולי ייחוס שכתבתי, לא את Claude. 15/15 מוכיח שהכלים, המסלולים וה-grader נכונים. הוא לא אומר כמה פעמים Claude עצמו יענה נכון.
+- ה-output לא כולל thinking. בהרצה אמיתית ה-output וה-latency יהיו גבוהים יותר.
+- ה-subprocess של `run_python` הוא לא sandbox. הוא חוסם רשת ומסנן משתני סביבה ב-best effort בלבד. בפרודקשן: anthropics/sandbox-runtime, container או E2B.
+- ה-grader בודק שמספר מופיע איפשהו בתשובה. תשובה שגויה שבמקרה מכילה את המספר הנכון תעבור את הבדיקה הזו (אבל צריכה לעבור גם את כל השאר).

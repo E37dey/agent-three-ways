@@ -1,0 +1,145 @@
+{
+ "mcp_tools": {
+  "n": 15,
+  "pass": 15,
+  "rounds": 2.6666666666666665,
+  "tool_calls": 4.666666666666667,
+  "peak_avg": 8063.6,
+  "peak_max": 17803,
+  "input_avg": 13071.133333333333,
+  "input_max": 27737,
+  "output_avg": 183.4,
+  "cost_avg": 0.05595253333333333,
+  "cost_cache_avg": 0.0449876,
+  "offcontext_avg": 0,
+  "unloaded_avg": 0,
+  "audited": 70,
+  "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context",
+  "composition": {
+   "system": 256.99999999999994,
+   "tool_definitions": 2268.0,
+   "user": 35.53333333333333,
+   "model_calls": 134.99999999999997,
+   "mcp_result": 5368.0666666666675
+  },
+  "by_task": {
+   "top_downtime": {
+    "peak": 17620.2,
+    "input": 27535.4,
+    "rounds": 4
+   },
+   "oee_day": {
+    "peak": 2728.25,
+    "input": 5282.5,
+    "rounds": 2
+   },
+   "stock_risk": {
+    "peak": 2918,
+    "input": 5478,
+    "rounds": 2
+   },
+   "late_line": {
+    "peak": 4026,
+    "input": 6576,
+    "rounds": 2
+   }
+  }
+ },
+ "skill": {
+  "n": 15,
+  "pass": 15,
+  "rounds": 3,
+  "tool_calls": 2.1333333333333333,
+  "peak_avg": 1277.6666666666667,
+  "peak_max": 1549,
+  "input_avg": 3000.733333333333,
+  "input_max": 3287,
+  "output_avg": 116,
+  "cost_avg": 0.014322933333333333,
+  "cost_cache_avg": 0.009052933333333332,
+  "offcontext_avg": 5368.066666666667,
+  "unloaded_avg": 1710.8666666666666,
+  "audited": 70,
+  "stayed_out": "script source, unread references, and the raw tool results the scripts consumed",
+  "composition": {
+   "system": 81.00000000000001,
+   "skill_metadata": 153.0,
+   "tool_definitions": 320.99999999999994,
+   "user": 35.53333333333333,
+   "model_calls": 67.6,
+   "skill_body": 521.0000000000001,
+   "script_output": 58.39999999999999,
+   "skill_reference": 40.13333333333333
+  },
+  "by_task": {
+   "top_downtime": {
+    "peak": 1292.2,
+    "input": 3042.6,
+    "rounds": 3
+   },
+   "oee_day": {
+    "peak": 1372.25,
+    "input": 3082.75,
+    "rounds": 3
+   },
+   "stock_risk": {
+    "peak": 1227,
+    "input": 2949,
+    "rounds": 3
+   },
+   "late_line": {
+    "peak": 1190.25,
+    "input": 2892.25,
+    "rounds": 3
+   }
+  }
+ },
+ "code_exec": {
+  "n": 15,
+  "pass": 15,
+  "rounds": 4,
+  "tool_calls": 4,
+  "peak_avg": 1304.0666666666666,
+  "peak_max": 2007,
+  "input_avg": 3412.133333333333,
+  "input_max": 4703,
+  "output_avg": 310.53333333333336,
+  "cost_avg": 0.0198592,
+  "cost_cache_avg": 0.013152466666666666,
+  "offcontext_avg": 5368.066666666667,
+  "unloaded_avg": 2013,
+  "audited": 70,
+  "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)",
+  "composition": {
+   "system": 120.99999999999996,
+   "tool_definitions": 333.9999999999999,
+   "user": 35.53333333333333,
+   "model_calls": 262.1333333333333,
+   "dir_listing": 58.99999999999998,
+   "source_read": 440.00000000000006,
+   "script_output": 52.39999999999999
+  },
+  "by_task": {
+   "top_downtime": {
+    "peak": 2002.2,
+    "input": 4683.8,
+    "rounds": 4
+   },
+   "oee_day": {
+    "peak": 1000.75,
+    "input": 2876.5,
+    "rounds": 4
+   },
+   "stock_risk": {
+    "peak": 905,
+    "input": 2672,
+    "rounds": 4
+   },
+   "late_line": {
+    "peak": 934.25,
+    "input": 2728.25,
+    "rounds": 4
+   }
+  }
+ }
+}
