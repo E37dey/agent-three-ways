@@ -1,0 +1,95 @@
+# The 15 eval questions: text + parameters. Ground truth is NOT written here;
+# evals/make_ground_truth.py computes it from the data and writes evals/questions.yaml.
+# Definitions used throughout: unplanned downtime = events not marked planned;
+# open order = any status except "הושלם"; late = open and due before the as-of date.
+- id: q01
+  task: top_downtime
+  lang: en
+  params: {date_from: "2026-08-01", date_to: "2026-08-31", as_of: "2026-09-25", top: 3}
+  text: >-
+    Which 3 machines lost the most unplanned downtime minutes between 2026-08-01 and 2026-08-31,
+    and how many open and how many late work orders (as of 2026-09-25) are on their production lines?
+- id: q02
+  task: top_downtime
+  lang: he
+  params: {date_from: "2026-07-01", date_to: "2026-07-31", as_of: "2026-09-25", top: 3}
+  text: >-
+    אילו 3 מכונות איבדו הכי הרבה דקות השבתה לא מתוכננת בין 2026-07-01 ל-2026-07-31,
+    וכמה הזמנות עבודה פתוחות וכמה באיחור (נכון ל-2026-09-25) יש בקווי הייצור שלהן?
+- id: q03
+  task: top_downtime
+  lang: he
+  params: {date_from: "2026-09-01", date_to: "2026-09-24", as_of: "2026-09-25", top: 3}
+  text: >-
+    בספטמבר (2026-09-01 עד 2026-09-24): אילו 3 מכונות צברו הכי הרבה דקות השבתה לא מתוכננת,
+    וכמה הזמנות פתוחות וכמה הזמנות באיחור נכון ל-2026-09-25 יש בקווים שלהן?
+- id: q04
+  task: top_downtime
+  lang: en
+  params: {date_from: "2026-08-15", date_to: "2026-09-15", as_of: "2026-09-16", top: 3}
+  text: >-
+    Between 2026-08-15 and 2026-09-15, which 3 machines had the most unplanned downtime minutes?
+    For their production lines, how many work orders are open and how many are late as of 2026-09-16?
+- id: q05
+  task: top_downtime
+  lang: he
+  params: {date_from: "2026-07-01", date_to: "2026-09-24", as_of: "2026-09-25", top: 3}
+  text: >-
+    על כל התקופה (2026-07-01 עד 2026-09-24), מי 3 המכונות עם הכי הרבה דקות השבתה לא מתוכננת?
+    ותן לכל קו שלהן את מספר ההזמנות הפתוחות ומספר ההזמנות באיחור נכון ל-2026-09-25.
+- id: q06
+  task: oee_day
+  lang: en
+  params: {machine: CNC-03, day: "2026-09-15"}
+  text: What was the OEE of CNC-03 on 2026-09-15, with availability, performance and quality?
+- id: q07
+  task: oee_day
+  lang: he
+  params: {machine: CNC-07, day: "2026-08-20"}
+  text: >-
+    מה היה ה-OEE של CNC-07 ב-2026-08-20? איזה מבין שלושת הרכיבים (זמינות, ביצועים, איכות) הכי חלש,
+    ומה המשמעות שלו?
+- id: q08
+  task: oee_day
+  lang: en
+  params: {machine: CNC-01, day: "2026-07-14"}
+  text: >-
+    Give me CNC-01's OEE for 2026-07-14 and tell me which factor (availability, performance or quality)
+    pulled it down the most, and what that factor means.
+- id: q09
+  task: oee_day
+  lang: he
+  params: {machine: CNC-05, day: "2026-09-24"}
+  text: מה ה-OEE של CNC-05 ביום 2026-09-24, כולל זמינות, ביצועים ואיכות?
+- id: q10
+  task: stock_risk
+  lang: he
+  params: {}
+  text: אילו חומרים ייגמרו לפני שמשלוח חדש מהספק יכול להגיע? תן לכל אחד ימי כיסוי מול זמן אספקה.
+- id: q11
+  task: stock_risk
+  lang: en
+  params: {}
+  text: >-
+    How many materials are at or below their reorder point, and which of them will run out before a new
+    delivery can arrive (days of cover vs supplier lead time)?
+- id: q12
+  task: late_line
+  lang: en
+  params: {line: A, as_of: "2026-09-25"}
+  text: How many work orders on line A are late as of 2026-09-25, and which one is the most late (by how many days)?
+- id: q13
+  task: late_line
+  lang: he
+  params: {line: B, as_of: "2026-09-25"}
+  text: כמה הזמנות עבודה בקו B באיחור נכון ל-2026-09-25, ואיזו מהן מאחרת הכי הרבה ובכמה ימים?
+- id: q14
+  task: late_line
+  lang: he
+  params: {line: A, as_of: "2026-09-10"}
+  text: נכון ל-2026-09-10, כמה הזמנות בקו A היו באיחור ומה ההזמנה שאיחרה הכי הרבה?
+- id: q15
+  task: late_line
+  lang: en
+  params: {line: B, as_of: "2026-09-18"}
+  text: As of 2026-09-18, how many line B work orders were late, and which was the most late?

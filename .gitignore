@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+report/.token_cache.json
+approaches/code_exec/workspace/.scratch/
+.env
