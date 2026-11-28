@@ -2,8 +2,8 @@
  "meta": {
   "mode": "offline",
   "model": "claude-opus-5-5",
-  "token_mode": "estimate",
-  "token_label": "~ estimate (len/3.5, no API credentials)",
+  "token_mode": "api",
+  "token_label": "API-counted (messages.count_tokens, claude-opus-5-5)",
   "prices_per_mtok": {
    "input": 4.0,
    "output": 20.0,
@@ -12,7 +12,7 @@
   },
   "prices_as_of": "2026-11-27",
   "max_rounds": 12,
-  "generated": "2026-11-27 15:24"
+  "generated": "2026-11-28 14:24"
  },
  "results": [
   {
@@ -23,24 +23,24 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 12,
-   "input_tokens_total": 27737,
-   "uncached_input_total": 27737,
+   "input_tokens_total": 44598,
+   "uncached_input_total": 44598,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 419,
-   "peak_context": 17803,
+   "output_tokens_total": 738,
+   "peak_context": 29175,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 54,
-    "model_calls": 361,
-    "mcp_result": 14863,
-    "final": 58
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 68,
+    "model_calls": 632,
+    "mcp_result": 24678,
+    "final": 106
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.188,
-   "cost_usd": 0.119328,
-   "cost_usd_ideal_cache": 0.099382,
+   "tool_latency_s": 0.177,
+   "cost_usd": 0.193152,
+   "cost_usd_ideal_cache": 0.16372,
    "passed": true,
    "checks": [
     {
@@ -90,29 +90,29 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2579,
-     "uncached_input": 2579,
+     "input_tokens": 3865,
+     "uncached_input": 3865,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 25,
+     "output_tokens": 37,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "search_records"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 54
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 68
      }
     },
     {
      "round": 2,
-     "input_tokens": 3043,
-     "uncached_input": 3043,
+     "input_tokens": 4639,
+     "uncached_input": 4639,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 280,
+     "output_tokens": 504,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -126,20 +126,20 @@
       "downtime_pareto"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 54,
-      "model_calls": 25,
-      "mcp_result": 439
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 68,
+      "model_calls": 37,
+      "mcp_result": 737
      }
     },
     {
      "round": 3,
-     "input_tokens": 4312,
-     "uncached_input": 4312,
+     "input_tokens": 6919,
+     "uncached_input": 6919,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 56,
+     "output_tokens": 91,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -148,29 +148,29 @@
       "get_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 54,
-      "model_calls": 305,
-      "mcp_result": 1428
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 68,
+      "model_calls": 541,
+      "mcp_result": 2513
      }
     },
     {
      "round": 4,
-     "input_tokens": 17803,
-     "uncached_input": 17803,
+     "input_tokens": 29175,
+     "uncached_input": 29175,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 58,
+     "output_tokens": 106,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 54,
-      "model_calls": 361,
-      "mcp_result": 14863
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 68,
+      "model_calls": 632,
+      "mcp_result": 24678
      }
     }
    ],
@@ -187,24 +187,24 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 12,
-   "input_tokens_total": 27683,
-   "uncached_input_total": 27683,
+   "input_tokens_total": 44742,
+   "uncached_input_total": 44742,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 422,
-   "peak_context": 17785,
+   "output_tokens_total": 793,
+   "peak_context": 29204,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 45,
-    "model_calls": 361,
-    "mcp_result": 14854,
-    "final": 61
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 111,
+    "model_calls": 632,
+    "mcp_result": 24664,
+    "final": 161
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.018,
-   "cost_usd": 0.119172,
-   "cost_usd_ideal_cache": 0.099345,
+   "tool_latency_s": 0.019,
+   "cost_usd": 0.194828,
+   "cost_usd_ideal_cache": 0.164988,
    "passed": true,
    "checks": [
     {
@@ -254,29 +254,29 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2570,
-     "uncached_input": 2570,
+     "input_tokens": 3908,
+     "uncached_input": 3908,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 25,
+     "output_tokens": 37,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "search_records"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 111
      }
     },
     {
      "round": 2,
-     "input_tokens": 3034,
-     "uncached_input": 3034,
+     "input_tokens": 4682,
+     "uncached_input": 4682,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 280,
+     "output_tokens": 504,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -290,20 +290,20 @@
       "downtime_pareto"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45,
-      "model_calls": 25,
-      "mcp_result": 439
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 111,
+      "model_calls": 37,
+      "mcp_result": 737
      }
     },
     {
      "round": 3,
-     "input_tokens": 4294,
-     "uncached_input": 4294,
+     "input_tokens": 6948,
+     "uncached_input": 6948,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 56,
+     "output_tokens": 91,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -312,29 +312,29 @@
       "get_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45,
-      "model_calls": 305,
-      "mcp_result": 1419
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 111,
+      "model_calls": 541,
+      "mcp_result": 2499
      }
     },
     {
      "round": 4,
-     "input_tokens": 17785,
-     "uncached_input": 17785,
+     "input_tokens": 29204,
+     "uncached_input": 29204,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 161,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45,
-      "model_calls": 361,
-      "mcp_result": 14854
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 111,
+      "model_calls": 632,
+      "mcp_result": 24664
      }
     }
    ],
@@ -351,24 +351,24 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 12,
-   "input_tokens_total": 27677,
-   "uncached_input_total": 27677,
+   "input_tokens_total": 44722,
+   "uncached_input_total": 44722,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 422,
-   "peak_context": 17782,
+   "output_tokens_total": 793,
+   "peak_context": 29194,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 45,
-    "model_calls": 361,
-    "mcp_result": 14851,
-    "final": 61
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 111,
+    "model_calls": 632,
+    "mcp_result": 24654,
+    "final": 161
    },
    "model_latency_s": 0.0,
    "tool_latency_s": 0.017,
-   "cost_usd": 0.119148,
-   "cost_usd_ideal_cache": 0.099329,
+   "cost_usd": 0.194748,
+   "cost_usd_ideal_cache": 0.164936,
    "passed": true,
    "checks": [
     {
@@ -418,29 +418,29 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2570,
-     "uncached_input": 2570,
+     "input_tokens": 3908,
+     "uncached_input": 3908,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 25,
+     "output_tokens": 37,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "search_records"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 111
      }
     },
     {
      "round": 2,
-     "input_tokens": 3034,
-     "uncached_input": 3034,
+     "input_tokens": 4682,
+     "uncached_input": 4682,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 280,
+     "output_tokens": 504,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -454,20 +454,20 @@
       "downtime_pareto"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45,
-      "model_calls": 25,
-      "mcp_result": 439
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 111,
+      "model_calls": 37,
+      "mcp_result": 737
      }
     },
     {
      "round": 3,
-     "input_tokens": 4291,
-     "uncached_input": 4291,
+     "input_tokens": 6938,
+     "uncached_input": 6938,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 56,
+     "output_tokens": 91,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -476,29 +476,29 @@
       "get_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45,
-      "model_calls": 305,
-      "mcp_result": 1416
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 111,
+      "model_calls": 541,
+      "mcp_result": 2489
      }
     },
     {
      "round": 4,
-     "input_tokens": 17782,
-     "uncached_input": 17782,
+     "input_tokens": 29194,
+     "uncached_input": 29194,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 161,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45,
-      "model_calls": 361,
-      "mcp_result": 14851
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 111,
+      "model_calls": 632,
+      "mcp_result": 24654
      }
     }
    ],
@@ -515,24 +515,24 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 12,
-   "input_tokens_total": 26877,
-   "uncached_input_total": 26877,
+   "input_tokens_total": 43303,
+   "uncached_input_total": 43303,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 419,
-   "peak_context": 16939,
+   "output_tokens_total": 738,
+   "peak_context": 27874,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 54,
-    "model_calls": 361,
-    "mcp_result": 13999,
-    "final": 58
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 67,
+    "model_calls": 632,
+    "mcp_result": 23378,
+    "final": 106
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.018,
-   "cost_usd": 0.115888,
-   "cost_usd_ideal_cache": 0.095063,
+   "tool_latency_s": 0.021,
+   "cost_usd": 0.187972,
+   "cost_usd_ideal_cache": 0.157216,
    "passed": true,
    "checks": [
     {
@@ -582,29 +582,29 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2579,
-     "uncached_input": 2579,
+     "input_tokens": 3864,
+     "uncached_input": 3864,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 25,
+     "output_tokens": 37,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "search_records"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 54
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 67
      }
     },
     {
      "round": 2,
-     "input_tokens": 3043,
-     "uncached_input": 3043,
+     "input_tokens": 4638,
+     "uncached_input": 4638,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 280,
+     "output_tokens": 504,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -618,20 +618,20 @@
       "downtime_pareto"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 54,
-      "model_calls": 25,
-      "mcp_result": 439
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 67,
+      "model_calls": 37,
+      "mcp_result": 737
      }
     },
     {
      "round": 3,
-     "input_tokens": 4316,
-     "uncached_input": 4316,
+     "input_tokens": 6927,
+     "uncached_input": 6927,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 56,
+     "output_tokens": 91,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -640,29 +640,29 @@
       "get_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 54,
-      "model_calls": 305,
-      "mcp_result": 1432
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 67,
+      "model_calls": 541,
+      "mcp_result": 2522
      }
     },
     {
      "round": 4,
-     "input_tokens": 16939,
-     "uncached_input": 16939,
+     "input_tokens": 27874,
+     "uncached_input": 27874,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 58,
+     "output_tokens": 106,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 54,
-      "model_calls": 361,
-      "mcp_result": 13999
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 67,
+      "model_calls": 632,
+      "mcp_result": 23378
      }
     }
    ],
@@ -679,24 +679,24 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 12,
-   "input_tokens_total": 27703,
-   "uncached_input_total": 27703,
+   "input_tokens_total": 44768,
+   "uncached_input_total": 44768,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 422,
-   "peak_context": 17792,
+   "output_tokens_total": 793,
+   "peak_context": 29214,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 48,
-    "model_calls": 361,
-    "mcp_result": 14858,
-    "final": 61
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 114,
+    "model_calls": 632,
+    "mcp_result": 24671,
+    "final": 161
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.021,
-   "cost_usd": 0.119252,
-   "cost_usd_ideal_cache": 0.099382,
+   "tool_latency_s": 0.016,
+   "cost_usd": 0.194932,
+   "cost_usd_ideal_cache": 0.165041,
    "passed": true,
    "checks": [
     {
@@ -746,29 +746,29 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2573,
-     "uncached_input": 2573,
+     "input_tokens": 3911,
+     "uncached_input": 3911,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 25,
+     "output_tokens": 37,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "search_records"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 48
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 114
      }
     },
     {
      "round": 2,
-     "input_tokens": 3037,
-     "uncached_input": 3037,
+     "input_tokens": 4685,
+     "uncached_input": 4685,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 280,
+     "output_tokens": 504,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -782,20 +782,20 @@
       "downtime_pareto"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 48,
-      "model_calls": 25,
-      "mcp_result": 439
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 114,
+      "model_calls": 37,
+      "mcp_result": 737
      }
     },
     {
      "round": 3,
-     "input_tokens": 4301,
-     "uncached_input": 4301,
+     "input_tokens": 6958,
+     "uncached_input": 6958,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 56,
+     "output_tokens": 91,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -804,29 +804,29 @@
       "get_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 48,
-      "model_calls": 305,
-      "mcp_result": 1423
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 114,
+      "model_calls": 541,
+      "mcp_result": 2506
      }
     },
     {
      "round": 4,
-     "input_tokens": 17792,
-     "uncached_input": 17792,
+     "input_tokens": 29214,
+     "uncached_input": 29214,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 161,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 48,
-      "model_calls": 361,
-      "mcp_result": 14858
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 114,
+      "model_calls": 632,
+      "mcp_result": 24671
      }
     }
    ],
@@ -843,24 +843,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 5272,
-   "uncached_input_total": 5272,
+   "input_tokens_total": 7934,
+   "uncached_input_total": 7934,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 92,
-   "peak_context": 2723,
+   "output_tokens_total": 144,
+   "peak_context": 4105,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 24,
-    "model_calls": 31,
-    "mcp_result": 143,
-    "final": 61
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 32,
+    "model_calls": 56,
+    "mcp_result": 220,
+    "final": 88
    },
    "model_latency_s": 0.0,
    "tool_latency_s": 0.002,
-   "cost_usd": 0.022928,
-   "cost_usd_ideal_cache": 0.015965,
+   "cost_usd": 0.034616,
+   "cost_usd_ideal_cache": 0.024171,
    "passed": true,
    "checks": [
     {
@@ -900,38 +900,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2549,
-     "uncached_input": 2549,
+     "input_tokens": 3829,
+     "uncached_input": 3829,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 31,
+     "output_tokens": 56,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "machine_oee"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 24
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 32
      }
     },
     {
      "round": 2,
-     "input_tokens": 2723,
-     "uncached_input": 2723,
+     "input_tokens": 4105,
+     "uncached_input": 4105,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 88,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 24,
-      "model_calls": 31,
-      "mcp_result": 143
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 32,
+      "model_calls": 56,
+      "mcp_result": 220
      }
     }
    ],
@@ -948,24 +948,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 5288,
-   "uncached_input_total": 5288,
+   "input_tokens_total": 8026,
+   "uncached_input_total": 8026,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 88,
-   "peak_context": 2731,
+   "output_tokens_total": 201,
+   "peak_context": 4151,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 32,
-    "model_calls": 31,
-    "mcp_result": 143,
-    "final": 57
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 78,
+    "model_calls": 56,
+    "mcp_result": 220,
+    "final": 145
    },
    "model_latency_s": 0.0,
    "tool_latency_s": 0.002,
-   "cost_usd": 0.022912,
-   "cost_usd_ideal_cache": 0.015926,
+   "cost_usd": 0.036124,
+   "cost_usd_ideal_cache": 0.02555,
    "passed": true,
    "checks": [
     {
@@ -1005,38 +1005,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2557,
-     "uncached_input": 2557,
+     "input_tokens": 3875,
+     "uncached_input": 3875,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 31,
+     "output_tokens": 56,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "machine_oee"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 32
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 78
      }
     },
     {
      "round": 2,
-     "input_tokens": 2731,
-     "uncached_input": 2731,
+     "input_tokens": 4151,
+     "uncached_input": 4151,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 57,
+     "output_tokens": 145,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 32,
-      "model_calls": 31,
-      "mcp_result": 143
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 78,
+      "model_calls": 56,
+      "mcp_result": 220
      }
     }
    ],
@@ -1053,24 +1053,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 5310,
-   "uncached_input_total": 5310,
+   "input_tokens_total": 7976,
+   "uncached_input_total": 7976,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 90,
-   "peak_context": 2742,
+   "output_tokens_total": 150,
+   "peak_context": 4126,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 43,
-    "model_calls": 31,
-    "mcp_result": 143,
-    "final": 59
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 53,
+    "model_calls": 56,
+    "mcp_result": 220,
+    "final": 94
    },
    "model_latency_s": 0.0,
    "tool_latency_s": 0.002,
-   "cost_usd": 0.02304,
-   "cost_usd_ideal_cache": 0.016024,
+   "cost_usd": 0.034904,
+   "cost_usd_ideal_cache": 0.0244,
    "passed": true,
    "checks": [
     {
@@ -1110,38 +1110,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2568,
-     "uncached_input": 2568,
+     "input_tokens": 3850,
+     "uncached_input": 3850,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 31,
+     "output_tokens": 56,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "machine_oee"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 43
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 53
      }
     },
     {
      "round": 2,
-     "input_tokens": 2742,
-     "uncached_input": 2742,
+     "input_tokens": 4126,
+     "uncached_input": 4126,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 59,
+     "output_tokens": 94,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 43,
-      "model_calls": 31,
-      "mcp_result": 143
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 53,
+      "model_calls": 56,
+      "mcp_result": 220
      }
     }
    ],
@@ -1158,24 +1158,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 5260,
-   "uncached_input_total": 5260,
+   "input_tokens_total": 7960,
+   "uncached_input_total": 7960,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 82,
-   "peak_context": 2717,
+   "output_tokens_total": 190,
+   "peak_context": 4118,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 18,
-    "model_calls": 31,
-    "mcp_result": 143,
-    "final": 51
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 45,
+    "model_calls": 56,
+    "mcp_result": 220,
+    "final": 134
    },
    "model_latency_s": 0.0,
    "tool_latency_s": 0.002,
-   "cost_usd": 0.02268,
-   "cost_usd_ideal_cache": 0.015734,
+   "cost_usd": 0.03564,
+   "cost_usd_ideal_cache": 0.025158,
    "passed": true,
    "checks": [
     {
@@ -1215,38 +1215,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2543,
-     "uncached_input": 2543,
+     "input_tokens": 3842,
+     "uncached_input": 3842,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 31,
+     "output_tokens": 56,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "machine_oee"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 18
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 45
      }
     },
     {
      "round": 2,
-     "input_tokens": 2717,
-     "uncached_input": 2717,
+     "input_tokens": 4118,
+     "uncached_input": 4118,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 51,
+     "output_tokens": 134,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 18,
-      "model_calls": 31,
-      "mcp_result": 143
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 45,
+      "model_calls": 56,
+      "mcp_result": 220
      }
     }
    ],
@@ -1263,24 +1263,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 5458,
-   "uncached_input_total": 5458,
+   "input_tokens_total": 8353,
+   "uncached_input_total": 8353,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 63,
-   "peak_context": 2908,
+   "output_tokens_total": 164,
+   "peak_context": 4493,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 25,
-    "model_calls": 12,
-    "mcp_result": 346,
-    "final": 51
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 63,
+    "model_calls": 19,
+    "mcp_result": 614,
+    "final": 145
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.002,
-   "cost_usd": 0.023092,
-   "cost_usd_ideal_cache": 0.01631,
+   "tool_latency_s": 0.001,
+   "cost_usd": 0.036692,
+   "cost_usd_ideal_cache": 0.026517,
    "passed": true,
    "checks": [
     {
@@ -1320,38 +1320,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2550,
-     "uncached_input": 2550,
+     "input_tokens": 3860,
+     "uncached_input": 3860,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 12,
+     "output_tokens": 19,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "inventory_alerts"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 25
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 63
      }
     },
     {
      "round": 2,
-     "input_tokens": 2908,
-     "uncached_input": 2908,
+     "input_tokens": 4493,
+     "uncached_input": 4493,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 51,
+     "output_tokens": 145,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 25,
-      "model_calls": 12,
-      "mcp_result": 346
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 63,
+      "model_calls": 19,
+      "mcp_result": 614
      }
     }
    ],
@@ -1368,24 +1368,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 5498,
-   "uncached_input_total": 5498,
+   "input_tokens_total": 8319,
+   "uncached_input_total": 8319,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 73,
-   "peak_context": 2928,
+   "output_tokens_total": 128,
+   "peak_context": 4476,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 45,
-    "model_calls": 12,
-    "mcp_result": 346,
-    "final": 61
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 46,
+    "model_calls": 19,
+    "mcp_result": 614,
+    "final": 109
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.002,
-   "cost_usd": 0.023452,
-   "cost_usd_ideal_cache": 0.016614,
+   "tool_latency_s": 0.001,
+   "cost_usd": 0.035836,
+   "cost_usd_ideal_cache": 0.025709,
    "passed": true,
    "checks": [
     {
@@ -1425,38 +1425,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2570,
-     "uncached_input": 2570,
+     "input_tokens": 3843,
+     "uncached_input": 3843,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 12,
+     "output_tokens": 19,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "inventory_alerts"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 46
      }
     },
     {
      "round": 2,
-     "input_tokens": 2928,
-     "uncached_input": 2928,
+     "input_tokens": 4476,
+     "uncached_input": 4476,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 109,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 45,
-      "model_calls": 12,
-      "mcp_result": 346
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 46,
+      "model_calls": 19,
+      "mcp_result": 614
      }
     }
    ],
@@ -1473,24 +1473,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 7050,
-   "uncached_input_total": 7050,
+   "input_tokens_total": 10615,
+   "uncached_input_total": 10615,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 41,
-   "peak_context": 4494,
+   "output_tokens_total": 67,
+   "peak_context": 6784,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 31,
-    "model_calls": 18,
-    "mcp_result": 1920,
-    "final": 23
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 34,
+    "model_calls": 31,
+    "mcp_result": 2922,
+    "final": 36
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 0.002,
-   "cost_usd": 0.02902,
-   "cost_usd_ideal_cache": 0.023801,
+   "tool_latency_s": 0.001,
+   "cost_usd": 0.0438,
+   "cost_usd_ideal_cache": 0.036026,
    "passed": true,
    "checks": [
     {
@@ -1515,38 +1515,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2556,
-     "uncached_input": 2556,
+     "input_tokens": 3831,
+     "uncached_input": 3831,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 18,
+     "output_tokens": 31,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "late_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 31
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 34
      }
     },
     {
      "round": 2,
-     "input_tokens": 4494,
-     "uncached_input": 4494,
+     "input_tokens": 6784,
+     "uncached_input": 6784,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 23,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 31,
-      "model_calls": 18,
-      "mcp_result": 1920
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 34,
+      "model_calls": 31,
+      "mcp_result": 2922
      }
     }
    ],
@@ -1563,24 +1563,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 7036,
-   "uncached_input_total": 7036,
+   "input_tokens_total": 10671,
+   "uncached_input_total": 10671,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 39,
-   "peak_context": 4487,
+   "output_tokens_total": 85,
+   "peak_context": 6812,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 24,
-    "model_calls": 18,
-    "mcp_result": 1920,
-    "final": 21
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 62,
+    "model_calls": 31,
+    "mcp_result": 2922,
+    "final": 54
    },
    "model_latency_s": 0.0,
    "tool_latency_s": 0.002,
-   "cost_usd": 0.028924,
-   "cost_usd_ideal_cache": 0.023725,
+   "cost_usd": 0.044384,
+   "cost_usd_ideal_cache": 0.036532,
    "passed": true,
    "checks": [
     {
@@ -1605,38 +1605,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2549,
-     "uncached_input": 2549,
+     "input_tokens": 3859,
+     "uncached_input": 3859,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 18,
+     "output_tokens": 31,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "late_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 24
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 62
      }
     },
     {
      "round": 2,
-     "input_tokens": 4487,
-     "uncached_input": 4487,
+     "input_tokens": 6812,
+     "uncached_input": 6812,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 54,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 24,
-      "model_calls": 18,
-      "mcp_result": 1920
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 62,
+      "model_calls": 31,
+      "mcp_result": 2922
      }
     }
    ],
@@ -1653,24 +1653,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 5942,
-   "uncached_input_total": 5942,
+   "input_tokens_total": 9005,
+   "uncached_input_total": 9005,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 39,
-   "peak_context": 3396,
+   "output_tokens_total": 85,
+   "peak_context": 5154,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 21,
-    "model_calls": 18,
-    "mcp_result": 832,
-    "final": 21
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 54,
+    "model_calls": 31,
+    "mcp_result": 1272,
+    "final": 54
    },
    "model_latency_s": 0.0,
    "tool_latency_s": 0.002,
-   "cost_usd": 0.024548,
-   "cost_usd_ideal_cache": 0.018269,
+   "cost_usd": 0.03772,
+   "cost_usd_ideal_cache": 0.02824,
    "passed": true,
    "checks": [
     {
@@ -1695,38 +1695,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2546,
-     "uncached_input": 2546,
+     "input_tokens": 3851,
+     "uncached_input": 3851,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 18,
+     "output_tokens": 31,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "late_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 21
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 54
      }
     },
     {
      "round": 2,
-     "input_tokens": 3396,
-     "uncached_input": 3396,
+     "input_tokens": 5154,
+     "uncached_input": 5154,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 54,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 21,
-      "model_calls": 18,
-      "mcp_result": 832
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 54,
+      "model_calls": 31,
+      "mcp_result": 1272
      }
     }
    ],
@@ -1743,24 +1743,24 @@
    "mode": "offline",
    "rounds": 2,
    "tool_calls": 1,
-   "input_tokens_total": 6276,
-   "uncached_input_total": 6276,
+   "input_tokens_total": 9458,
+   "uncached_input_total": 9458,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 40,
-   "peak_context": 3727,
+   "output_tokens_total": 67,
+   "peak_context": 5634,
    "final_context": {
-    "system": 257,
-    "tool_definitions": 2268,
-    "user": 24,
-    "model_calls": 18,
-    "mcp_result": 1160,
-    "final": 22
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 27,
+    "model_calls": 31,
+    "mcp_result": 1779,
+    "final": 36
    },
    "model_latency_s": 0.0,
    "tool_latency_s": 0.002,
-   "cost_usd": 0.025904,
-   "cost_usd_ideal_cache": 0.019945,
+   "cost_usd": 0.039172,
+   "cost_usd_ideal_cache": 0.030275,
    "passed": true,
    "checks": [
     {
@@ -1785,38 +1785,38 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 2549,
-     "uncached_input": 2549,
+     "input_tokens": 3824,
+     "uncached_input": 3824,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 18,
+     "output_tokens": 31,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "late_work_orders"
      ],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 24
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 27
      }
     },
     {
      "round": 2,
-     "input_tokens": 3727,
-     "uncached_input": 3727,
+     "input_tokens": 5634,
+     "uncached_input": 5634,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 22,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 257,
-      "tool_definitions": 2268,
-      "user": 24,
-      "model_calls": 18,
-      "mcp_result": 1160
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 27,
+      "model_calls": 31,
+      "mcp_result": 1779
      }
     }
    ],
@@ -1833,26 +1833,26 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 2,
-   "input_tokens_total": 3057,
-   "uncached_input_total": 3057,
+   "input_tokens_total": 3731,
+   "uncached_input_total": 3731,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 132,
-   "peak_context": 1297,
+   "output_tokens_total": 231,
+   "peak_context": 1642,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 54,
-    "model_calls": 74,
-    "skill_body": 521,
-    "script_output": 93,
-    "final": 58
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 68,
+    "model_calls": 125,
+    "skill_body": 629,
+    "script_output": 176,
+    "final": 106
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.487,
-   "cost_usd": 0.014868,
-   "cost_usd_ideal_cache": 0.009477,
+   "tool_latency_s": 1.44,
+   "cost_usd": 0.019544,
+   "cost_usd_ideal_cache": 0.013248,
    "passed": true,
    "checks": [
     {
@@ -1902,69 +1902,69 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 609,
-     "uncached_input": 609,
+     "input_tokens": 712,
+     "uncached_input": 712,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 54
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 68
      }
     },
     {
      "round": 2,
-     "input_tokens": 1151,
-     "uncached_input": 1151,
+     "input_tokens": 1377,
+     "uncached_input": 1377,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 53,
+     "output_tokens": 89,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_script"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 54,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 68,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1297,
-     "uncached_input": 1297,
+     "input_tokens": 1642,
+     "uncached_input": 1642,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 58,
+     "output_tokens": 106,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 54,
-      "model_calls": 74,
-      "skill_body": 521,
-      "script_output": 93
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 68,
+      "model_calls": 125,
+      "skill_body": 629,
+      "script_output": 176
      }
     }
    ],
    "audited_calls": 12,
-   "offcontext_tokens": 14863,
+   "offcontext_tokens": 24678,
    "offcontext_tool_results": 12,
-   "unloaded_tokens": 1751,
+   "unloaded_tokens": 2528,
    "unloaded_files": 7,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md"
@@ -1979,26 +1979,26 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 2,
-   "input_tokens_total": 3030,
-   "uncached_input_total": 3030,
+   "input_tokens_total": 3860,
+   "uncached_input_total": 3860,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 135,
-   "peak_context": 1288,
+   "output_tokens_total": 286,
+   "peak_context": 1685,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 45,
-    "model_calls": 74,
-    "skill_body": 521,
-    "script_output": 93,
-    "final": 61
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 111,
+    "model_calls": 125,
+    "skill_body": 629,
+    "script_output": 176,
+    "final": 161
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.537,
-   "cost_usd": 0.01482,
-   "cost_usd_ideal_cache": 0.009488,
+   "tool_latency_s": 1.196,
+   "cost_usd": 0.02116,
+   "cost_usd_ideal_cache": 0.01458,
    "passed": true,
    "checks": [
     {
@@ -2048,69 +2048,69 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 600,
-     "uncached_input": 600,
+     "input_tokens": 755,
+     "uncached_input": 755,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 111
      }
     },
     {
      "round": 2,
-     "input_tokens": 1142,
-     "uncached_input": 1142,
+     "input_tokens": 1420,
+     "uncached_input": 1420,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 53,
+     "output_tokens": 89,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_script"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 111,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1288,
-     "uncached_input": 1288,
+     "input_tokens": 1685,
+     "uncached_input": 1685,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 161,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45,
-      "model_calls": 74,
-      "skill_body": 521,
-      "script_output": 93
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 111,
+      "model_calls": 125,
+      "skill_body": 629,
+      "script_output": 176
      }
     }
    ],
    "audited_calls": 12,
-   "offcontext_tokens": 14854,
+   "offcontext_tokens": 24664,
    "offcontext_tool_results": 12,
-   "unloaded_tokens": 1751,
+   "unloaded_tokens": 2528,
    "unloaded_files": 7,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md"
@@ -2125,26 +2125,26 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 2,
-   "input_tokens_total": 3030,
-   "uncached_input_total": 3030,
+   "input_tokens_total": 3860,
+   "uncached_input_total": 3860,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 135,
-   "peak_context": 1288,
+   "output_tokens_total": 286,
+   "peak_context": 1685,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 45,
-    "model_calls": 74,
-    "skill_body": 521,
-    "script_output": 93,
-    "final": 61
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 111,
+    "model_calls": 125,
+    "skill_body": 629,
+    "script_output": 176,
+    "final": 161
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.556,
-   "cost_usd": 0.01482,
-   "cost_usd_ideal_cache": 0.009488,
+   "tool_latency_s": 1.201,
+   "cost_usd": 0.02116,
+   "cost_usd_ideal_cache": 0.01458,
    "passed": true,
    "checks": [
     {
@@ -2194,69 +2194,69 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 600,
-     "uncached_input": 600,
+     "input_tokens": 755,
+     "uncached_input": 755,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 111
      }
     },
     {
      "round": 2,
-     "input_tokens": 1142,
-     "uncached_input": 1142,
+     "input_tokens": 1420,
+     "uncached_input": 1420,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 53,
+     "output_tokens": 89,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_script"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 111,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1288,
-     "uncached_input": 1288,
+     "input_tokens": 1685,
+     "uncached_input": 1685,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 161,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45,
-      "model_calls": 74,
-      "skill_body": 521,
-      "script_output": 93
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 111,
+      "model_calls": 125,
+      "skill_body": 629,
+      "script_output": 176
      }
     }
    ],
    "audited_calls": 12,
-   "offcontext_tokens": 14851,
+   "offcontext_tokens": 24654,
    "offcontext_tool_results": 12,
-   "unloaded_tokens": 1751,
+   "unloaded_tokens": 2528,
    "unloaded_files": 7,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md"
@@ -2271,26 +2271,26 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 2,
-   "input_tokens_total": 3057,
-   "uncached_input_total": 3057,
+   "input_tokens_total": 3728,
+   "uncached_input_total": 3728,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 132,
-   "peak_context": 1297,
+   "output_tokens_total": 231,
+   "peak_context": 1641,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 54,
-    "model_calls": 74,
-    "skill_body": 521,
-    "script_output": 93,
-    "final": 58
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 67,
+    "model_calls": 125,
+    "skill_body": 629,
+    "script_output": 176,
+    "final": 106
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.702,
-   "cost_usd": 0.014868,
-   "cost_usd_ideal_cache": 0.009477,
+   "tool_latency_s": 1.198,
+   "cost_usd": 0.019532,
+   "cost_usd_ideal_cache": 0.013242,
    "passed": true,
    "checks": [
     {
@@ -2340,69 +2340,69 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 609,
-     "uncached_input": 609,
+     "input_tokens": 711,
+     "uncached_input": 711,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 54
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 67
      }
     },
     {
      "round": 2,
-     "input_tokens": 1151,
-     "uncached_input": 1151,
+     "input_tokens": 1376,
+     "uncached_input": 1376,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 53,
+     "output_tokens": 89,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_script"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 54,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 67,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1297,
-     "uncached_input": 1297,
+     "input_tokens": 1641,
+     "uncached_input": 1641,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 58,
+     "output_tokens": 106,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 54,
-      "model_calls": 74,
-      "skill_body": 521,
-      "script_output": 93
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 67,
+      "model_calls": 125,
+      "skill_body": 629,
+      "script_output": 176
      }
     }
    ],
    "audited_calls": 12,
-   "offcontext_tokens": 13999,
+   "offcontext_tokens": 23378,
    "offcontext_tool_results": 12,
-   "unloaded_tokens": 1751,
+   "unloaded_tokens": 2528,
    "unloaded_files": 7,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md"
@@ -2417,26 +2417,26 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 2,
-   "input_tokens_total": 3039,
-   "uncached_input_total": 3039,
+   "input_tokens_total": 3869,
+   "uncached_input_total": 3869,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 135,
-   "peak_context": 1291,
+   "output_tokens_total": 286,
+   "peak_context": 1688,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 48,
-    "model_calls": 74,
-    "skill_body": 521,
-    "script_output": 93,
-    "final": 61
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 114,
+    "model_calls": 125,
+    "skill_body": 629,
+    "script_output": 176,
+    "final": 161
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.551,
-   "cost_usd": 0.014856,
-   "cost_usd_ideal_cache": 0.009505,
+   "tool_latency_s": 1.152,
+   "cost_usd": 0.021196,
+   "cost_usd_ideal_cache": 0.014596,
    "passed": true,
    "checks": [
     {
@@ -2486,69 +2486,69 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 603,
-     "uncached_input": 603,
+     "input_tokens": 758,
+     "uncached_input": 758,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 48
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 114
      }
     },
     {
      "round": 2,
-     "input_tokens": 1145,
-     "uncached_input": 1145,
+     "input_tokens": 1423,
+     "uncached_input": 1423,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 53,
+     "output_tokens": 89,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_script"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 48,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 114,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1291,
-     "uncached_input": 1291,
+     "input_tokens": 1688,
+     "uncached_input": 1688,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 161,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 48,
-      "model_calls": 74,
-      "skill_body": 521,
-      "script_output": 93
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 114,
+      "model_calls": 125,
+      "skill_body": 629,
+      "script_output": 176
      }
     }
    ],
    "audited_calls": 12,
-   "offcontext_tokens": 14858,
+   "offcontext_tokens": 24671,
    "offcontext_tool_results": 12,
-   "unloaded_tokens": 1751,
+   "unloaded_tokens": 2528,
    "unloaded_files": 7,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md"
@@ -2563,26 +2563,26 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 2,
-   "input_tokens_total": 2904,
-   "uncached_input_total": 2904,
+   "input_tokens_total": 3494,
+   "uncached_input_total": 3494,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 123,
-   "peak_context": 1204,
+   "output_tokens_total": 191,
+   "peak_context": 1477,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 24,
-    "model_calls": 62,
-    "skill_body": 521,
-    "script_output": 42,
-    "final": 61
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 32,
+    "model_calls": 103,
+    "skill_body": 629,
+    "script_output": 69,
+    "final": 88
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.633,
-   "cost_usd": 0.014076,
-   "cost_usd_ideal_cache": 0.00882,
+   "tool_latency_s": 1.262,
+   "cost_usd": 0.017796,
+   "cost_usd_ideal_cache": 0.011608,
    "passed": true,
    "checks": [
     {
@@ -2622,69 +2622,69 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 579,
-     "uncached_input": 579,
+     "input_tokens": 676,
+     "uncached_input": 676,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 32
      }
     },
     {
      "round": 2,
-     "input_tokens": 1121,
-     "uncached_input": 1121,
+     "input_tokens": 1341,
+     "uncached_input": 1341,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 41,
+     "output_tokens": 67,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_script"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 32,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1204,
-     "uncached_input": 1204,
+     "input_tokens": 1477,
+     "uncached_input": 1477,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 88,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24,
-      "model_calls": 62,
-      "skill_body": 521,
-      "script_output": 42
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 32,
+      "model_calls": 103,
+      "skill_body": 629,
+      "script_output": 69
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 143,
+   "offcontext_tokens": 220,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 1751,
+   "unloaded_tokens": 2528,
    "unloaded_files": 7,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md"
@@ -2699,27 +2699,27 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 3,
-   "input_tokens_total": 3254,
-   "uncached_input_total": 3254,
+   "input_tokens_total": 4041,
+   "uncached_input_total": 4041,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 145,
-   "peak_context": 1538,
+   "output_tokens_total": 285,
+   "peak_context": 1932,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 32,
-    "model_calls": 88,
-    "skill_body": 521,
-    "script_output": 41,
-    "skill_reference": 301,
-    "final": 57
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 78,
+    "model_calls": 140,
+    "skill_body": 629,
+    "script_output": 69,
+    "skill_reference": 372,
+    "final": 145
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.667,
-   "cost_usd": 0.015916,
-   "cost_usd_ideal_cache": 0.010933,
+   "tool_latency_s": 1.236,
+   "cost_usd": 0.021864,
+   "cost_usd_ideal_cache": 0.015782,
    "passed": true,
    "checks": [
     {
@@ -2759,30 +2759,30 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 587,
-     "uncached_input": 587,
+     "input_tokens": 722,
+     "uncached_input": 722,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 32
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 78
      }
     },
     {
      "round": 2,
-     "input_tokens": 1129,
-     "uncached_input": 1129,
+     "input_tokens": 1387,
+     "uncached_input": 1387,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 67,
+     "output_tokens": 104,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -2790,40 +2790,40 @@
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 32,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 78,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1538,
-     "uncached_input": 1538,
+     "input_tokens": 1932,
+     "uncached_input": 1932,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 57,
+     "output_tokens": 145,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 32,
-      "model_calls": 88,
-      "skill_body": 521,
-      "script_output": 41,
-      "skill_reference": 301
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 78,
+      "model_calls": 140,
+      "skill_body": 629,
+      "script_output": 69,
+      "skill_reference": 372
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 143,
+   "offcontext_tokens": 220,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 1450,
+   "unloaded_tokens": 2156,
    "unloaded_files": 6,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md",
@@ -2839,27 +2839,27 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 3,
-   "input_tokens_total": 3287,
-   "uncached_input_total": 3287,
+   "input_tokens_total": 3966,
+   "uncached_input_total": 3966,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 147,
-   "peak_context": 1549,
+   "output_tokens_total": 234,
+   "peak_context": 1907,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 43,
-    "model_calls": 88,
-    "skill_body": 521,
-    "script_output": 41,
-    "skill_reference": 301,
-    "final": 59
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 53,
+    "model_calls": 140,
+    "skill_body": 629,
+    "script_output": 69,
+    "skill_reference": 372,
+    "final": 94
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.489,
-   "cost_usd": 0.016088,
-   "cost_usd_ideal_cache": 0.011033,
+   "tool_latency_s": 1.147,
+   "cost_usd": 0.020544,
+   "cost_usd_ideal_cache": 0.014627,
    "passed": true,
    "checks": [
     {
@@ -2899,30 +2899,30 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 598,
-     "uncached_input": 598,
+     "input_tokens": 697,
+     "uncached_input": 697,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 43
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 53
      }
     },
     {
      "round": 2,
-     "input_tokens": 1140,
-     "uncached_input": 1140,
+     "input_tokens": 1362,
+     "uncached_input": 1362,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 67,
+     "output_tokens": 104,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -2930,40 +2930,40 @@
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 43,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 53,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1549,
-     "uncached_input": 1549,
+     "input_tokens": 1907,
+     "uncached_input": 1907,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 59,
+     "output_tokens": 94,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 43,
-      "model_calls": 88,
-      "skill_body": 521,
-      "script_output": 41,
-      "skill_reference": 301
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 53,
+      "model_calls": 140,
+      "skill_body": 629,
+      "script_output": 69,
+      "skill_reference": 372
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 143,
+   "offcontext_tokens": 220,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 1450,
+   "unloaded_tokens": 2156,
    "unloaded_files": 6,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md",
@@ -2979,26 +2979,26 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 2,
-   "input_tokens_total": 2886,
-   "uncached_input_total": 2886,
+   "input_tokens_total": 3533,
+   "uncached_input_total": 3533,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 113,
-   "peak_context": 1198,
+   "output_tokens_total": 237,
+   "peak_context": 1490,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 18,
-    "model_calls": 62,
-    "skill_body": 521,
-    "script_output": 42,
-    "final": 51
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 45,
+    "model_calls": 103,
+    "skill_body": 629,
+    "script_output": 69,
+    "final": 134
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.6,
-   "cost_usd": 0.013804,
-   "cost_usd_ideal_cache": 0.008588,
+   "tool_latency_s": 1.281,
+   "cost_usd": 0.018872,
+   "cost_usd_ideal_cache": 0.012599,
    "passed": true,
    "checks": [
     {
@@ -3038,69 +3038,69 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 573,
-     "uncached_input": 573,
+     "input_tokens": 689,
+     "uncached_input": 689,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 18
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 45
      }
     },
     {
      "round": 2,
-     "input_tokens": 1115,
-     "uncached_input": 1115,
+     "input_tokens": 1354,
+     "uncached_input": 1354,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 41,
+     "output_tokens": 67,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_script"
      ],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 18,
-      "model_calls": 21,
-      "skill_body": 521
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 45,
+      "model_calls": 36,
+      "skill_body": 629
      }
     },
     {
      "round": 3,
-     "input_tokens": 1198,
-     "uncached_input": 1198,
+     "input_tokens": 1490,
+     "uncached_input": 1490,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 51,
+     "output_tokens": 134,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 18,
-      "model_calls": 62,
-      "skill_body": 521,
-      "script_output": 42
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 45,
+      "model_calls": 103,
+      "skill_body": 629,
+      "script_output": 69
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 143,
+   "offcontext_tokens": 220,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 1751,
+   "unloaded_tokens": 2528,
    "unloaded_files": 7,
    "loaded_files": [
     "skills/factory-analyst/SKILL.md"
@@ -3115,26 +3115,26 @@
    "mode": "offline",
    "rounds": 3,
    "tool_calls": 2,
-   "input_tokens_total": 2919,
-   "uncached_input_total": 2919,
+   "input_tokens_total": 3627,
+   "uncached_input_total": 3627,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 101,
-   "peak_context": 1217,
+   "output_tokens_total": 224,
+   "peak_context": 1548,
    "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 25,
-    "model_calls": 50,
-    "skill_body": 521,
-    "script_output": 66,
-    "final": 51
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 63,
+    "model_calls": 79,
+    "skill_body": 629,
+    "script_output": 133,
+    "final": 145
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.646,
-   "cost_usd": 0.013696,
-   "cost_usd_ideal_cache": 0.008445,
+   "tool_latency_s": 1.175,
+   "cost_usd": 0.018988,
+   "cost_usd_ideal_cache": 0.012636,
    "passed": true,
    "checks": [
     {
@@ -3171,6 +3171,1285 @@
    "error": null,
    "stop_details": null,
    "final_answer": "3 חומרים בנקודת ההזמנה או מתחתיה. ייגמרו לפני שמשלוח יגיע: TL-IN-01 (אינסרט חריטה CNMG): 4.8 ימי כיסוי מול 5 ימי אספקה; RM-CB-12 (מוט קרביד 12 מ״מ): 6.1 ימי כיסוי מול 21 ימי אספקה.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 707,
+     "uncached_input": 707,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 36,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 63
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1372,
+     "uncached_input": 1372,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 43,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 63,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1548,
+     "uncached_input": 1548,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 145,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 63,
+      "model_calls": 79,
+      "skill_body": 629,
+      "script_output": 133
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 614,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "q11",
+   "task": "stock_risk",
+   "lang": "en",
+   "approach": "skill",
+   "mode": "offline",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 3576,
+   "uncached_input_total": 3576,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 188,
+   "peak_context": 1531,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 46,
+    "model_calls": 79,
+    "skill_body": 629,
+    "script_output": 133,
+    "final": 109
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 1.156,
+   "cost_usd": 0.018064,
+   "cost_usd_ideal_cache": 0.011824,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number below reorder point",
+     "ok": true,
+     "detail": "want 3 +/- 0"
+    },
+    {
+     "check": "number TL-IN-01 days of cover",
+     "ok": true,
+     "detail": "want 4.8 +/- 0.05"
+    },
+    {
+     "check": "number TL-IN-01 lead time",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number RM-CB-12 days of cover",
+     "ok": true,
+     "detail": "want 6.1 +/- 0.05"
+    },
+    {
+     "check": "number RM-CB-12 lead time",
+     "ok": true,
+     "detail": "want 21 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "3 materials are at or below reorder point. Will run out before a delivery: TL-IN-01 (אינסרט חריטה CNMG): 4.8 days of cover vs 5 days lead time; RM-CB-12 (מוט קרביד 12 מ״מ): 6.1 days of cover vs 21 days lead time.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 690,
+     "uncached_input": 690,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 36,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 46
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1355,
+     "uncached_input": 1355,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 43,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 46,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1531,
+     "uncached_input": 1531,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 109,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 46,
+      "model_calls": 79,
+      "skill_body": 629,
+      "script_output": 133
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 614,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "q12",
+   "task": "late_line",
+   "lang": "en",
+   "approach": "skill",
+   "mode": "offline",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 3480,
+   "uncached_input_total": 3480,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 136,
+   "peak_context": 1459,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 34,
+    "model_calls": 100,
+    "skill_body": 629,
+    "script_output": 52,
+    "final": 36
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 1.178,
+   "cost_usd": 0.01664,
+   "cost_usd_ideal_cache": 0.010419,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 11 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 51 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "As of 2026-09-25, line A has 11 late work orders. Most late: WO-26043, 51 days.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 678,
+     "uncached_input": 678,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 36,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 34
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1343,
+     "uncached_input": 1343,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 64,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 34,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1459,
+     "uncached_input": 1459,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 36,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 34,
+      "model_calls": 100,
+      "skill_body": 629,
+      "script_output": 52
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 2922,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "q13",
+   "task": "late_line",
+   "lang": "he",
+   "approach": "skill",
+   "mode": "offline",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 3564,
+   "uncached_input_total": 3564,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 154,
+   "peak_context": 1487,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 62,
+    "model_calls": 100,
+    "skill_body": 629,
+    "script_output": 52,
+    "final": 54
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 1.176,
+   "cost_usd": 0.017336,
+   "cost_usd_ideal_cache": 0.01093,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 61 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "נכון ל-2026-09-25 יש בקו B 6 הזמנות באיחור. הכי מאחרת: WO-26075, 61 ימים.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 706,
+     "uncached_input": 706,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 36,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 62
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1371,
+     "uncached_input": 1371,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 64,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 62,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1487,
+     "uncached_input": 1487,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 54,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 62,
+      "model_calls": 100,
+      "skill_body": 629,
+      "script_output": 52
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 2922,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "q14",
+   "task": "late_line",
+   "lang": "he",
+   "approach": "skill",
+   "mode": "offline",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 3540,
+   "uncached_input_total": 3540,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 154,
+   "peak_context": 1479,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 54,
+    "model_calls": 100,
+    "skill_body": 629,
+    "script_output": 52,
+    "final": 54
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 1.462,
+   "cost_usd": 0.01724,
+   "cost_usd_ideal_cache": 0.010887,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 36 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "נכון ל-2026-09-10 יש בקו A 5 הזמנות באיחור. הכי מאחרת: WO-26043, 36 ימים.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 698,
+     "uncached_input": 698,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 36,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 54
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1363,
+     "uncached_input": 1363,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 64,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 54,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1479,
+     "uncached_input": 1479,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 54,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 54,
+      "model_calls": 100,
+      "skill_body": 629,
+      "script_output": 52
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 1272,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "q15",
+   "task": "late_line",
+   "lang": "en",
+   "approach": "skill",
+   "mode": "offline",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 3459,
+   "uncached_input_total": 3459,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 136,
+   "peak_context": 1452,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 27,
+    "model_calls": 100,
+    "skill_body": 629,
+    "script_output": 52,
+    "final": 36
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 1.328,
+   "cost_usd": 0.016556,
+   "cost_usd_ideal_cache": 0.010381,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 4 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 54 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "As of 2026-09-18, line B has 4 late work orders. Most late: WO-26075, 54 days.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 671,
+     "uncached_input": 671,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 36,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 27
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1336,
+     "uncached_input": 1336,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 64,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 27,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1452,
+     "uncached_input": 1452,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 36,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 27,
+      "model_calls": 100,
+      "skill_body": 629,
+      "script_output": 52
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 1779,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "q01",
+   "task": "top_downtime",
+   "lang": "en",
+   "approach": "code_exec",
+   "mode": "offline",
+   "rounds": 4,
+   "tool_calls": 6,
+   "input_tokens_total": 6032,
+   "uncached_input_total": 6032,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 822,
+   "peak_context": 2725,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 68,
+    "model_calls": 716,
+    "dir_listing": 95,
+    "source_read": 1188,
+    "script_output": 145,
+    "final": 106
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 4.059,
+   "cost_usd": 0.040568,
+   "cost_usd_ideal_cache": 0.030726,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-06', 'CNC-05', 'CNC-01']"
+    },
+    {
+     "check": "number CNC-06 minutes",
+     "ok": true,
+     "detail": "want 1929 +/- 0"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 1861 +/- 0"
+    },
+    {
+     "check": "number CNC-01 minutes",
+     "ok": true,
+     "detail": "want 1665 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 11 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "Most unplanned downtime: CNC-06 (line B) 1,929 min; CNC-05 (line B) 1,861 min; CNC-01 (line A) 1,665 min.\nWork orders as of 2026-09-25: line A: 22 open, of which 11 late; line B: 12 open, of which 6 late.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 581,
+     "uncached_input": 581,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 26,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 68
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 702,
+     "uncached_input": 702,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 134,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file",
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 68,
+      "model_calls": 26,
+      "dir_listing": 95
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2024,
+     "uncached_input": 2024,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 556,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 68,
+      "model_calls": 160,
+      "dir_listing": 95,
+      "source_read": 1188
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2725,
+     "uncached_input": 2725,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 106,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 68,
+      "model_calls": 716,
+      "dir_listing": 95,
+      "source_read": 1188,
+      "script_output": 145
+     }
+    }
+   ],
+   "audited_calls": 12,
+   "offcontext_tokens": 24678,
+   "offcontext_tool_results": 12,
+   "unloaded_tokens": 2025,
+   "unloaded_files": 9,
+   "loaded_files": [
+    "servers/factory/downtime_pareto.py",
+    "servers/factory/get_work_orders.py",
+    "servers/factory/late_work_orders.py",
+    "servers/factory/search_records.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "q02",
+   "task": "top_downtime",
+   "lang": "he",
+   "approach": "code_exec",
+   "mode": "offline",
+   "rounds": 4,
+   "tool_calls": 6,
+   "input_tokens_total": 6204,
+   "uncached_input_total": 6204,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 877,
+   "peak_context": 2768,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 111,
+    "model_calls": 716,
+    "dir_listing": 95,
+    "source_read": 1188,
+    "script_output": 145,
+    "final": 161
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 1.395,
+   "cost_usd": 0.042356,
+   "cost_usd_ideal_cache": 0.032067,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-04', 'CNC-02']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 2976 +/- 0"
+    },
+    {
+     "check": "number CNC-04 minutes",
+     "ok": true,
+     "detail": "want 1630 +/- 0"
+    },
+    {
+     "check": "number CNC-02 minutes",
+     "ok": true,
+     "detail": "want 1578 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 11 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "שלוש המכונות עם הכי הרבה השבתה לא מתוכננת: CNC-05 (קו B) 2,976 דקות; CNC-04 (קו A) 1,630 דקות; CNC-02 (קו A) 1,578 דקות.\nהזמנות נכון ל-2026-09-25: קו A: 22 פתוחות, מתוכן 11 באיחור; קו B: 12 פתוחות, מתוכן 6 באיחור.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 624,
+     "uncached_input": 624,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 26,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 111
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 745,
+     "uncached_input": 745,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 134,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file",
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 111,
+      "model_calls": 26,
+      "dir_listing": 95
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2067,
+     "uncached_input": 2067,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 556,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 111,
+      "model_calls": 160,
+      "dir_listing": 95,
+      "source_read": 1188
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2768,
+     "uncached_input": 2768,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 161,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 111,
+      "model_calls": 716,
+      "dir_listing": 95,
+      "source_read": 1188,
+      "script_output": 145
+     }
+    }
+   ],
+   "audited_calls": 12,
+   "offcontext_tokens": 24664,
+   "offcontext_tool_results": 12,
+   "unloaded_tokens": 2025,
+   "unloaded_files": 9,
+   "loaded_files": [
+    "servers/factory/downtime_pareto.py",
+    "servers/factory/get_work_orders.py",
+    "servers/factory/late_work_orders.py",
+    "servers/factory/search_records.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "q03",
+   "task": "top_downtime",
+   "lang": "he",
+   "approach": "code_exec",
+   "mode": "offline",
+   "rounds": 4,
+   "tool_calls": 6,
+   "input_tokens_total": 6204,
+   "uncached_input_total": 6204,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 877,
+   "peak_context": 2768,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 111,
+    "model_calls": 716,
+    "dir_listing": 95,
+    "source_read": 1188,
+    "script_output": 145,
+    "final": 161
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 1.178,
+   "cost_usd": 0.042356,
+   "cost_usd_ideal_cache": 0.032067,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-04', 'CNC-07']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 2179 +/- 0"
+    },
+    {
+     "check": "number CNC-04 minutes",
+     "ok": true,
+     "detail": "want 1806 +/- 0"
+    },
+    {
+     "check": "number CNC-07 minutes",
+     "ok": true,
+     "detail": "want 1614 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 11 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "שלוש המכונות עם הכי הרבה השבתה לא מתוכננת: CNC-05 (קו B) 2,179 דקות; CNC-04 (קו A) 1,806 דקות; CNC-07 (קו B) 1,614 דקות.\nהזמנות נכון ל-2026-09-25: קו A: 22 פתוחות, מתוכן 11 באיחור; קו B: 12 פתוחות, מתוכן 6 באיחור.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 624,
+     "uncached_input": 624,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 26,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 111
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 745,
+     "uncached_input": 745,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 134,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file",
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 111,
+      "model_calls": 26,
+      "dir_listing": 95
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2067,
+     "uncached_input": 2067,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 556,
+     "model_latency_s": 0.0,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 111,
+      "model_calls": 160,
+      "dir_listing": 95,
+      "source_read": 1188
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2768,
+     "uncached_input": 2768,
+     "cache_read": 0,
+     "cache_write": 0,
+     "output_tokens": 161,
+     "model_latency_s": 0.0,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 111,
+      "model_calls": 716,
+      "dir_listing": 95,
+      "source_read": 1188,
+      "script_output": 145
+     }
+    }
+   ],
+   "audited_calls": 12,
+   "offcontext_tokens": 24654,
+   "offcontext_tool_results": 12,
+   "unloaded_tokens": 2025,
+   "unloaded_files": 9,
+   "loaded_files": [
+    "servers/factory/downtime_pareto.py",
+    "servers/factory/get_work_orders.py",
+    "servers/factory/late_work_orders.py",
+    "servers/factory/search_records.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "q04",
+   "task": "top_downtime",
+   "lang": "en",
+   "approach": "code_exec",
+   "mode": "offline",
+   "rounds": 4,
+   "tool_calls": 6,
+   "input_tokens_total": 6028,
+   "uncached_input_total": 6028,
+   "cache_read_total": 0,
+   "cache_write_total": 0,
+   "output_tokens_total": 822,
+   "peak_context": 2724,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 67,
+    "model_calls": 716,
+    "dir_listing": 95,
+    "source_read": 1188,
+    "script_output": 145,
+    "final": 106
+   },
+   "model_latency_s": 0.0,
+   "tool_latency_s": 1.371,
+   "cost_usd": 0.040552,
+   "cost_usd_ideal_cache": 0.030721,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-01', 'CNC-08']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 2380 +/- 0"
+    },
+    {
+     "check": "number CNC-01 minutes",
+     "ok": true,
+     "detail": "want 1800 +/- 0"
+    },
+    {
+     "check": "number CNC-08 minutes",
+     "ok": true,
+     "detail": "want 1785 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 3 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "Most unplanned downtime: CNC-05 (line B) 2,380 min; CNC-01 (line A) 1,800 min; CNC-08 (line B) 1,785 min.\nWork orders as of 2026-09-16: line A: 22 open, of which 5 late; line B: 12 open, of which 3 late.",
    "per_round": [
     {
      "round": 1,
@@ -3178,791 +4457,25 @@
      "uncached_input": 580,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 25
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 1122,
-     "uncached_input": 1122,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 29,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_script"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 25,
-      "model_calls": 21,
-      "skill_body": 521
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1217,
-     "uncached_input": 1217,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 51,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 25,
-      "model_calls": 50,
-      "skill_body": 521,
-      "script_output": 66
-     }
-    }
-   ],
-   "audited_calls": 1,
-   "offcontext_tokens": 346,
-   "offcontext_tool_results": 1,
-   "unloaded_tokens": 1751,
-   "unloaded_files": 7,
-   "loaded_files": [
-    "skills/factory-analyst/SKILL.md"
-   ],
-   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
-  },
-  {
-   "qid": "q11",
-   "task": "stock_risk",
-   "lang": "en",
-   "approach": "skill",
-   "mode": "offline",
-   "rounds": 3,
-   "tool_calls": 2,
-   "input_tokens_total": 2979,
-   "uncached_input_total": 2979,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 111,
-   "peak_context": 1237,
-   "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 45,
-    "model_calls": 50,
-    "skill_body": 521,
-    "script_output": 66,
-    "final": 61
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 1.715,
-   "cost_usd": 0.014136,
-   "cost_usd_ideal_cache": 0.008753,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_all",
-     "ok": true,
-     "detail": "all present"
-    },
-    {
-     "check": "number below reorder point",
-     "ok": true,
-     "detail": "want 3 +/- 0"
-    },
-    {
-     "check": "number TL-IN-01 days of cover",
-     "ok": true,
-     "detail": "want 4.8 +/- 0.05"
-    },
-    {
-     "check": "number TL-IN-01 lead time",
-     "ok": true,
-     "detail": "want 5 +/- 0"
-    },
-    {
-     "check": "number RM-CB-12 days of cover",
-     "ok": true,
-     "detail": "want 6.1 +/- 0.05"
-    },
-    {
-     "check": "number RM-CB-12 lead time",
-     "ok": true,
-     "detail": "want 21 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "3 materials are at or below reorder point. Will run out before a delivery: TL-IN-01 (אינסרט חריטה CNMG): 4.8 days of cover vs 5 days lead time; RM-CB-12 (מוט קרביד 12 מ״מ): 6.1 days of cover vs 21 days lead time.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 600,
-     "uncached_input": 600,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 21,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 1142,
-     "uncached_input": 1142,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 29,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_script"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45,
-      "model_calls": 21,
-      "skill_body": 521
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1237,
-     "uncached_input": 1237,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 61,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 45,
-      "model_calls": 50,
-      "skill_body": 521,
-      "script_output": 66
-     }
-    }
-   ],
-   "audited_calls": 1,
-   "offcontext_tokens": 346,
-   "offcontext_tool_results": 1,
-   "unloaded_tokens": 1751,
-   "unloaded_files": 7,
-   "loaded_files": [
-    "skills/factory-analyst/SKILL.md"
-   ],
-   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
-  },
-  {
-   "qid": "q12",
-   "task": "late_line",
-   "lang": "en",
-   "approach": "skill",
-   "mode": "offline",
-   "rounds": 3,
-   "tool_calls": 2,
-   "input_tokens_total": 2911,
-   "uncached_input_total": 2911,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 84,
-   "peak_context": 1197,
-   "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 31,
-    "model_calls": 61,
-    "skill_body": 521,
-    "script_output": 29,
-    "final": 23
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 1.539,
-   "cost_usd": 0.013324,
-   "cost_usd_ideal_cache": 0.008008,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_all",
-     "ok": true,
-     "detail": "all present"
-    },
-    {
-     "check": "number late count",
-     "ok": true,
-     "detail": "want 11 +/- 0"
-    },
-    {
-     "check": "number days late",
-     "ok": true,
-     "detail": "want 51 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "As of 2026-09-25, line A has 11 late work orders. Most late: WO-26043, 51 days.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 586,
-     "uncached_input": 586,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 21,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 31
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 1128,
-     "uncached_input": 1128,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 40,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_script"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 31,
-      "model_calls": 21,
-      "skill_body": 521
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1197,
-     "uncached_input": 1197,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 23,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 31,
-      "model_calls": 61,
-      "skill_body": 521,
-      "script_output": 29
-     }
-    }
-   ],
-   "audited_calls": 1,
-   "offcontext_tokens": 1920,
-   "offcontext_tool_results": 1,
-   "unloaded_tokens": 1751,
-   "unloaded_files": 7,
-   "loaded_files": [
-    "skills/factory-analyst/SKILL.md"
-   ],
-   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
-  },
-  {
-   "qid": "q13",
-   "task": "late_line",
-   "lang": "he",
-   "approach": "skill",
-   "mode": "offline",
-   "rounds": 3,
-   "tool_calls": 2,
-   "input_tokens_total": 2889,
-   "uncached_input_total": 2889,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 82,
-   "peak_context": 1189,
-   "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 24,
-    "model_calls": 61,
-    "skill_body": 521,
-    "script_output": 28,
-    "final": 21
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 1.625,
-   "cost_usd": 0.013196,
-   "cost_usd_ideal_cache": 0.007925,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_all",
-     "ok": true,
-     "detail": "all present"
-    },
-    {
-     "check": "number late count",
-     "ok": true,
-     "detail": "want 6 +/- 0"
-    },
-    {
-     "check": "number days late",
-     "ok": true,
-     "detail": "want 61 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "נכון ל-2026-09-25 יש בקו B 6 הזמנות באיחור. הכי מאחרת: WO-26075, 61 ימים.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 579,
-     "uncached_input": 579,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 21,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 1121,
-     "uncached_input": 1121,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 40,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_script"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24,
-      "model_calls": 21,
-      "skill_body": 521
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1189,
-     "uncached_input": 1189,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 21,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24,
-      "model_calls": 61,
-      "skill_body": 521,
-      "script_output": 28
-     }
-    }
-   ],
-   "audited_calls": 1,
-   "offcontext_tokens": 1920,
-   "offcontext_tool_results": 1,
-   "unloaded_tokens": 1751,
-   "unloaded_files": 7,
-   "loaded_files": [
-    "skills/factory-analyst/SKILL.md"
-   ],
-   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
-  },
-  {
-   "qid": "q14",
-   "task": "late_line",
-   "lang": "he",
-   "approach": "skill",
-   "mode": "offline",
-   "rounds": 3,
-   "tool_calls": 2,
-   "input_tokens_total": 2880,
-   "uncached_input_total": 2880,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 82,
-   "peak_context": 1186,
-   "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 21,
-    "model_calls": 61,
-    "skill_body": 521,
-    "script_output": 28,
-    "final": 21
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 1.628,
-   "cost_usd": 0.01316,
-   "cost_usd_ideal_cache": 0.007909,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_all",
-     "ok": true,
-     "detail": "all present"
-    },
-    {
-     "check": "number late count",
-     "ok": true,
-     "detail": "want 5 +/- 0"
-    },
-    {
-     "check": "number days late",
-     "ok": true,
-     "detail": "want 36 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "נכון ל-2026-09-10 יש בקו A 5 הזמנות באיחור. הכי מאחרת: WO-26043, 36 ימים.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 576,
-     "uncached_input": 576,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 21,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 21
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 1118,
-     "uncached_input": 1118,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 40,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_script"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 21,
-      "model_calls": 21,
-      "skill_body": 521
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1186,
-     "uncached_input": 1186,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 21,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 21,
-      "model_calls": 61,
-      "skill_body": 521,
-      "script_output": 28
-     }
-    }
-   ],
-   "audited_calls": 1,
-   "offcontext_tokens": 832,
-   "offcontext_tool_results": 1,
-   "unloaded_tokens": 1751,
-   "unloaded_files": 7,
-   "loaded_files": [
-    "skills/factory-analyst/SKILL.md"
-   ],
-   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
-  },
-  {
-   "qid": "q15",
-   "task": "late_line",
-   "lang": "en",
-   "approach": "skill",
-   "mode": "offline",
-   "rounds": 3,
-   "tool_calls": 2,
-   "input_tokens_total": 2889,
-   "uncached_input_total": 2889,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 83,
-   "peak_context": 1189,
-   "final_context": {
-    "system": 81,
-    "skill_metadata": 153,
-    "tool_definitions": 321,
-    "user": 24,
-    "model_calls": 61,
-    "skill_body": 521,
-    "script_output": 28,
-    "final": 22
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 1.453,
-   "cost_usd": 0.013216,
-   "cost_usd_ideal_cache": 0.007945,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_all",
-     "ok": true,
-     "detail": "all present"
-    },
-    {
-     "check": "number late count",
-     "ok": true,
-     "detail": "want 4 +/- 0"
-    },
-    {
-     "check": "number days late",
-     "ok": true,
-     "detail": "want 54 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "As of 2026-09-18, line B has 4 late work orders. Most late: WO-26075, 54 days.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 579,
-     "uncached_input": 579,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 21,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 1121,
-     "uncached_input": 1121,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 40,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_script"
-     ],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24,
-      "model_calls": 21,
-      "skill_body": 521
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1189,
-     "uncached_input": 1189,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 22,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 81,
-      "skill_metadata": 153,
-      "tool_definitions": 321,
-      "user": 24,
-      "model_calls": 61,
-      "skill_body": 521,
-      "script_output": 28
-     }
-    }
-   ],
-   "audited_calls": 1,
-   "offcontext_tokens": 1160,
-   "offcontext_tool_results": 1,
-   "unloaded_tokens": 1751,
-   "unloaded_files": 7,
-   "loaded_files": [
-    "skills/factory-analyst/SKILL.md"
-   ],
-   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
-  },
-  {
-   "qid": "q01",
-   "task": "top_downtime",
-   "lang": "en",
-   "approach": "code_exec",
-   "mode": "offline",
-   "rounds": 4,
-   "tool_calls": 6,
-   "input_tokens_total": 4703,
-   "uncached_input_total": 4703,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 494,
-   "peak_context": 2007,
-   "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 54,
-    "model_calls": 436,
-    "dir_listing": 59,
-    "source_read": 928,
-    "script_output": 75,
-    "final": 58
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 1.512,
-   "cost_usd": 0.028692,
-   "cost_usd_ideal_cache": 0.020454,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_in_order",
-     "ok": true,
-     "detail": "order ['CNC-06', 'CNC-05', 'CNC-01']"
-    },
-    {
-     "check": "number CNC-06 minutes",
-     "ok": true,
-     "detail": "want 1929 +/- 0"
-    },
-    {
-     "check": "number CNC-05 minutes",
-     "ok": true,
-     "detail": "want 1861 +/- 0"
-    },
-    {
-     "check": "number CNC-01 minutes",
-     "ok": true,
-     "detail": "want 1665 +/- 0"
-    },
-    {
-     "check": "number line A open",
-     "ok": true,
-     "detail": "want 22 +/- 0"
-    },
-    {
-     "check": "number line A late",
-     "ok": true,
-     "detail": "want 11 +/- 0"
-    },
-    {
-     "check": "number line B open",
-     "ok": true,
-     "detail": "want 12 +/- 0"
-    },
-    {
-     "check": "number line B late",
-     "ok": true,
-     "detail": "want 6 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "Most unplanned downtime: CNC-06 (line B) 1,929 min; CNC-05 (line B) 1,861 min; CNC-01 (line A) 1,665 min.\nWork orders as of 2026-09-25: line A: 22 open, of which 11 late; line B: 12 open, of which 6 late.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 509,
-     "uncached_input": 509,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 54
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 67
      }
     },
     {
      "round": 2,
-     "input_tokens": 585,
-     "uncached_input": 585,
+     "input_tokens": 701,
+     "uncached_input": 701,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 89,
+     "output_tokens": 134,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -3972,572 +4485,59 @@
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 54,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 67,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 1602,
-     "uncached_input": 1602,
+     "input_tokens": 2023,
+     "uncached_input": 2023,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 330,
+     "output_tokens": 556,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 54,
-      "model_calls": 106,
-      "dir_listing": 59,
-      "source_read": 928
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 67,
+      "model_calls": 160,
+      "dir_listing": 95,
+      "source_read": 1188
      }
     },
     {
      "round": 4,
-     "input_tokens": 2007,
-     "uncached_input": 2007,
+     "input_tokens": 2724,
+     "uncached_input": 2724,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 58,
+     "output_tokens": 106,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 54,
-      "model_calls": 436,
-      "dir_listing": 59,
-      "source_read": 928,
-      "script_output": 75
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 67,
+      "model_calls": 716,
+      "dir_listing": 95,
+      "source_read": 1188,
+      "script_output": 145
      }
     }
    ],
    "audited_calls": 12,
-   "offcontext_tokens": 14863,
+   "offcontext_tokens": 23378,
    "offcontext_tool_results": 12,
-   "unloaded_tokens": 1525,
-   "unloaded_files": 9,
-   "loaded_files": [
-    "servers/factory/downtime_pareto.py",
-    "servers/factory/get_work_orders.py",
-    "servers/factory/late_work_orders.py",
-    "servers/factory/search_records.py"
-   ],
-   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
-  },
-  {
-   "qid": "q02",
-   "task": "top_downtime",
-   "lang": "he",
-   "approach": "code_exec",
-   "mode": "offline",
-   "rounds": 4,
-   "tool_calls": 6,
-   "input_tokens_total": 4667,
-   "uncached_input_total": 4667,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 497,
-   "peak_context": 1998,
-   "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 45,
-    "model_calls": 436,
-    "dir_listing": 59,
-    "source_read": 928,
-    "script_output": 75,
-    "final": 61
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 1.46,
-   "cost_usd": 0.028608,
-   "cost_usd_ideal_cache": 0.020464,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_in_order",
-     "ok": true,
-     "detail": "order ['CNC-05', 'CNC-04', 'CNC-02']"
-    },
-    {
-     "check": "number CNC-05 minutes",
-     "ok": true,
-     "detail": "want 2976 +/- 0"
-    },
-    {
-     "check": "number CNC-04 minutes",
-     "ok": true,
-     "detail": "want 1630 +/- 0"
-    },
-    {
-     "check": "number CNC-02 minutes",
-     "ok": true,
-     "detail": "want 1578 +/- 0"
-    },
-    {
-     "check": "number line A open",
-     "ok": true,
-     "detail": "want 22 +/- 0"
-    },
-    {
-     "check": "number line A late",
-     "ok": true,
-     "detail": "want 11 +/- 0"
-    },
-    {
-     "check": "number line B open",
-     "ok": true,
-     "detail": "want 12 +/- 0"
-    },
-    {
-     "check": "number line B late",
-     "ok": true,
-     "detail": "want 6 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "שלוש המכונות עם הכי הרבה השבתה לא מתוכננת: CNC-05 (קו B) 2,976 דקות; CNC-04 (קו A) 1,630 דקות; CNC-02 (קו A) 1,578 דקות.\nהזמנות נכון ל-2026-09-25: קו A: 22 פתוחות, מתוכן 11 באיחור; קו B: 12 פתוחות, מתוכן 6 באיחור.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 500,
-     "uncached_input": 500,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 17,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "list_dir"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 576,
-     "uncached_input": 576,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 89,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file",
-      "read_file",
-      "read_file",
-      "read_file"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 17,
-      "dir_listing": 59
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1593,
-     "uncached_input": 1593,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 330,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_python"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 106,
-      "dir_listing": 59,
-      "source_read": 928
-     }
-    },
-    {
-     "round": 4,
-     "input_tokens": 1998,
-     "uncached_input": 1998,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 61,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 436,
-      "dir_listing": 59,
-      "source_read": 928,
-      "script_output": 75
-     }
-    }
-   ],
-   "audited_calls": 12,
-   "offcontext_tokens": 14854,
-   "offcontext_tool_results": 12,
-   "unloaded_tokens": 1525,
-   "unloaded_files": 9,
-   "loaded_files": [
-    "servers/factory/downtime_pareto.py",
-    "servers/factory/get_work_orders.py",
-    "servers/factory/late_work_orders.py",
-    "servers/factory/search_records.py"
-   ],
-   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
-  },
-  {
-   "qid": "q03",
-   "task": "top_downtime",
-   "lang": "he",
-   "approach": "code_exec",
-   "mode": "offline",
-   "rounds": 4,
-   "tool_calls": 6,
-   "input_tokens_total": 4667,
-   "uncached_input_total": 4667,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 497,
-   "peak_context": 1998,
-   "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 45,
-    "model_calls": 436,
-    "dir_listing": 59,
-    "source_read": 928,
-    "script_output": 75,
-    "final": 61
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 1.658,
-   "cost_usd": 0.028608,
-   "cost_usd_ideal_cache": 0.020464,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_in_order",
-     "ok": true,
-     "detail": "order ['CNC-05', 'CNC-04', 'CNC-07']"
-    },
-    {
-     "check": "number CNC-05 minutes",
-     "ok": true,
-     "detail": "want 2179 +/- 0"
-    },
-    {
-     "check": "number CNC-04 minutes",
-     "ok": true,
-     "detail": "want 1806 +/- 0"
-    },
-    {
-     "check": "number CNC-07 minutes",
-     "ok": true,
-     "detail": "want 1614 +/- 0"
-    },
-    {
-     "check": "number line A open",
-     "ok": true,
-     "detail": "want 22 +/- 0"
-    },
-    {
-     "check": "number line A late",
-     "ok": true,
-     "detail": "want 11 +/- 0"
-    },
-    {
-     "check": "number line B open",
-     "ok": true,
-     "detail": "want 12 +/- 0"
-    },
-    {
-     "check": "number line B late",
-     "ok": true,
-     "detail": "want 6 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "שלוש המכונות עם הכי הרבה השבתה לא מתוכננת: CNC-05 (קו B) 2,179 דקות; CNC-04 (קו A) 1,806 דקות; CNC-07 (קו B) 1,614 דקות.\nהזמנות נכון ל-2026-09-25: קו A: 22 פתוחות, מתוכן 11 באיחור; קו B: 12 פתוחות, מתוכן 6 באיחור.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 500,
-     "uncached_input": 500,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 17,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "list_dir"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 576,
-     "uncached_input": 576,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 89,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file",
-      "read_file",
-      "read_file",
-      "read_file"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 17,
-      "dir_listing": 59
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1593,
-     "uncached_input": 1593,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 330,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_python"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 106,
-      "dir_listing": 59,
-      "source_read": 928
-     }
-    },
-    {
-     "round": 4,
-     "input_tokens": 1998,
-     "uncached_input": 1998,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 61,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 436,
-      "dir_listing": 59,
-      "source_read": 928,
-      "script_output": 75
-     }
-    }
-   ],
-   "audited_calls": 12,
-   "offcontext_tokens": 14851,
-   "offcontext_tool_results": 12,
-   "unloaded_tokens": 1525,
-   "unloaded_files": 9,
-   "loaded_files": [
-    "servers/factory/downtime_pareto.py",
-    "servers/factory/get_work_orders.py",
-    "servers/factory/late_work_orders.py",
-    "servers/factory/search_records.py"
-   ],
-   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
-  },
-  {
-   "qid": "q04",
-   "task": "top_downtime",
-   "lang": "en",
-   "approach": "code_exec",
-   "mode": "offline",
-   "rounds": 4,
-   "tool_calls": 6,
-   "input_tokens_total": 4703,
-   "uncached_input_total": 4703,
-   "cache_read_total": 0,
-   "cache_write_total": 0,
-   "output_tokens_total": 494,
-   "peak_context": 2007,
-   "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 54,
-    "model_calls": 436,
-    "dir_listing": 59,
-    "source_read": 928,
-    "script_output": 75,
-    "final": 58
-   },
-   "model_latency_s": 0.0,
-   "tool_latency_s": 2.132,
-   "cost_usd": 0.028692,
-   "cost_usd_ideal_cache": 0.020454,
-   "passed": true,
-   "checks": [
-    {
-     "check": "ids_in_order",
-     "ok": true,
-     "detail": "order ['CNC-05', 'CNC-01', 'CNC-08']"
-    },
-    {
-     "check": "number CNC-05 minutes",
-     "ok": true,
-     "detail": "want 2380 +/- 0"
-    },
-    {
-     "check": "number CNC-01 minutes",
-     "ok": true,
-     "detail": "want 1800 +/- 0"
-    },
-    {
-     "check": "number CNC-08 minutes",
-     "ok": true,
-     "detail": "want 1785 +/- 0"
-    },
-    {
-     "check": "number line A open",
-     "ok": true,
-     "detail": "want 22 +/- 0"
-    },
-    {
-     "check": "number line A late",
-     "ok": true,
-     "detail": "want 5 +/- 0"
-    },
-    {
-     "check": "number line B open",
-     "ok": true,
-     "detail": "want 12 +/- 0"
-    },
-    {
-     "check": "number line B late",
-     "ok": true,
-     "detail": "want 3 +/- 0"
-    }
-   ],
-   "error": null,
-   "stop_details": null,
-   "final_answer": "Most unplanned downtime: CNC-05 (line B) 2,380 min; CNC-01 (line A) 1,800 min; CNC-08 (line B) 1,785 min.\nWork orders as of 2026-09-16: line A: 22 open, of which 5 late; line B: 12 open, of which 3 late.",
-   "per_round": [
-    {
-     "round": 1,
-     "input_tokens": 509,
-     "uncached_input": 509,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 17,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "list_dir"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 54
-     }
-    },
-    {
-     "round": 2,
-     "input_tokens": 585,
-     "uncached_input": 585,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 89,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "read_file",
-      "read_file",
-      "read_file",
-      "read_file"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 54,
-      "model_calls": 17,
-      "dir_listing": 59
-     }
-    },
-    {
-     "round": 3,
-     "input_tokens": 1602,
-     "uncached_input": 1602,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 330,
-     "model_latency_s": 0.0,
-     "stop_reason": "tool_use",
-     "calls": [
-      "run_python"
-     ],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 54,
-      "model_calls": 106,
-      "dir_listing": 59,
-      "source_read": 928
-     }
-    },
-    {
-     "round": 4,
-     "input_tokens": 2007,
-     "uncached_input": 2007,
-     "cache_read": 0,
-     "cache_write": 0,
-     "output_tokens": 58,
-     "model_latency_s": 0.0,
-     "stop_reason": "end_turn",
-     "calls": [],
-     "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 54,
-      "model_calls": 436,
-      "dir_listing": 59,
-      "source_read": 928,
-      "script_output": 75
-     }
-    }
-   ],
-   "audited_calls": 12,
-   "offcontext_tokens": 13999,
-   "offcontext_tool_results": 12,
-   "unloaded_tokens": 1525,
+   "unloaded_tokens": 2025,
    "unloaded_files": 9,
    "loaded_files": [
     "servers/factory/downtime_pareto.py",
@@ -4555,26 +4555,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 6,
-   "input_tokens_total": 4679,
-   "uncached_input_total": 4679,
+   "input_tokens_total": 6216,
+   "uncached_input_total": 6216,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 497,
-   "peak_context": 2001,
+   "output_tokens_total": 877,
+   "peak_context": 2771,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 48,
-    "model_calls": 436,
-    "dir_listing": 59,
-    "source_read": 928,
-    "script_output": 75,
-    "final": 61
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 114,
+    "model_calls": 716,
+    "dir_listing": 95,
+    "source_read": 1188,
+    "script_output": 145,
+    "final": 161
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.998,
-   "cost_usd": 0.028656,
-   "cost_usd_ideal_cache": 0.020481,
+   "tool_latency_s": 1.37,
+   "cost_usd": 0.042404,
+   "cost_usd_ideal_cache": 0.032084,
    "passed": true,
    "checks": [
     {
@@ -4624,29 +4624,29 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 503,
-     "uncached_input": 503,
+     "input_tokens": 627,
+     "uncached_input": 627,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 48
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 114
      }
     },
     {
      "round": 2,
-     "input_tokens": 579,
-     "uncached_input": 579,
+     "input_tokens": 748,
+     "uncached_input": 748,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 89,
+     "output_tokens": 134,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
@@ -4656,59 +4656,59 @@
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 48,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 114,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 1596,
-     "uncached_input": 1596,
+     "input_tokens": 2070,
+     "uncached_input": 2070,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 330,
+     "output_tokens": 556,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 48,
-      "model_calls": 106,
-      "dir_listing": 59,
-      "source_read": 928
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 114,
+      "model_calls": 160,
+      "dir_listing": 95,
+      "source_read": 1188
      }
     },
     {
      "round": 4,
-     "input_tokens": 2001,
-     "uncached_input": 2001,
+     "input_tokens": 2771,
+     "uncached_input": 2771,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 161,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 48,
-      "model_calls": 436,
-      "dir_listing": 59,
-      "source_read": 928,
-      "script_output": 75
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 114,
+      "model_calls": 716,
+      "dir_listing": 95,
+      "source_read": 1188,
+      "script_output": 145
      }
     }
    ],
    "audited_calls": 12,
-   "offcontext_tokens": 14858,
+   "offcontext_tokens": 24671,
    "offcontext_tool_results": 12,
-   "unloaded_tokens": 1525,
+   "unloaded_tokens": 2025,
    "unloaded_files": 9,
    "loaded_files": [
     "servers/factory/downtime_pareto.py",
@@ -4726,26 +4726,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2856,
-   "uncached_input_total": 2856,
+   "input_tokens_total": 3566,
+   "uncached_input_total": 3566,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 227,
-   "peak_context": 996,
+   "output_tokens_total": 377,
+   "peak_context": 1327,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 24,
-    "model_calls": 166,
-    "dir_listing": 59,
-    "source_read": 250,
-    "script_output": 42,
-    "final": 61
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 32,
+    "model_calls": 289,
+    "dir_listing": 95,
+    "source_read": 329,
+    "script_output": 69,
+    "final": 88
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 2.068,
-   "cost_usd": 0.015964,
-   "cost_usd_ideal_cache": 0.009892,
+   "tool_latency_s": 1.285,
+   "cost_usd": 0.021804,
+   "cost_usd_ideal_cache": 0.014623,
    "passed": true,
    "checks": [
     {
@@ -4785,88 +4785,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 479,
-     "uncached_input": 479,
+     "input_tokens": 545,
+     "uncached_input": 545,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 32
      }
     },
     {
      "round": 2,
-     "input_tokens": 555,
-     "uncached_input": 555,
+     "input_tokens": 666,
+     "uncached_input": 666,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 33,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 32,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 826,
-     "uncached_input": 826,
+     "input_tokens": 1028,
+     "uncached_input": 1028,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 128,
+     "output_tokens": 230,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 38,
-      "dir_listing": 59,
-      "source_read": 250
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 32,
+      "model_calls": 59,
+      "dir_listing": 95,
+      "source_read": 329
      }
     },
     {
      "round": 4,
-     "input_tokens": 996,
-     "uncached_input": 996,
+     "input_tokens": 1327,
+     "uncached_input": 1327,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 88,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 166,
-      "dir_listing": 59,
-      "source_read": 250,
-      "script_output": 42
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 32,
+      "model_calls": 289,
+      "dir_listing": 95,
+      "source_read": 329,
+      "script_output": 69
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 143,
+   "offcontext_tokens": 220,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2203,
+   "unloaded_tokens": 2884,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/machine_oee.py"
@@ -4881,26 +4881,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2887,
-   "uncached_input_total": 2887,
+   "input_tokens_total": 3750,
+   "uncached_input_total": 3750,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 223,
-   "peak_context": 1003,
+   "output_tokens_total": 434,
+   "peak_context": 1373,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 32,
-    "model_calls": 166,
-    "dir_listing": 59,
-    "source_read": 250,
-    "script_output": 41,
-    "final": 57
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 78,
+    "model_calls": 289,
+    "dir_listing": 95,
+    "source_read": 329,
+    "script_output": 69,
+    "final": 145
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.996,
-   "cost_usd": 0.016008,
-   "cost_usd_ideal_cache": 0.009852,
+   "tool_latency_s": 1.638,
+   "cost_usd": 0.02368,
+   "cost_usd_ideal_cache": 0.01602,
    "passed": true,
    "checks": [
     {
@@ -4940,88 +4940,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 487,
-     "uncached_input": 487,
+     "input_tokens": 591,
+     "uncached_input": 591,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 32
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78
      }
     },
     {
      "round": 2,
-     "input_tokens": 563,
-     "uncached_input": 563,
+     "input_tokens": 712,
+     "uncached_input": 712,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 33,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 32,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 834,
-     "uncached_input": 834,
+     "input_tokens": 1074,
+     "uncached_input": 1074,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 128,
+     "output_tokens": 230,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 32,
-      "model_calls": 38,
-      "dir_listing": 59,
-      "source_read": 250
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 59,
+      "dir_listing": 95,
+      "source_read": 329
      }
     },
     {
      "round": 4,
-     "input_tokens": 1003,
-     "uncached_input": 1003,
+     "input_tokens": 1373,
+     "uncached_input": 1373,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 57,
+     "output_tokens": 145,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 32,
-      "model_calls": 166,
-      "dir_listing": 59,
-      "source_read": 250,
-      "script_output": 41
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 289,
+      "dir_listing": 95,
+      "source_read": 329,
+      "script_output": 69
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 143,
+   "offcontext_tokens": 220,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2203,
+   "unloaded_tokens": 2884,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/machine_oee.py"
@@ -5036,26 +5036,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2931,
-   "uncached_input_total": 2931,
+   "input_tokens_total": 3650,
+   "uncached_input_total": 3650,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 225,
-   "peak_context": 1014,
+   "output_tokens_total": 383,
+   "peak_context": 1348,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 43,
-    "model_calls": 166,
-    "dir_listing": 59,
-    "source_read": 250,
-    "script_output": 41,
-    "final": 59
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 53,
+    "model_calls": 289,
+    "dir_listing": 95,
+    "source_read": 329,
+    "script_output": 69,
+    "final": 94
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.716,
-   "cost_usd": 0.016224,
-   "cost_usd_ideal_cache": 0.009953,
+   "tool_latency_s": 1.369,
+   "cost_usd": 0.02226,
+   "cost_usd_ideal_cache": 0.01486,
    "passed": true,
    "checks": [
     {
@@ -5095,88 +5095,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 498,
-     "uncached_input": 498,
+     "input_tokens": 566,
+     "uncached_input": 566,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 43
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 53
      }
     },
     {
      "round": 2,
-     "input_tokens": 574,
-     "uncached_input": 574,
+     "input_tokens": 687,
+     "uncached_input": 687,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 33,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 43,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 53,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 845,
-     "uncached_input": 845,
+     "input_tokens": 1049,
+     "uncached_input": 1049,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 128,
+     "output_tokens": 230,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 43,
-      "model_calls": 38,
-      "dir_listing": 59,
-      "source_read": 250
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 53,
+      "model_calls": 59,
+      "dir_listing": 95,
+      "source_read": 329
      }
     },
     {
      "round": 4,
-     "input_tokens": 1014,
-     "uncached_input": 1014,
+     "input_tokens": 1348,
+     "uncached_input": 1348,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 59,
+     "output_tokens": 94,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 43,
-      "model_calls": 166,
-      "dir_listing": 59,
-      "source_read": 250,
-      "script_output": 41
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 53,
+      "model_calls": 289,
+      "dir_listing": 95,
+      "source_read": 329,
+      "script_output": 69
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 143,
+   "offcontext_tokens": 220,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2203,
+   "unloaded_tokens": 2884,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/machine_oee.py"
@@ -5191,26 +5191,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2832,
-   "uncached_input_total": 2832,
+   "input_tokens_total": 3618,
+   "uncached_input_total": 3618,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 217,
-   "peak_context": 990,
+   "output_tokens_total": 423,
+   "peak_context": 1340,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 18,
-    "model_calls": 166,
-    "dir_listing": 59,
-    "source_read": 250,
-    "script_output": 42,
-    "final": 51
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 45,
+    "model_calls": 289,
+    "dir_listing": 95,
+    "source_read": 329,
+    "script_output": 69,
+    "final": 134
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.57,
-   "cost_usd": 0.015668,
-   "cost_usd_ideal_cache": 0.009658,
+   "tool_latency_s": 1.336,
+   "cost_usd": 0.022932,
+   "cost_usd_ideal_cache": 0.015616,
    "passed": true,
    "checks": [
     {
@@ -5250,88 +5250,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 473,
-     "uncached_input": 473,
+     "input_tokens": 558,
+     "uncached_input": 558,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 18
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45
      }
     },
     {
      "round": 2,
-     "input_tokens": 549,
-     "uncached_input": 549,
+     "input_tokens": 679,
+     "uncached_input": 679,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 33,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 18,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 820,
-     "uncached_input": 820,
+     "input_tokens": 1041,
+     "uncached_input": 1041,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 128,
+     "output_tokens": 230,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 18,
-      "model_calls": 38,
-      "dir_listing": 59,
-      "source_read": 250
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 59,
+      "dir_listing": 95,
+      "source_read": 329
      }
     },
     {
      "round": 4,
-     "input_tokens": 990,
-     "uncached_input": 990,
+     "input_tokens": 1340,
+     "uncached_input": 1340,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 51,
+     "output_tokens": 134,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 18,
-      "model_calls": 166,
-      "dir_listing": 59,
-      "source_read": 250,
-      "script_output": 42
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 289,
+      "dir_listing": 95,
+      "source_read": 329,
+      "script_output": 69
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 143,
+   "offcontext_tokens": 220,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2203,
+   "unloaded_tokens": 2884,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/machine_oee.py"
@@ -5346,26 +5346,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2632,
-   "uncached_input_total": 2632,
+   "input_tokens_total": 3386,
+   "uncached_input_total": 3386,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 219,
-   "peak_context": 895,
+   "output_tokens_total": 428,
+   "peak_context": 1234,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 25,
-    "model_calls": 168,
-    "dir_listing": 59,
-    "source_read": 122,
-    "script_output": 66,
-    "final": 51
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 63,
+    "model_calls": 283,
+    "dir_listing": 95,
+    "source_read": 147,
+    "script_output": 133,
+    "final": 145
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.652,
-   "cost_usd": 0.014908,
-   "cost_usd_ideal_cache": 0.009202,
+   "tool_latency_s": 1.45,
+   "cost_usd": 0.022104,
+   "cost_usd_ideal_cache": 0.01516,
    "passed": true,
    "checks": [
     {
@@ -5405,88 +5405,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 480,
-     "uncached_input": 480,
+     "input_tokens": 576,
+     "uncached_input": 576,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 25
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 63
      }
     },
     {
      "round": 2,
-     "input_tokens": 556,
-     "uncached_input": 556,
+     "input_tokens": 697,
+     "uncached_input": 697,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 23,
+     "output_tokens": 35,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 25,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 63,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 701,
-     "uncached_input": 701,
+     "input_tokens": 879,
+     "uncached_input": 879,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 128,
+     "output_tokens": 222,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 25,
-      "model_calls": 40,
-      "dir_listing": 59,
-      "source_read": 122
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 63,
+      "model_calls": 61,
+      "dir_listing": 95,
+      "source_read": 147
      }
     },
     {
      "round": 4,
-     "input_tokens": 895,
-     "uncached_input": 895,
+     "input_tokens": 1234,
+     "uncached_input": 1234,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 51,
+     "output_tokens": 145,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 25,
-      "model_calls": 168,
-      "dir_listing": 59,
-      "source_read": 122,
-      "script_output": 66
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 63,
+      "model_calls": 283,
+      "dir_listing": 95,
+      "source_read": 147,
+      "script_output": 133
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 346,
+   "offcontext_tokens": 614,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2331,
+   "unloaded_tokens": 3066,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/inventory_alerts.py"
@@ -5501,26 +5501,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2712,
-   "uncached_input_total": 2712,
+   "input_tokens_total": 3318,
+   "uncached_input_total": 3318,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 229,
-   "peak_context": 915,
+   "output_tokens_total": 392,
+   "peak_context": 1217,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 45,
-    "model_calls": 168,
-    "dir_listing": 59,
-    "source_read": 122,
-    "script_output": 66,
-    "final": 61
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 46,
+    "model_calls": 283,
+    "dir_listing": 95,
+    "source_read": 147,
+    "script_output": 133,
+    "final": 109
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.645,
-   "cost_usd": 0.015428,
-   "cost_usd_ideal_cache": 0.009514,
+   "tool_latency_s": 1.631,
+   "cost_usd": 0.021112,
+   "cost_usd_ideal_cache": 0.014345,
    "passed": true,
    "checks": [
     {
@@ -5560,88 +5560,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 500,
-     "uncached_input": 500,
+     "input_tokens": 559,
+     "uncached_input": 559,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 46
      }
     },
     {
      "round": 2,
-     "input_tokens": 576,
-     "uncached_input": 576,
+     "input_tokens": 680,
+     "uncached_input": 680,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 23,
+     "output_tokens": 35,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 46,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 721,
-     "uncached_input": 721,
+     "input_tokens": 862,
+     "uncached_input": 862,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 128,
+     "output_tokens": 222,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 40,
-      "dir_listing": 59,
-      "source_read": 122
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 46,
+      "model_calls": 61,
+      "dir_listing": 95,
+      "source_read": 147
      }
     },
     {
      "round": 4,
-     "input_tokens": 915,
-     "uncached_input": 915,
+     "input_tokens": 1217,
+     "uncached_input": 1217,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 61,
+     "output_tokens": 109,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 45,
-      "model_calls": 168,
-      "dir_listing": 59,
-      "source_read": 122,
-      "script_output": 66
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 46,
+      "model_calls": 283,
+      "dir_listing": 95,
+      "source_read": 147,
+      "script_output": 133
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 346,
+   "offcontext_tokens": 614,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2331,
+   "unloaded_tokens": 3066,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/inventory_alerts.py"
@@ -5656,26 +5656,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2753,
-   "uncached_input_total": 2753,
+   "input_tokens_total": 3384,
+   "uncached_input_total": 3384,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 211,
-   "peak_context": 941,
+   "output_tokens_total": 355,
+   "peak_context": 1240,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 31,
-    "model_calls": 188,
-    "dir_listing": 59,
-    "source_read": 179,
-    "script_output": 29,
-    "final": 23
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 34,
+    "model_calls": 319,
+    "dir_listing": 95,
+    "source_read": 227,
+    "script_output": 52,
+    "final": 36
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.597,
-   "cost_usd": 0.015232,
-   "cost_usd_ideal_cache": 0.009287,
+   "tool_latency_s": 1.418,
+   "cost_usd": 0.020636,
+   "cost_usd_ideal_cache": 0.013729,
    "passed": true,
    "checks": [
     {
@@ -5700,88 +5700,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 486,
-     "uncached_input": 486,
+     "input_tokens": 547,
+     "uncached_input": 547,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 31
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 34
      }
     },
     {
      "round": 2,
-     "input_tokens": 562,
-     "uncached_input": 562,
+     "input_tokens": 668,
+     "uncached_input": 668,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 23,
+     "output_tokens": 34,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 31,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 34,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 764,
-     "uncached_input": 764,
+     "input_tokens": 929,
+     "uncached_input": 929,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 148,
+     "output_tokens": 259,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 31,
-      "model_calls": 40,
-      "dir_listing": 59,
-      "source_read": 179
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 34,
+      "model_calls": 60,
+      "dir_listing": 95,
+      "source_read": 227
      }
     },
     {
      "round": 4,
-     "input_tokens": 941,
-     "uncached_input": 941,
+     "input_tokens": 1240,
+     "uncached_input": 1240,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 23,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 31,
-      "model_calls": 188,
-      "dir_listing": 59,
-      "source_read": 179,
-      "script_output": 29
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 34,
+      "model_calls": 319,
+      "dir_listing": 95,
+      "source_read": 227,
+      "script_output": 52
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 1920,
+   "offcontext_tokens": 2922,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2274,
+   "unloaded_tokens": 2986,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/late_work_orders.py"
@@ -5796,26 +5796,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2724,
-   "uncached_input_total": 2724,
+   "input_tokens_total": 3496,
+   "uncached_input_total": 3496,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 209,
-   "peak_context": 933,
+   "output_tokens_total": 373,
+   "peak_context": 1268,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 24,
-    "model_calls": 188,
-    "dir_listing": 59,
-    "source_read": 179,
-    "script_output": 28,
-    "final": 21
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 62,
+    "model_calls": 319,
+    "dir_listing": 95,
+    "source_read": 227,
+    "script_output": 52,
+    "final": 54
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.647,
-   "cost_usd": 0.015076,
-   "cost_usd_ideal_cache": 0.009203,
+   "tool_latency_s": 1.126,
+   "cost_usd": 0.021444,
+   "cost_usd_ideal_cache": 0.014246,
    "passed": true,
    "checks": [
     {
@@ -5840,88 +5840,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 479,
-     "uncached_input": 479,
+     "input_tokens": 575,
+     "uncached_input": 575,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 62
      }
     },
     {
      "round": 2,
-     "input_tokens": 555,
-     "uncached_input": 555,
+     "input_tokens": 696,
+     "uncached_input": 696,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 23,
+     "output_tokens": 34,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 62,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 757,
-     "uncached_input": 757,
+     "input_tokens": 957,
+     "uncached_input": 957,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 148,
+     "output_tokens": 259,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 40,
-      "dir_listing": 59,
-      "source_read": 179
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 62,
+      "model_calls": 60,
+      "dir_listing": 95,
+      "source_read": 227
      }
     },
     {
      "round": 4,
-     "input_tokens": 933,
-     "uncached_input": 933,
+     "input_tokens": 1268,
+     "uncached_input": 1268,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 54,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 188,
-      "dir_listing": 59,
-      "source_read": 179,
-      "script_output": 28
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 62,
+      "model_calls": 319,
+      "dir_listing": 95,
+      "source_read": 227,
+      "script_output": 52
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 1920,
+   "offcontext_tokens": 2922,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2274,
+   "unloaded_tokens": 2986,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/late_work_orders.py"
@@ -5936,26 +5936,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2712,
-   "uncached_input_total": 2712,
+   "input_tokens_total": 3464,
+   "uncached_input_total": 3464,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 209,
-   "peak_context": 930,
+   "output_tokens_total": 373,
+   "peak_context": 1260,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 21,
-    "model_calls": 188,
-    "dir_listing": 59,
-    "source_read": 179,
-    "script_output": 28,
-    "final": 21
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 54,
+    "model_calls": 319,
+    "dir_listing": 95,
+    "source_read": 227,
+    "script_output": 52,
+    "final": 54
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.634,
-   "cost_usd": 0.015028,
-   "cost_usd_ideal_cache": 0.009186,
+   "tool_latency_s": 1.141,
+   "cost_usd": 0.021316,
+   "cost_usd_ideal_cache": 0.014201,
    "passed": true,
    "checks": [
     {
@@ -5980,88 +5980,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 476,
-     "uncached_input": 476,
+     "input_tokens": 567,
+     "uncached_input": 567,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 21
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 54
      }
     },
     {
      "round": 2,
-     "input_tokens": 552,
-     "uncached_input": 552,
+     "input_tokens": 688,
+     "uncached_input": 688,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 23,
+     "output_tokens": 34,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 21,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 54,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 754,
-     "uncached_input": 754,
+     "input_tokens": 949,
+     "uncached_input": 949,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 148,
+     "output_tokens": 259,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 21,
-      "model_calls": 40,
-      "dir_listing": 59,
-      "source_read": 179
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 54,
+      "model_calls": 60,
+      "dir_listing": 95,
+      "source_read": 227
      }
     },
     {
      "round": 4,
-     "input_tokens": 930,
-     "uncached_input": 930,
+     "input_tokens": 1260,
+     "uncached_input": 1260,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 21,
+     "output_tokens": 54,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 21,
-      "model_calls": 188,
-      "dir_listing": 59,
-      "source_read": 179,
-      "script_output": 28
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 54,
+      "model_calls": 319,
+      "dir_listing": 95,
+      "source_read": 227,
+      "script_output": 52
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 832,
+   "offcontext_tokens": 1272,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2274,
+   "unloaded_tokens": 2986,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/late_work_orders.py"
@@ -6076,26 +6076,26 @@
    "mode": "offline",
    "rounds": 4,
    "tool_calls": 3,
-   "input_tokens_total": 2724,
-   "uncached_input_total": 2724,
+   "input_tokens_total": 3356,
+   "uncached_input_total": 3356,
    "cache_read_total": 0,
    "cache_write_total": 0,
-   "output_tokens_total": 210,
-   "peak_context": 933,
+   "output_tokens_total": 355,
+   "peak_context": 1233,
    "final_context": {
-    "system": 121,
-    "tool_definitions": 334,
-    "user": 24,
-    "model_calls": 188,
-    "dir_listing": 59,
-    "source_read": 179,
-    "script_output": 28,
-    "final": 22
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 27,
+    "model_calls": 319,
+    "dir_listing": 95,
+    "source_read": 227,
+    "script_output": 52,
+    "final": 36
    },
    "model_latency_s": 0.0,
-   "tool_latency_s": 1.471,
-   "cost_usd": 0.015096,
-   "cost_usd_ideal_cache": 0.009223,
+   "tool_latency_s": 1.137,
+   "cost_usd": 0.020524,
+   "cost_usd_ideal_cache": 0.01369,
    "passed": true,
    "checks": [
     {
@@ -6120,88 +6120,88 @@
    "per_round": [
     {
      "round": 1,
-     "input_tokens": 479,
-     "uncached_input": 479,
+     "input_tokens": 540,
+     "uncached_input": 540,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 17,
+     "output_tokens": 26,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "list_dir"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 27
      }
     },
     {
      "round": 2,
-     "input_tokens": 555,
-     "uncached_input": 555,
+     "input_tokens": 661,
+     "uncached_input": 661,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 23,
+     "output_tokens": 34,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "read_file"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 17,
-      "dir_listing": 59
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 27,
+      "model_calls": 26,
+      "dir_listing": 95
      }
     },
     {
      "round": 3,
-     "input_tokens": 757,
-     "uncached_input": 757,
+     "input_tokens": 922,
+     "uncached_input": 922,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 148,
+     "output_tokens": 259,
      "model_latency_s": 0.0,
      "stop_reason": "tool_use",
      "calls": [
       "run_python"
      ],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 40,
-      "dir_listing": 59,
-      "source_read": 179
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 27,
+      "model_calls": 60,
+      "dir_listing": 95,
+      "source_read": 227
      }
     },
     {
      "round": 4,
-     "input_tokens": 933,
-     "uncached_input": 933,
+     "input_tokens": 1233,
+     "uncached_input": 1233,
      "cache_read": 0,
      "cache_write": 0,
-     "output_tokens": 22,
+     "output_tokens": 36,
      "model_latency_s": 0.0,
      "stop_reason": "end_turn",
      "calls": [],
      "context": {
-      "system": 121,
-      "tool_definitions": 334,
-      "user": 24,
-      "model_calls": 188,
-      "dir_listing": 59,
-      "source_read": 179,
-      "script_output": 28
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 27,
+      "model_calls": 319,
+      "dir_listing": 95,
+      "source_read": 227,
+      "script_output": 52
      }
     }
    ],
    "audited_calls": 1,
-   "offcontext_tokens": 1160,
+   "offcontext_tokens": 1779,
    "offcontext_tool_results": 1,
-   "unloaded_tokens": 2274,
+   "unloaded_tokens": 2986,
    "unloaded_files": 12,
    "loaded_files": [
     "servers/factory/late_work_orders.py"
