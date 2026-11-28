@@ -6,13 +6,23 @@
 
 The same production task, a factory-floor analyst on top of a read-only MCP server, built three ways: MCP tools, an Agent Skill, and code the model writes against generated MCP wrappers. All three call the same server with the same masking and audit log. The only difference is what passes through the model. A 15-question eval (Hebrew and English) grades the answers, and every token count comes from the Claude API's `count_tokens` endpoint.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
+  <img alt="Three approaches, one MCP server. MCP tools put every tool definition and result in the context; the Skill loads its instructions on demand and only script output; agent-written code sees only the wrappers it opens and its stdout." src="docs/architecture-light.svg" width="100%">
+</picture>
+
 Live run on Claude Opus 5.5 (28 Nov 2026, after fixing the eval set): 45/45 for each approach.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="report/live_by_approach-dark.png">
+  <img alt="Live run: context at the largest call 12,072 / 2,137 / 4,585 tokens, model calls 2.7 / 3.1 / 6.4, cost per question $0.089 / $0.021 / $0.053 for MCP tools / Agent Skill / agent-written code." src="report/live_by_approach-light.png" width="100%">
+</picture>
 
 | | MCP tools | Agent Skill | Agent-written code |
 |---|---:|---:|---:|
 | context at the largest call, avg | 12,072 | 2,137 | 4,585 |
 | model calls per question, avg | 2.7 | 3.1 | 6.4 |
-| cost per question | $0.090 | $0.021 | $0.053 |
+| cost per question | $0.089 | $0.021 | $0.053 |
 
 The first live run scored 37/45, and none of its 8 failures had a wrong number. Three came from an ambiguous question ("open orders"), five from the grader or the question spec. I fixed the set and the grader, added tests, and ran it again. Both runs are kept in `report/`.
 
@@ -85,7 +95,7 @@ Limits: the data is synthetic (8 CNC machines, 86 days), two runs are not statis
 | סבבים, ממוצע | 2.7 | 3.1 | 6.4 |
 | context בקריאה הגדולה, ממוצע | 12,072 | 2,137 | 4,585 |
 | סכום input לשאלה, ממוצע | 23,380 | 5,024 | 17,792 |
-| עלות בפועל לשאלה | $0.090 | $0.021 | $0.053 |
+| עלות בפועל לשאלה | $0.089 | $0.021 | $0.053 |
 
 עלות כוללת: $2.46. התוצאות: `report/results-live-2.json`. אותו סדר כמו ב-offline ובריצה הראשונה: Skill הכי זול, MCP מכניס הכי הרבה ל-context, וקוד דורש הכי הרבה סבבים.
 

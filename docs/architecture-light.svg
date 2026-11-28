@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="Three approaches, one MCP server. MCP tools put every tool definition and result in the context; the Skill loads its instructions on demand and only script output; agent-written code sees only the wrappers it opens and its stdout.">
+<rect width="960" height="580" rx="12" fill="#fcfcfb"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c3c2b7"/></marker></defs>
+<rect x="330" y="24" width="300" height="44" rx="8" fill="#ffffff" stroke="#c3c2b7"/>
+<text x="480" y="51" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="middle">15 questions, Hebrew and English</text>
+<path d="M480,68 L180.0,100" stroke="#c3c2b7" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="36" y="104" width="288" height="320" rx="10" fill="#ffffff" stroke="#e1e0d9"/>
+<rect x="36" y="104" width="288" height="6" rx="3" fill="#2a78d6"/>
+<text x="54" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0b0b0b" text-anchor="start">A. MCP tools</text>
+<text x="54" y="170" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#6f6d68" text-anchor="start">ENTERS THE CONTEXT</text>
+<rect x="48" y="180" width="264" height="60" rx="6" fill="#eaf2fb"/>
+<text x="60" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#0b0b0b" text-anchor="start">all 10 tool definitions</text>
+<text x="60" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#0b0b0b" text-anchor="start">every tool result, in full</text>
+<text x="54" y="266" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#6f6d68" text-anchor="start">STAYS OUT</text>
+<text x="60" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#52514e" text-anchor="start">nothing</text>
+<line x1="54" y1="356" x2="306" y2="356" stroke="#e1e0d9"/>
+<text x="54" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="start">12,072</text>
+<text x="54" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6f6d68" text-anchor="start">tokens at the largest call, live-run average</text>
+<path d="M180.0,424 L180.0,450" stroke="#c3c2b7" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<path d="M480,68 L492.0,100" stroke="#c3c2b7" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="348" y="104" width="288" height="320" rx="10" fill="#ffffff" stroke="#e1e0d9"/>
+<rect x="348" y="104" width="288" height="6" rx="3" fill="#eb6834"/>
+<text x="366" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0b0b0b" text-anchor="start">B. Agent Skill</text>
+<text x="366" y="170" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#6f6d68" text-anchor="start">ENTERS THE CONTEXT</text>
+<rect x="360" y="180" width="264" height="84" rx="6" fill="#fdefe9"/>
+<text x="372" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#0b0b0b" text-anchor="start">name + description (always)</text>
+<text x="372" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#0b0b0b" text-anchor="start">SKILL.md body when needed</text>
+<text x="372" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#0b0b0b" text-anchor="start">script output only</text>
+<text x="366" y="290" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#6f6d68" text-anchor="start">STAYS OUT</text>
+<text x="372" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#52514e" text-anchor="start">script source</text>
+<text x="372" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#52514e" text-anchor="start">raw rows</text>
+<line x1="366" y1="356" x2="618" y2="356" stroke="#e1e0d9"/>
+<text x="366" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="start">2,137</text>
+<text x="366" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6f6d68" text-anchor="start">tokens at the largest call, live-run average</text>
+<path d="M492.0,424 L492.0,450" stroke="#c3c2b7" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<path d="M480,68 L804.0,100" stroke="#c3c2b7" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="660" y="104" width="288" height="320" rx="10" fill="#ffffff" stroke="#e1e0d9"/>
+<rect x="660" y="104" width="288" height="6" rx="3" fill="#1baf7a"/>
+<text x="678" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0b0b0b" text-anchor="start">C. Agent-written code</text>
+<text x="678" y="170" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#6f6d68" text-anchor="start">ENTERS THE CONTEXT</text>
+<rect x="672" y="180" width="264" height="84" rx="6" fill="#e8f7f1"/>
+<text x="684" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#0b0b0b" text-anchor="start">the wrappers it opens</text>
+<text x="684" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#0b0b0b" text-anchor="start">the code it writes</text>
+<text x="684" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#0b0b0b" text-anchor="start">stdout only</text>
+<text x="678" y="290" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#6f6d68" text-anchor="start">STAYS OUT</text>
+<text x="684" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#52514e" text-anchor="start">raw rows, processed in the sandbox</text>
+<line x1="678" y1="356" x2="930" y2="356" stroke="#e1e0d9"/>
+<text x="678" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="start">4,585</text>
+<text x="678" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6f6d68" text-anchor="start">tokens at the largest call, live-run average</text>
+<path d="M804.0,424 L804.0,450" stroke="#c3c2b7" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="36" y="454" width="912" height="90" rx="10" fill="#f3f2ee" stroke="#c3c2b7"/>
+<text x="60" y="486" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#0b0b0b" text-anchor="start">factory-floor-mcp</text>
+<text x="60" y="512" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#52514e" text-anchor="start">one read-only MCP server, 10 tools · the same masking and audit log for all three</text>
+<text x="60" y="532" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6f6d68" text-anchor="start">data: synthetic workbook, 8 CNC machines, 86 days</text>
+</svg>
