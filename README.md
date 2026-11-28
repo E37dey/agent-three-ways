@@ -2,6 +2,8 @@
 
 Same factory-floor task built three ways (MCP tools, Agent Skill, agent-written code), measured on context, cost and correctness.
 
+Built for self-study and interview prep, not for production use.
+
 ## In English
 
 Built as an answer to an FDE interview question: show the same task through MCP, a Skill and code execution, and explain what changes in context, cost and control. The task is a factory-floor analyst on top of a read-only MCP server. All three approaches call the same server with the same masking and audit log, so the only difference is what passes through the model. A 15-question eval (Hebrew and English) grades the answers, and every token count comes from the Claude API's `count_tokens` endpoint.
