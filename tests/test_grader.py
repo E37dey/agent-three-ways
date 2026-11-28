@@ -54,3 +54,16 @@ def test_every_ground_truth_fact_answer_passes():
     from tasks.compose import compose
     for q in load():
         assert grade(compose(q["task"], q["lang"], q["facts"]), q["expect"])["passed"], q["id"]
+
+
+def test_intro_sentence_then_ranked_list_passes():
+    """Live run, code_exec q03: the intro names the machines by line, the ranked list is correct."""
+    ans = ("CNC-04 בקו A, ו-CNC-06 ו-CNC-05 בקו B. 1. CNC-06 1,929 דקות 2. CNC-05 1,861 3. CNC-01 1,665. "
+           "בקו A יש 22 פתוחות ו-11 באיחור, בקו B יש 12 פתוחות ו-6 באיחור.")
+    assert grade(ans, TOP)["passed"]
+
+
+def test_small_counts_written_as_words():
+    assert 3.0 in extract_numbers("Three materials are at or below their reorder point.")
+    assert 3.0 in extract_numbers("שלושה חומרים מתחת לנקודת ההזמנה")
+    assert extract_numbers("someone said none; אף אחד") == []

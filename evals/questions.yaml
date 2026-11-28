@@ -9,7 +9,8 @@
     as_of: '2026-09-25'
     top: 3
   text: Which 3 machines lost the most unplanned downtime minutes between 2026-08-01 and 2026-08-31, and how many
-    open and how many late work orders (as of 2026-09-25) are on their production lines?
+    open work orders (any status except completed) and how many late ones (as of 2026-09-25) are on their production
+    lines?
   facts:
     top:
     - machine: CNC-06
@@ -67,7 +68,7 @@
     as_of: '2026-09-25'
     top: 3
   text: אילו 3 מכונות איבדו הכי הרבה דקות השבתה לא מתוכננת בין 2026-07-01 ל-2026-07-31, וכמה הזמנות עבודה פתוחות
-    וכמה באיחור (נכון ל-2026-09-25) יש בקווי הייצור שלהן?
+    (כל הזמנה שלא הושלמה, בכל סטטוס) וכמה באיחור (נכון ל-2026-09-25) יש בקווי הייצור שלהן?
   facts:
     top:
     - machine: CNC-05
@@ -125,7 +126,7 @@
     as_of: '2026-09-25'
     top: 3
   text: 'בספטמבר (2026-09-01 עד 2026-09-24): אילו 3 מכונות צברו הכי הרבה דקות השבתה לא מתוכננת, וכמה הזמנות פתוחות
-    וכמה הזמנות באיחור נכון ל-2026-09-25 יש בקווים שלהן?'
+    (כל הזמנה שלא הושלמה, בכל סטטוס) וכמה הזמנות באיחור נכון ל-2026-09-25 יש בקווים שלהן?'
   facts:
     top:
     - machine: CNC-05
@@ -183,7 +184,7 @@
     as_of: '2026-09-16'
     top: 3
   text: Between 2026-08-15 and 2026-09-15, which 3 machines had the most unplanned downtime minutes? For their production
-    lines, how many work orders are open and how many are late as of 2026-09-16?
+    lines, how many work orders are open (any status except completed) and how many are late as of 2026-09-16?
   facts:
     top:
     - machine: CNC-05
@@ -241,7 +242,7 @@
     as_of: '2026-09-25'
     top: 3
   text: על כל התקופה (2026-07-01 עד 2026-09-24), מי 3 המכונות עם הכי הרבה דקות השבתה לא מתוכננת? ותן לכל קו שלהן
-    את מספר ההזמנות הפתוחות ומספר ההזמנות באיחור נכון ל-2026-09-25.
+    את מספר ההזמנות הפתוחות (כל הזמנה שלא הושלמה, בכל סטטוס) ומספר ההזמנות באיחור נכון ל-2026-09-25.
   facts:
     top:
     - machine: CNC-05
@@ -465,9 +466,6 @@
     - TL-IN-01
     - RM-CB-12
     numbers:
-    - value: 3
-      tol: 0
-      label: below reorder point
     - value: 4.8
       tol: 0.05
       label: TL-IN-01 days of cover
@@ -484,6 +482,7 @@
   task: stock_risk
   lang: en
   params: {}
+  asks_below_rop: true
   text: How many materials are at or below their reorder point, and which of them will run out before a new delivery
     can arrive (days of cover vs supplier lead time)?
   facts:
