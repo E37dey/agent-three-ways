@@ -2,6 +2,24 @@
 
 אותה משימת ייצור, בשלוש דרכים: MCP tools, Agent Skill וקוד שהמודל כותב. מדוד, עם סט eval, ועם הסבר מה נכנס ל-context של המודל ומתי.
 
+## In English
+
+The same production task, a factory-floor analyst on top of a read-only MCP server, built three ways: MCP tools, an Agent Skill, and code the model writes against generated MCP wrappers. All three call the same server with the same masking and audit log. The only difference is what passes through the model. A 15-question eval (Hebrew and English) grades the answers, and every token count comes from the Claude API's `count_tokens` endpoint.
+
+Live run on Claude Opus 5.5 (28 Nov 2026, after fixing the eval set): 45/45 for each approach.
+
+| | MCP tools | Agent Skill | Agent-written code |
+|---|---:|---:|---:|
+| context at the largest call, avg | 12,072 | 2,137 | 4,585 |
+| model calls per question, avg | 2.7 | 3.1 | 6.4 |
+| cost per question | $0.090 | $0.021 | $0.053 |
+
+The first live run scored 37/45, and none of its 8 failures had a wrong number. Three came from an ambiguous question ("open orders"), five from the grader or the question spec. I fixed the set and the grader, added tests, and ran it again. Both runs are kept in `report/`.
+
+Limits: the data is synthetic (8 CNC machines, 86 days), two runs are not statistics, and the `run_python` subprocess is not a real sandbox. The rest of this README is in Hebrew.
+
+---
+
 הפרויקט נבנה כתשובה לשאלה מראיון FDE: "תראה לי את אותה משימה דרך MCP, דרך Skill ודרך code execution. מה ההבדל ב-context, בעלות ובבקרה?"
 
 ## התשובה בשורה אחת לכל גישה
@@ -87,13 +105,14 @@ run.py                    offline (ברירת מחדל) או live
 report/                   results.json, RESULTS.md, context_by_approach.png
 ```
 
-השרת הוא [factory-floor-mcp](../factory-floor-mcp) (FastMCP, קריאה בלבד, 10 כלים, מיסוך ו-audit). הוא מותקן כ-editable ולא משתנה מכאן. `common/tokens.py`, `common/factory.py` ו-`approaches/code_exec/gen_wrappers.py` הועתקו מ-agent-internals-lab והותאמו. יש הערה בראש כל קובץ.
+השרת הוא [factory-floor-mcp](https://github.com/E37dey/factory-floor-mcp) (FastMCP, קריאה בלבד, 10 כלים, מיסוך ו-audit). הוא מותקן כ-editable ולא משתנה מכאן. `common/tokens.py`, `common/factory.py` ו-`approaches/code_exec/gen_wrappers.py` הועתקו מ-agent-internals-lab והותאמו. יש הערה בראש כל קובץ.
 
 ## הרצה offline (חינם, בלי מפתח)
 
-PowerShell, מתוך תיקיית הפרויקט:
+PowerShell, מתוך תיקיית הפרויקט. שרת ה-MCP צריך לשבת בתיקייה שליד:
 
 ```powershell
+git clone https://github.com/E37dey/factory-floor-mcp ..\factory-floor-mcp
 py -3.14 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pip install -e ..\factory-floor-mcp
