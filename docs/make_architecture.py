@@ -42,7 +42,7 @@ LANES = [
     ("B", "Agent Skill", ["name + description (always)", "SKILL.md body when needed", "script output only"],
      ["script source", "raw rows"]),
     ("C", "Agent-written code", ["the wrappers it opens", "the code it writes", "stdout only"],
-     ["raw rows, processed in the sandbox"]),
+     ["raw rows, processed in a local subprocess"]),
 ]
 
 

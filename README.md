@@ -1,21 +1,25 @@
 # agent-three-ways
 
-אותה משימת ייצור, בשלוש דרכים: MCP tools, Agent Skill וקוד שהמודל כותב. מדוד, עם סט eval, ועם הסבר מה נכנס ל-context של המודל ומתי.
+Same factory-floor task built three ways (MCP tools, Agent Skill, agent-written code), measured on context, cost and correctness.
 
 ## In English
 
-The same production task, a factory-floor analyst on top of a read-only MCP server, built three ways: MCP tools, an Agent Skill, and code the model writes against generated MCP wrappers. All three call the same server with the same masking and audit log. The only difference is what passes through the model. A 15-question eval (Hebrew and English) grades the answers, and every token count comes from the Claude API's `count_tokens` endpoint.
+Built as an answer to an FDE interview question: show the same task through MCP, a Skill and code execution, and explain what changes in context, cost and control. The task is a factory-floor analyst on top of a read-only MCP server. All three approaches call the same server with the same masking and audit log, so the only difference is what passes through the model. A 15-question eval (Hebrew and English) grades the answers, and every token count comes from the Claude API's `count_tokens` endpoint.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
   <img alt="Three approaches, one MCP server. MCP tools put every tool definition and result in the context; the Skill loads its instructions on demand and only script output; agent-written code sees only the wrappers it opens and its stdout." src="docs/architecture-light.svg" width="100%">
 </picture>
 
+- **MCP tools:** every tool definition and every tool result enters the context. Simplest to audit and approve, and expensive when a tool returns rows instead of a summary.
+- **Agent Skill:** only the name and description are always loaded. The SKILL.md body loads when it is needed, references only when they are required, and scripts run without their source entering the context. Cheapest here, but someone has to write the scripts first.
+- **Agent-written code:** the model reads only the wrappers it needs, writes code, and the data stays inside the process. Only stdout comes back. Flexible, but it takes more model calls and needs a real sandbox.
+
 Live run on Claude Opus 5.5 (28 Nov 2026, after fixing the eval set): 45/45 for each approach.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="report/live_by_approach-dark.png">
-  <img alt="Live run: context at the largest call 12,072 / 2,137 / 4,585 tokens, model calls 2.7 / 3.1 / 6.4, cost per question $0.089 / $0.021 / $0.053 for MCP tools / Agent Skill / agent-written code." src="report/live_by_approach-light.png" width="100%">
+  <img alt="Live run: context at the largest call 12,072 / 2,137 / 4,585 tokens, model calls 2.7 / 3.1 / 6.4, cost per question $0.089 / $0.021 / $0.053 for MCP tools / Agent Skill / agent-written code." src="report/live_by_approach-light.png" width="640">
 </picture>
 
 | | MCP tools | Agent Skill | Agent-written code |
@@ -26,9 +30,13 @@ Live run on Claude Opus 5.5 (28 Nov 2026, after fixing the eval set): 45/45 for 
 
 The first live run scored 37/45, and none of its 8 failures had a wrong number. Three came from an ambiguous question ("open orders"), five from the grader or the question spec. I fixed the set and the grader, added tests, and ran it again. Both runs are kept in `report/`.
 
-Limits: the data is synthetic (8 CNC machines, 86 days), two runs are not statistics, and the `run_python` subprocess is not a real sandbox. The rest of this README is in Hebrew.
+Limits: the data is synthetic (8 CNC machines, 86 days), two runs are not statistics, and the `run_python` subprocess is not a real sandbox.
+
+A step-by-step walkthrough of what enters the context, with exact numbers, is in [docs/HOW_CONTEXT_WORKS.md](docs/HOW_CONTEXT_WORKS.md) (Hebrew). The rest of this README is in Hebrew.
 
 ---
+
+אותה משימת ייצור, בשלוש דרכים: MCP tools, Agent Skill וקוד שהמודל כותב. מדוד, עם סט eval, ועם הסבר מה נכנס ל-context של המודל ומתי.
 
 הפרויקט נבנה כתשובה לשאלה מראיון FDE: "תראה לי את אותה משימה דרך MCP, דרך Skill ודרך code execution. מה ההבדל ב-context, בעלות ובבקרה?"
 
@@ -40,26 +48,30 @@ Limits: the data is synthetic (8 CNC machines, 86 days), two runs are not statis
 
 ההסבר המלא, צעד אחרי צעד: [docs/HOW_CONTEXT_WORKS.md](docs/HOW_CONTEXT_WORKS.md).
 
-## תוצאות (offline, טוקנים נספרו ב-API)
+## ריצה חיה מול המודל (28.11.2026)
 
-15 שאלות לכל גישה, 4 משפחות משימה, עברית ואנגלית. מסלולי ייחוס רצו offline דרך הכלים האמיתיים, ולא נקרא אף מודל. הטוקנים נספרו במדויק עם `messages.count_tokens` של `claude-opus-5-5` (endpoint חינמי). ה-output לא כולל thinking, שהרצת live תוסיף.
+אותן 15 שאלות, הפעם Claude עצמו בחר כלים, כתב קוד וענה. `claude-opus-5-5`, adaptive thinking. היו שתי ריצות. הראשונה קיבלה 37/45, וכל הכישלונות שלה היו בעיות בסט עצמו (פירוט למטה). אחרי התיקון, הריצה השנייה:
 
 | | A. MCP tools | B. Agent Skill | C. Agent-written code |
 |---|---:|---:|---:|
-| תשובות ייחוס שעוברות את ה-grader | 15/15 | 15/15 | 15/15 |
-| סבבים (קריאות למודל), ממוצע | 2.7 | 3.0 | 4.0 |
-| context בקריאה הגדולה, ממוצע | 12,968 | 1,607 | 1,773 |
-| context בקריאה הגדולה, שיא | 29,214 | 1,932 | 2,771 |
-| סכום input על כל הקריאות, ממוצע | 20,697 | 3,689 | 4,378 |
-| עלות משוערת לשאלה, בלי cache | $0.090 | $0.019 | $0.028 |
-| תוצאות כלים שעובדו מחוץ ל-context, ממוצע | אין, הכול נכנס | 8,870 | 8,870 |
-| רשומות audit בשרת (15 שאלות) | 70 | 70 | 70 |
+| עוברות את ה-grader | 15/15 | 15/15 | 15/15 |
+| סבבים, ממוצע | 2.7 | 3.1 | 6.4 |
+| context בקריאה הגדולה, ממוצע | 12,072 | 2,137 | 4,585 |
+| סכום input לשאלה, ממוצע | 23,380 | 5,024 | 17,792 |
+| עלות בפועל לשאלה | $0.089 | $0.021 | $0.053 |
 
-שלוש הגישות עושות את אותן 70 קריאות לאותו שרת, עם אותו מיסוך ואותו audit. ההבדל הוא רק מה עובר דרך המודל. הטבלה המלאה, כולל פירוק לפי משפחת משימה: [report/RESULTS.md](report/RESULTS.md).
+עלות כוללת: $2.46. התוצאות: `report/results-live-2.json`. אותו סדר כמו ב-offline ובריצה הראשונה: Skill הכי זול, MCP מכניס הכי הרבה ל-context, וקוד דורש הכי הרבה סבבים.
 
-![context by approach](report/context_by_approach.png)
+מה תוקן לפני הריצה:
+- השאלות q01 עד q05 מגדירות עכשיו במפורש "פתוחה": כל הזמנה שלא הושלמה, בכל סטטוס.
+- `ids_in_order` בודק שאפשר לקרוא את המזהים בסדר הנכון, ולא רק לפי האזכור הראשון. רשימה בסדר שגוי עדיין נכשלת, ויש לזה בדיקה.
+- ה-grader קורא מספרים קטנים במילים ("Three", "שלושה"). "אף אחד" לא נספר כ-1.
+- המספר "מתחת לנקודת ההזמנה" נבדק רק ב-q11, שבה השאלה מבקשת אותו (`asks_below_rop` ב-`tasks/specs.yaml`).
 
-## ריצה חיה מול המודל (28.11.2026)
+התשובות של הריצה הראשונה, בבדיקה חוזרת עם ה-grader המתוקן, מקבלות 42/45. שלושת הנותרים הם שאלות ה"פתוחות", שאפשר לבדוק רק בריצה חדשה.
+
+<details>
+<summary>הריצה הראשונה: 37/45, $2.29, וניתוח 8 הכישלונות</summary>
 
 אותן 15 שאלות, הפעם Claude עצמו בחר כלים, כתב קוד וענה. `claude-opus-5-5`, adaptive thinking. עלות כוללת: $2.29 (ההערכה מראש הייתה $6.29). התוצאות המלאות: `report/results-live.json`.
 
@@ -79,25 +91,26 @@ Limits: the data is synthetic (8 CNC machines, 86 days), two runs are not statis
 
 מה זה אומר: ה-eval תפס בעיות בסט עצמו, לא רק במודל. הציון של הריצה הראשונה נשאר 37/45. לא שיניתי אותו בדיעבד.
 
-### ריצה שנייה, אחרי תיקון הסט (28.11.2026)
+</details>
 
-מה תוקן לפני הריצה:
-- השאלות q01 עד q05 מגדירות עכשיו במפורש "פתוחה": כל הזמנה שלא הושלמה, בכל סטטוס.
-- `ids_in_order` בודק שאפשר לקרוא את המזהים בסדר הנכון, ולא רק לפי האזכור הראשון. רשימה בסדר שגוי עדיין נכשלת, ויש לזה בדיקה.
-- ה-grader קורא מספרים קטנים במילים ("Three", "שלושה"). "אף אחד" לא נספר כ-1.
-- המספר "מתחת לנקודת ההזמנה" נבדק רק ב-q11, שבה השאלה מבקשת אותו (`asks_below_rop` ב-`tasks/specs.yaml`).
+## תוצאות (offline, טוקנים נספרו ב-API)
 
-התשובות של הריצה הראשונה, בבדיקה חוזרת עם ה-grader המתוקן, מקבלות 42/45. שלושת הנותרים הם שאלות ה"פתוחות", שאפשר לבדוק רק בריצה חדשה.
+15 שאלות לכל גישה, 4 משפחות משימה, עברית ואנגלית. מסלולי ייחוס רצו offline דרך הכלים האמיתיים, ולא נקרא אף מודל. הטוקנים נספרו במדויק עם `messages.count_tokens` של `claude-opus-5-5` (endpoint חינמי). ה-output לא כולל thinking, שהרצת live תוסיף.
 
 | | A. MCP tools | B. Agent Skill | C. Agent-written code |
 |---|---:|---:|---:|
-| עוברות את ה-grader | 15/15 | 15/15 | 15/15 |
-| סבבים, ממוצע | 2.7 | 3.1 | 6.4 |
-| context בקריאה הגדולה, ממוצע | 12,072 | 2,137 | 4,585 |
-| סכום input לשאלה, ממוצע | 23,380 | 5,024 | 17,792 |
-| עלות בפועל לשאלה | $0.089 | $0.021 | $0.053 |
+| תשובות ייחוס שעוברות את ה-grader | 15/15 | 15/15 | 15/15 |
+| סבבים (קריאות למודל), ממוצע | 2.7 | 3.0 | 4.0 |
+| context בקריאה הגדולה, ממוצע | 12,968 | 1,607 | 1,773 |
+| context בקריאה הגדולה, שיא | 29,214 | 1,932 | 2,771 |
+| סכום input על כל הקריאות, ממוצע | 20,697 | 3,689 | 4,378 |
+| עלות משוערת לשאלה, בלי cache | $0.090 | $0.019 | $0.028 |
+| תוצאות כלים שעובדו מחוץ ל-context, ממוצע | אין, הכול נכנס | 8,870 | 8,870 |
+| רשומות audit בשרת (15 שאלות) | 70 | 70 | 70 |
 
-עלות כוללת: $2.46. התוצאות: `report/results-live-2.json`. אותו סדר כמו ב-offline ובריצה הראשונה: Skill הכי זול, MCP מכניס הכי הרבה ל-context, וקוד דורש הכי הרבה סבבים.
+שלוש הגישות עושות את אותן 70 קריאות לאותו שרת, עם אותו מיסוך ואותו audit. ההבדל הוא רק מה עובר דרך המודל. הטבלה המלאה, כולל פירוק לפי משפחת משימה: [report/RESULTS.md](report/RESULTS.md).
+
+הגרף של מסלולי הייחוס: [report/context_by_approach.png](report/context_by_approach.png).
 
 ## מה יש פה
 

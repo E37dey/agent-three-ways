@@ -43,7 +43,7 @@
 <text x="684" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#f0efec" text-anchor="start">the code it writes</text>
 <text x="684" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#f0efec" text-anchor="start">stdout only</text>
 <text x="678" y="290" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#9b9a94" text-anchor="start">STAYS OUT</text>
-<text x="684" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c2b7" text-anchor="start">raw rows, processed in the sandbox</text>
+<text x="684" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c2b7" text-anchor="start">raw rows, processed in a local subprocess</text>
 <line x1="678" y1="356" x2="930" y2="356" stroke="#2c2c2a"/>
 <text x="678" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f0efec" text-anchor="start">4,585</text>
 <text x="678" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9b9a94" text-anchor="start">tokens at the largest call, live-run average</text>
