@@ -1,0 +1,4847 @@
+{
+ "meta": {
+  "mode": "live",
+  "model": "claude-opus-5-5",
+  "token_mode": "api",
+  "token_label": "API-counted (messages.count_tokens, claude-opus-5-5)",
+  "prices_per_mtok": {
+   "input": 4.0,
+   "output": 20.0,
+   "cache_read": 0.2,
+   "cache_write_5m": 5.0
+  },
+  "prices_as_of": "2026-11-27",
+  "max_rounds": 12,
+  "generated": "2026-11-29 14:04",
+  "set": "holdout"
+ },
+ "results": [
+  {
+   "qid": "h01",
+   "task": "top_downtime",
+   "lang": "en",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 4,
+   "tool_calls": 13,
+   "input_tokens_total": 53897,
+   "uncached_input_total": 10,
+   "cache_read_total": 22086,
+   "cache_write_total": 31801,
+   "output_tokens_total": 3603,
+   "peak_context": 31803,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 98,
+    "model_calls": 658,
+    "mcp_result": 25396,
+    "final": 614
+   },
+   "model_latency_s": 33.135,
+   "tool_latency_s": 0.028,
+   "cost_usd": 0.235522,
+   "cost_usd_ideal_cache": null,
+   "passed": false,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-04', 'CNC-01']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 2690 +/- 0"
+    },
+    {
+     "check": "number CNC-04 minutes",
+     "ok": true,
+     "detail": "want 1913 +/- 0"
+    },
+    {
+     "check": "number CNC-01 minutes",
+     "ok": true,
+     "detail": "want 1782 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": false,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": false,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**Top 3 machines by unplanned downtime, 2026-07-15 to 2026-08-14** (planned maintenance excluded)\n1. **CNC-05** (line B): 2,690 min over 47 events. Spindle faults (תקלת ציר) account for 1,916 min, or 71%.\n2. **CNC-04** (line A): 1,913 min over 49 events. The top reason is also spindle faults, at 535 min.\n3. **CNC-01** (line A): 1,782 min over 44 events. The top reason is also spindle faults, at 563 min.\n\nThe OEE report gives higher downtime numbers for the same machines (CNC-05 3,168 min, CNC-04 2,138 min, CNC-01 2,406 min). That's because it counts all stopped time, planned and unplanned. The ranking above uses unplanned minutes only.\n\n**Work orders as of 2026-09-01**\nThese three machines are on both lines (A and B), so the counts below cover the whole plant.\n- **Late: 7 orders**, 5 on line A and 2 on line B. The most overdue is WO-26075 (line B, waiting for material, 37 days late). The others are WO-26043, 26092, 26090, 26053, 26096 and 26023.\n- **Open (not completed): 17 orders**, 9 on line A and 8 on line B. These were created by 9/1 and still aren't completed. The table has 34 incomplete orders in total, but the other 17 were created after 9/1.\n\n**Check before Monday:** the order table only stores each order's current status, not its status on a past date. So these counts miss orders that were open or late on 9/1 but finished afterwards. For example, WO-26012 was due 8/30 and completed 9/2, and WO-26044 was due 8/30 and completed 9/3. That means the real 9/1 numbers were higher than 17 and 7.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4239,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4235,
+     "output_tokens": 203,
+     "model_latency_s": 2.796,
+     "stop_reason": "tool_use",
+     "calls": [
+      "machine_oee",
+      "list_datasets"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 98
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 6922,
+     "uncached_input": 2,
+     "cache_read": 4235,
+     "cache_write": 2685,
+     "output_tokens": 1248,
+     "model_latency_s": 9.005,
+     "stop_reason": "tool_use",
+     "calls": [
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "search_records"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 98,
+      "model_calls": 69,
+      "mcp_result": 2420
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 10933,
+     "uncached_input": 2,
+     "cache_read": 6920,
+     "cache_write": 4011,
+     "output_tokens": 332,
+     "model_latency_s": 4.385,
+     "stop_reason": "tool_use",
+     "calls": [
+      "late_work_orders",
+      "get_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 98,
+      "model_calls": 603,
+      "mcp_result": 4920
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 31803,
+     "uncached_input": 2,
+     "cache_read": 10931,
+     "cache_write": 20870,
+     "output_tokens": 1820,
+     "model_latency_s": 16.949,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 98,
+      "model_calls": 658,
+      "mcp_result": 25396
+     }
+    }
+   ],
+   "audited_calls": 13,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h02",
+   "task": "top_downtime",
+   "lang": "he",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 7,
+   "tool_calls": 17,
+   "input_tokens_total": 107060,
+   "uncached_input_total": 16,
+   "cache_read_total": 73869,
+   "cache_write_total": 33175,
+   "output_tokens_total": 4030,
+   "peak_context": 33177,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 150,
+    "model_calls": 863,
+    "mcp_result": 25621,
+    "final": 831
+   },
+   "model_latency_s": 36.067,
+   "tool_latency_s": 0.05,
+   "cost_usd": 0.261313,
+   "cost_usd_ideal_cache": null,
+   "passed": false,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-04', 'CNC-07']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 1674 +/- 0"
+    },
+    {
+     "check": "number CNC-04 minutes",
+     "ok": true,
+     "detail": "want 1060 +/- 0"
+    },
+    {
+     "check": "number CNC-07 minutes",
+     "ok": true,
+     "detail": "want 925 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 9 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": false,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**3 המכונות עם הכי הרבה דקות השבתה לא מתוכננת (2026-09-08 עד 2026-09-21):**\n1. **CNC-05** (קו B): ‏1,674 דק' ב-31 אירועים. הסיבה העיקרית היא תקלת ציר, 970 דק'.\n2. **CNC-04** (קו A): ‏1,060 דק' ב-23 אירועים.\n3. **CNC-07** (קו B): ‏925 דק' ב-23 אירועים.\n\nCNC-01 קרובה מאחור עם 892 דק'. בדוח ה-OEE הדירוג שונה (CNC-04 עם 1,961 דק'), כי שם נספרת גם השבתה מתוכננת.\n\n**הזמנות:** שלוש המכונות יושבות בשני הקווים, A ו-B, ולכן הספירה כוללת את כל ההזמנות.\n\n- **ספירה לפי הסטטוס הנוכחי במערכת:**\n  - **34 הזמנות שלא הושלמו:** 4 \"פתוח\", 22 \"בייצור\", 6 \"ממתין לחומר\", 2 \"בבדיקת איכות\".\n  - **15 באיחור:** 9 בקו A ו-6 בקו B. המאוחרת ביותר היא WO-26075, באיחור של 58 יום.\n- **ספירה של המצב בפועל ב-2026-09-22:** הנתונים כוללים אירועים מאחרי התאריך הזה, אז תיקנתי לפי תאריכי היצירה וההשלמה:\n  - **38 הזמנות פתוחות.** הורדתי את WO-26072, שנוצרה רק ב-2026-09-23. הוספתי 5 הזמנות שהושלמו מאוחר יותר: WO-26103, WO-26002, WO-26049, WO-26067, WO-26027.\n  - **16 באיחור:** ה-15 מלמעלה ועוד WO-26103, שמועד האספקה שלה היה 2026-09-20 והיא הושלמה ב-2026-09-23.\n  - **מקרה גבולי:** WO-26059 הושלמה ב-2026-09-22 עצמו, ומועד האספקה שלה היה 2026-09-18. אם סופרים אותה כפתוחה באותו יום, יוצא 39 פתוחות ו-17 באיחור.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4291,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4287,
+     "output_tokens": 188,
+     "model_latency_s": 1.827,
+     "stop_reason": "tool_use",
+     "calls": [
+      "machine_oee"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 150
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 5629,
+     "uncached_input": 2,
+     "cache_read": 4287,
+     "cache_write": 1340,
+     "output_tokens": 1139,
+     "model_latency_s": 7.876,
+     "stop_reason": "tool_use",
+     "calls": [
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 150,
+      "model_calls": 52,
+      "mcp_result": 1145
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 8751,
+     "uncached_input": 2,
+     "cache_read": 5627,
+     "cache_write": 3122,
+     "output_tokens": 202,
+     "model_latency_s": 1.964,
+     "stop_reason": "tool_use",
+     "calls": [
+      "search_records",
+      "late_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 150,
+      "model_calls": 556,
+      "mcp_result": 2890
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 12344,
+     "uncached_input": 2,
+     "cache_read": 8749,
+     "cache_write": 3593,
+     "output_tokens": 533,
+     "model_latency_s": 4.383,
+     "stop_reason": "tool_use",
+     "calls": [
+      "get_work_orders",
+      "get_work_orders",
+      "get_work_orders",
+      "get_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 150,
+      "model_calls": 617,
+      "mcp_result": 6222
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 18441,
+     "uncached_input": 2,
+     "cache_read": 12342,
+     "cache_write": 6097,
+     "output_tokens": 301,
+     "model_latency_s": 3.097,
+     "stop_reason": "tool_use",
+     "calls": [
+      "get_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 150,
+      "model_calls": 758,
+      "mcp_result": 11668
+     }
+    },
+    {
+     "round": 6,
+     "input_tokens": 24427,
+     "uncached_input": 2,
+     "cache_read": 18439,
+     "cache_write": 5986,
+     "output_tokens": 472,
+     "model_latency_s": 5.032,
+     "stop_reason": "tool_use",
+     "calls": [
+      "get_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 150,
+      "model_calls": 804,
+      "mcp_result": 17348
+     }
+    },
+    {
+     "round": 7,
+     "input_tokens": 33177,
+     "uncached_input": 2,
+     "cache_read": 24425,
+     "cache_write": 8750,
+     "output_tokens": 1195,
+     "model_latency_s": 11.888,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 150,
+      "model_calls": 863,
+      "mcp_result": 25621
+     }
+    }
+   ],
+   "audited_calls": 17,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h03",
+   "task": "top_downtime",
+   "lang": "en",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 4,
+   "tool_calls": 19,
+   "input_tokens_total": 39792,
+   "uncached_input_total": 10,
+   "cache_read_total": 22073,
+   "cache_write_total": 17709,
+   "output_tokens_total": 3353,
+   "peak_context": 17711,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 78,
+    "model_calls": 947,
+    "mcp_result": 10518,
+    "final": 544
+   },
+   "model_latency_s": 26.273,
+   "tool_latency_s": 0.087,
+   "cost_usd": 0.16006,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-01', 'CNC-03']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 1027 +/- 0"
+    },
+    {
+     "check": "number CNC-01 minutes",
+     "ok": true,
+     "detail": "want 883 +/- 0"
+    },
+    {
+     "check": "number CNC-03 minutes",
+     "ok": true,
+     "detail": "want 875 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "The three machines with the most unplanned downtime from 2026-08-01 to 2026-08-15 were:\n1. **CNC-05** (line B): 1,027 min over 19 events\n2. **CNC-01** (line A): 883 min over 21 events\n3. **CNC-03** (line A): 875 min over 23 events\n\nIf you include planned downtime, the order changes: CNC-05 has 1,280 min, CNC-01 1,180 and CNC-06 1,080, so CNC-03 drops out of the top three.\n\n**Late orders as of 2026-08-20:**\n- **Line A: 5 late.** WO-26043 (15 days late), WO-26090 (13), WO-26053 (10), WO-26096 (7) and WO-26023 (1).\n- **Line B: 2 late.** WO-26075 (25 days late) and WO-26092 (14).\n- No orders were flagged as at risk within the next 7 days.\n\n**Open orders (any status except completed), counting only orders created by 2026-08-20:**\n- **Line A: 8.** In production: WO-26053, WO-26096, WO-26023 and WO-26032. Waiting for material: WO-26043, WO-26090 and WO-26038. In quality inspection: WO-26025.\n- **Line B: 4.** In production: WO-26001. Waiting for material: WO-26075 and WO-26092. In quality inspection: WO-26060, created on 2026-08-20.\n\nThe statuses come from the latest data, not a record of how things stood on 2026-08-20, so an order's status may have changed since then. Without the creation-date cutoff, line A has 22 open orders and line B has 12.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4219,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4215,
+     "output_tokens": 231,
+     "model_latency_s": 2.265,
+     "stop_reason": "tool_use",
+     "calls": [
+      "machine_oee",
+      "late_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 78
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 6927,
+     "uncached_input": 2,
+     "cache_read": 4215,
+     "cache_write": 2710,
+     "output_tokens": 1245,
+     "model_latency_s": 8.691,
+     "stop_reason": "tool_use",
+     "calls": [
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "downtime_pareto",
+      "search_records"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 78,
+      "model_calls": 83,
+      "mcp_result": 2416
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 10935,
+     "uncached_input": 2,
+     "cache_read": 6925,
+     "cache_write": 4008,
+     "output_tokens": 944,
+     "model_latency_s": 7.101,
+     "stop_reason": "tool_use",
+     "calls": [
+      "get_work_orders",
+      "get_work_orders",
+      "get_work_orders",
+      "get_work_orders",
+      "get_work_orders",
+      "get_work_orders",
+      "get_work_orders",
+      "get_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 78,
+      "model_calls": 617,
+      "mcp_result": 4916
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 17711,
+     "uncached_input": 2,
+     "cache_read": 10933,
+     "cache_write": 6776,
+     "output_tokens": 933,
+     "model_latency_s": 8.216,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 78,
+      "model_calls": 947,
+      "mcp_result": 10518
+     }
+    }
+   ],
+   "audited_calls": 19,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h04",
+   "task": "oee_day",
+   "lang": "he",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 2,
+   "tool_calls": 1,
+   "input_tokens_total": 8771,
+   "uncached_input_total": 6,
+   "cache_read_total": 4213,
+   "cache_write_total": 4552,
+   "output_tokens_total": 755,
+   "peak_context": 4554,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 76,
+    "model_calls": 56,
+    "mcp_result": 220,
+    "final": 552
+   },
+   "model_latency_s": 9.868,
+   "tool_latency_s": 0.005,
+   "cost_usd": 0.038727,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.753 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.898 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.862 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.973 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**CNC-02 ב-2026-08-05: ה-OEE היה 75.3%**\n\n| רכיב | ערך | פירוט |\n|---|---|---|\n| זמינות | 89.8% | 808 דקות עבודה מתוך 900 מתוכננות, 92 דקות השבתה |\n| ביצועים | **86.2%** | 440 חלקים ב-808 דקות עבודה |\n| איכות | 97.3% | 428 חלקים טובים, 12 פסולים |\n\n**הרכיב הכי חלש הוא הביצועים (86.2%).** כשהמכונה עבדה, היא ייצרה פחות חלקים ממה שהיא אמורה לייצר לפי זמן המחזור האידיאלי. כלומר רוב ההפסד נובע ממהירות ולא מהשבתות או מפסולים. בדרך כלל זה קורה בגלל זמני מחזור איטיים מהתקן, עצירות קצרות שלא נרשמו כהשבתה (למשל המתנה לחומר, החלפת כלי או מדידות), או הורדת מהירות או הזנה בכוונה.\n\nהזמינות במקום השני: 92 דקות השבתה הן כ-10% מהזמן המתוכנן. האיכות טובה יחסית.\n\n**המלצה:** להתחיל מבדיקת זמן המחזור בפועל מול התקן, ומחיפוש אחרי עצירות קצרות שלא דווחו. אם תרצה, אפשר גם לפרק את 92 דקות ההשבתה של אותו יום לפי סיבה.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4217,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4213,
+     "output_tokens": 112,
+     "model_latency_s": 2.071,
+     "stop_reason": "tool_use",
+     "calls": [
+      "machine_oee"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 76
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 4554,
+     "uncached_input": 2,
+     "cache_read": 4213,
+     "cache_write": 339,
+     "output_tokens": 643,
+     "model_latency_s": 7.797,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 76,
+      "model_calls": 56,
+      "mcp_result": 220
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h05",
+   "task": "oee_day",
+   "lang": "en",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 2,
+   "tool_calls": 1,
+   "input_tokens_total": 8719,
+   "uncached_input_total": 6,
+   "cache_read_total": 4187,
+   "cache_write_total": 4526,
+   "output_tokens_total": 502,
+   "peak_context": 4528,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 50,
+    "model_calls": 56,
+    "mcp_result": 220,
+    "final": 322
+   },
+   "model_latency_s": 6.596,
+   "tool_latency_s": 0.007,
+   "cost_usd": 0.033531,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.769 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.964 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.812 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.982 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "CNC-04 was not at world class on 2026-09-03, but it was fairly close. Its OEE was **76.9%**. The usual world-class benchmark is about 85%. That benchmark is a common industry rule of thumb, not a figure from this data.\n\n| Factor | Value | Data |\n|---|---|---|\n| Availability | **96.4%** | Ran 868 of 900 planned minutes, with 32 minutes of downtime |\n| Performance | **81.2%** | 705 parts made |\n| Quality | **98.2%** | 692 good parts, 13 scrapped |\n\n**Weakest factor: Performance (81.2%).** This is a speed loss. The machine was available and running most of the shift, but in its 868 run minutes it made only about 81% of the parts its ideal cycle time allows. Likely causes are slow cycles, short stops that aren't logged as downtime, or running below rated speed. The gap to world class comes mainly from performance, not from downtime or scrap.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4191,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4187,
+     "output_tokens": 112,
+     "model_latency_s": 2.037,
+     "stop_reason": "tool_use",
+     "calls": [
+      "machine_oee"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 50
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 4528,
+     "uncached_input": 2,
+     "cache_read": 4187,
+     "cache_write": 339,
+     "output_tokens": 390,
+     "model_latency_s": 4.559,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 50,
+      "model_calls": 56,
+      "mcp_result": 220
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h06",
+   "task": "oee_day",
+   "lang": "he",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 2,
+   "tool_calls": 2,
+   "input_tokens_total": 9011,
+   "uncached_input_total": 6,
+   "cache_read_total": 4233,
+   "cache_write_total": 4772,
+   "output_tokens_total": 850,
+   "peak_context": 4774,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 96,
+    "model_calls": 112,
+    "mcp_result": 256,
+    "final": 480
+   },
+   "model_latency_s": 9.465,
+   "tool_latency_s": 0.01,
+   "cost_usd": 0.041731,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.741 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 1.0 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.75 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.988 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**ה-OEE של CNC-08 ב-2026-09-10 היה 74.1%. הגורם החלש ביותר הוא הביצועים (75.0%).**\n\n| גורם | ערך |\n|---|---|\n| זמינות | 100% (900 דקות ריצה מתוך 900 מתוכננות, 0 דקות השבתה) |\n| ביצועים | 75.0% |\n| איכות | 98.8% (889 חלקים טובים מתוך 900, 11 פסולים) |\n\n**האם המכונה עצרה?** הנתונים מתאימים לדברי מנהל המשמרת: אין אף אירוע השבתה רשום למכונה באותו יום, ולכן הזמינות מלאה.\n\n**למה הביצועים נמוכים?** המכונה רצה כל הזמן, אבל ייצרה רק 75% ממה שזמן המחזור האידיאלי מאפשר. ייתכן שהיא עבדה לאט יותר, או שהיו עצירות קצרות שלא נרשמו כהשבתה. אם היו עצירות כאלה, הן מופיעות כאובדן ביצועים ולא כאובדן זמינות. לכן \"לא עצרה בכלל\" לפי הרישום לא בהכרח אומר שלא היו עצירות קצרות. כדאי לבדוק עם המשמרת אם היו המתנות או האטות.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4237,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4233,
+     "output_tokens": 221,
+     "model_latency_s": 2.426,
+     "stop_reason": "tool_use",
+     "calls": [
+      "machine_oee",
+      "downtime_events"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 96
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 4774,
+     "uncached_input": 2,
+     "cache_read": 4233,
+     "cache_write": 539,
+     "output_tokens": 629,
+     "model_latency_s": 7.039,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 96,
+      "model_calls": 112,
+      "mcp_result": 256
+     }
+    }
+   ],
+   "audited_calls": 2,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h07",
+   "task": "oee_day",
+   "lang": "en",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 2,
+   "tool_calls": 1,
+   "input_tokens_total": 8744,
+   "uncached_input_total": 6,
+   "cache_read_total": 4188,
+   "cache_write_total": 4550,
+   "output_tokens_total": 522,
+   "peak_context": 4552,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 51,
+    "model_calls": 64,
+    "mcp_result": 220,
+    "final": 351
+   },
+   "model_latency_s": 6.294,
+   "tool_latency_s": 0.006,
+   "cost_usd": 0.034052,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.786 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.939 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.867 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.965 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "On 2026-07-22, CNC-06 had an **OEE of 78.6%**:\n\n| Factor | Value | Basis |\n|---|---|---|\n| Availability | **93.9%** | 845 run min of 900 planned min (55 min downtime) |\n| Performance | **86.7%** | ideal cycle time × 314 parts ÷ 845 run min |\n| Quality | **96.5%** | 303 good of 314 total (11 scrap) |\n\nThe three factors multiply to the OEE figure (0.939 × 0.867 × 0.965 ≈ 0.786).\n\n**Performance is the weakest factor at 86.7%.** It measures speed while the machine is running: how many parts it actually made in its run time compared with how many it could have made at the ideal cycle time. It leaves out downtime, which counts against availability, and scrap, which counts against quality. Here, the machine produced about 13% fewer parts than the ideal rate during its 845 running minutes. Typical causes are slow cycles, short stops that aren't logged as downtime, or reduced feed rates.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4192,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4188,
+     "output_tokens": 135,
+     "model_latency_s": 1.899,
+     "stop_reason": "tool_use",
+     "calls": [
+      "machine_oee"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 51
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 4552,
+     "uncached_input": 2,
+     "cache_read": 4188,
+     "cache_write": 362,
+     "output_tokens": 387,
+     "model_latency_s": 4.395,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 51,
+      "model_calls": 64,
+      "mcp_result": 220
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h08",
+   "task": "stock_risk",
+   "lang": "he",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 2,
+   "tool_calls": 1,
+   "input_tokens_total": 9163,
+   "uncached_input_total": 6,
+   "cache_read_total": 4253,
+   "cache_write_total": 4904,
+   "output_tokens_total": 729,
+   "peak_context": 4906,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 116,
+    "model_calls": 19,
+    "mcp_result": 614,
+    "final": 624
+   },
+   "model_latency_s": 8.578,
+   "tool_latency_s": 0.004,
+   "cost_usd": 0.039975,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number below reorder point",
+     "ok": true,
+     "detail": "want 3 +/- 0"
+    },
+    {
+     "check": "number TL-IN-01 days of cover",
+     "ok": true,
+     "detail": "want 4.8 +/- 0.05"
+    },
+    {
+     "check": "number TL-IN-01 lead time",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number RM-CB-12 days of cover",
+     "ok": true,
+     "detail": "want 6.1 +/- 0.05"
+    },
+    {
+     "check": "number RM-CB-12 lead time",
+     "ok": true,
+     "detail": "want 21 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**3 פריטים** נמצאים בנקודת ההזמנה או מתחתיה. **2 מהם ייגמרו לפני שמשלוח מהספק יספיק להגיע:**\n\n| מק\"ט | תיאור | מלאי / נקודת הזמנה | ימי כיסוי | זמן אספקה | ייגמר לפני אספקה? | כמות מומלצת להזמנה |\n|---|---|---|---|---|---|---|\n| **RM-CB-12** | מוט קרביד 12 מ״מ | 230 / 300 | 6.1 | 21 ימים | **כן** | 1,168 |\n| **TL-IN-01** | אינסרט חריטה CNMG | 67 / 120 | 4.8 | 5 ימים | **כן** | 243 |\n| CO-EM-01 | נוזל קירור | 540 / 600 ליטר | 7.7 | 7 ימים | לא | 1,150 ליטר |\n\n**סדר הדחיפות:**\n1. **RM-CB-12 (ספק קרביד בע״מ):** הכי קריטי. זמן האספקה ארוך בהרבה מימי הכיסוי, ולכן יהיה חוסר גם אם תזמינו היום. כדאי לבדוק משלוח מזורז או ספק חלופי.\n2. **TL-IN-01 (כלי חיתוך יבוא):** הזמינו היום. המלאי ייגמר מעט לפני שהמשלוח יגיע.\n3. **CO-EM-01 (כימיקלים תעשייתיים):** המלאי יספיק עד האספקה, אבל המרווח קטן. כדאי להזמין בקרוב.\n\nעלות ליחידה מוסתרת לפי המדיניות, ולכן אין לי עלות להזמנה.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4257,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4253,
+     "output_tokens": 30,
+     "model_latency_s": 1.621,
+     "stop_reason": "tool_use",
+     "calls": [
+      "inventory_alerts"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 116
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 4906,
+     "uncached_input": 2,
+     "cache_read": 4253,
+     "cache_write": 651,
+     "output_tokens": 699,
+     "model_latency_s": 6.957,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 116,
+      "model_calls": 19,
+      "mcp_result": 614
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h09",
+   "task": "late_line",
+   "lang": "he",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 2,
+   "tool_calls": 1,
+   "input_tokens_total": 9778,
+   "uncached_input_total": 6,
+   "cache_read_total": 4218,
+   "cache_write_total": 5554,
+   "output_tokens_total": 393,
+   "peak_context": 5556,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 81,
+    "model_calls": 31,
+    "mcp_result": 1272,
+    "final": 304
+   },
+   "model_latency_s": 4.579,
+   "tool_latency_s": 0.005,
+   "cost_usd": 0.036498,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 30 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "נכון ל-2026-08-25 יש בקו B **2 הזמנות עבודה** שעברו את תאריך היעד ועדיין לא הושלמו:\n\n- **WO-26075** מאחרת הכי הרבה: **30 ימים**. תאריך היעד היה 2026-07-26. מדובר ב-1,000 יח' של P-1002 (מקדח קרביד 12 מ״מ), במצב \"ממתין לחומר\".\n- **WO-26092** מאחרת 19 ימים. תאריך היעד היה 2026-08-06. מדובר ב-100 יח' של אותו מוצר, P-1002, וגם היא במצב \"ממתין לחומר\".\n\nשתי ההזמנות תקועות כי חסר להן חומר, ושתיהן לאותו מוצר. כנראה שהבעיה היא באספקת החומר ל-P-1002.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4222,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4218,
+     "output_tokens": 57,
+     "model_latency_s": 0.931,
+     "stop_reason": "tool_use",
+     "calls": [
+      "late_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 81
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 5556,
+     "uncached_input": 2,
+     "cache_read": 4218,
+     "cache_write": 1336,
+     "output_tokens": 336,
+     "model_latency_s": 3.648,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 81,
+      "model_calls": 31,
+      "mcp_result": 1272
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h10",
+   "task": "late_line",
+   "lang": "en",
+   "approach": "mcp_tools",
+   "mode": "live",
+   "rounds": 2,
+   "tool_calls": 1,
+   "input_tokens_total": 10374,
+   "uncached_input_total": 6,
+   "cache_read_total": 4182,
+   "cache_write_total": 6186,
+   "output_tokens_total": 579,
+   "peak_context": 6188,
+   "final_context": {
+    "system": 316,
+    "tool_definitions": 3481,
+    "user": 45,
+    "model_calls": 31,
+    "mcp_result": 1940,
+    "final": 333
+   },
+   "model_latency_s": 7.114,
+   "tool_latency_s": 0.006,
+   "cost_usd": 0.04337,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 46 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "As of 2026-09-20, **6 Line A work orders** are past their due date and not completed.\n\n**The most overdue is WO-26043**, at **46 days** late. It's for P-3001 (תותב הברגה M12), qty 250, was due 2026-08-05 and is still waiting for material (ממתין לחומר).\n\nThe other late Line A orders:\n\n| Order | Days late | Status |\n|---|---|---|\n| WO-26090 | 44 | ממתין לחומר (waiting for material) |\n| WO-26053 | 41 | בייצור (in production) |\n| WO-26096 | 38 | בייצור (in production) |\n| WO-26023 | 32 | בייצור (in production) |\n| WO-26038 | 2 | ממתין לחומר (waiting for material) |\n\nThe most overdue order in the whole plant is on Line B, not Line A: WO-26075 is 56 days late. In total, 11 orders across both lines are late. No Line A orders were flagged as at risk within the next 7 days.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 4186,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 4182,
+     "output_tokens": 57,
+     "model_latency_s": 1.802,
+     "stop_reason": "tool_use",
+     "calls": [
+      "late_work_orders"
+     ],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 45
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 6188,
+     "uncached_input": 2,
+     "cache_read": 4182,
+     "cache_write": 2004,
+     "output_tokens": 522,
+     "model_latency_s": 5.312,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 316,
+      "tool_definitions": 3481,
+      "user": 45,
+      "model_calls": 31,
+      "mcp_result": 1940
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 0,
+   "unloaded_tokens": 0,
+   "stayed_out": "raw table rows (aggregated server-side); every tool result enters the context"
+  },
+  {
+   "qid": "h01",
+   "task": "top_downtime",
+   "lang": "en",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 4,
+   "tool_calls": 3,
+   "input_tokens_total": 7552,
+   "uncached_input_total": 10,
+   "cache_read_total": 4860,
+   "cache_write_total": 2682,
+   "output_tokens_total": 763,
+   "peak_context": 2684,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 98,
+    "model_calls": 188,
+    "skill_body": 629,
+    "script_output": 176,
+    "skill_reference": 372,
+    "final": 327
+   },
+   "model_latency_s": 8.544,
+   "tool_latency_s": 6.275,
+   "cost_usd": 0.029682,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-04', 'CNC-01']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 2690 +/- 0"
+    },
+    {
+     "check": "number CNC-04 minutes",
+     "ok": true,
+     "detail": "want 1913 +/- 0"
+    },
+    {
+     "check": "number CNC-01 minutes",
+     "ok": true,
+     "detail": "want 1782 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**Top 3 machines by unplanned downtime, 2026-07-15 to 2026-08-14**\n\n| Rank | Machine | Unplanned downtime (min) | Line |\n|---|---|---|---|\n| 1 | CNC-05 | 2,690 | B |\n| 2 | CNC-04 | 1,913 | A |\n| 3 | CNC-01 | 1,782 | A |\n\n**Work orders on those lines as of 2026-09-01**\n\n| Line | Open | Late |\n|---|---|---|\n| A (CNC-04, CNC-01) | 22 | 5 |\n| B (CNC-05) | 12 | 2 |\n| **Total** | **34** | **7** |\n\nThe data's definition of \"open\" is the same as yours: any status except completed. That includes orders that are open, in production, waiting for material or in quality inspection. An order counts as late if it's open and its due date is before 2026-09-01. Downtime only counts unplanned events, so planned maintenance isn't included.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1049,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 1045,
+     "output_tokens": 62,
+     "model_latency_s": 0.912,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 98
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1746,
+     "uncached_input": 2,
+     "cache_read": 1045,
+     "cache_write": 699,
+     "output_tokens": 139,
+     "model_latency_s": 1.411,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 98,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2073,
+     "uncached_input": 2,
+     "cache_read": 1744,
+     "cache_write": 327,
+     "output_tokens": 233,
+     "model_latency_s": 3.178,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 98,
+      "model_calls": 125,
+      "skill_body": 629,
+      "script_output": 176
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2684,
+     "uncached_input": 2,
+     "cache_read": 2071,
+     "cache_write": 611,
+     "output_tokens": 329,
+     "model_latency_s": 3.043,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 98,
+      "model_calls": 188,
+      "skill_body": 629,
+      "script_output": 176,
+      "skill_reference": 372
+     }
+    }
+   ],
+   "audited_calls": 12,
+   "offcontext_tokens": 23015,
+   "offcontext_tool_results": 12,
+   "unloaded_tokens": 2156,
+   "unloaded_files": 6,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md",
+    "skills/factory-analyst/references/definitions.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h02",
+   "task": "top_downtime",
+   "lang": "he",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 4,
+   "tool_calls": 3,
+   "input_tokens_total": 7818,
+   "uncached_input_total": 10,
+   "cache_read_total": 5080,
+   "cache_write_total": 2728,
+   "output_tokens_total": 788,
+   "peak_context": 2730,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 150,
+    "model_calls": 162,
+    "skill_body": 629,
+    "script_output": 175,
+    "skill_reference": 372,
+    "final": 339
+   },
+   "model_latency_s": 10.651,
+   "tool_latency_s": 7.433,
+   "cost_usd": 0.030456,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-04', 'CNC-07']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 1674 +/- 0"
+    },
+    {
+     "check": "number CNC-04 minutes",
+     "ok": true,
+     "detail": "want 1060 +/- 0"
+    },
+    {
+     "check": "number CNC-07 minutes",
+     "ok": true,
+     "detail": "want 925 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 9 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**3 המכונות עם הכי הרבה דקות השבתה לא מתוכננת, 2026-09-08 עד 2026-09-21:**\n1. **CNC-05** (קו B): 1,674 דקות\n2. **CNC-04** (קו A): 1,060 דקות\n3. **CNC-07** (קו B): 925 דקות\n\n**הזמנות בקווים שלהן, נכון ל-2026-09-22:**\n- **קו A:** 22 הזמנות פתוחות, 9 מהן באיחור\n- **קו B:** 12 הזמנות פתוחות, 6 מהן באיחור\n\nההגדרה של \"פתוחה\" בנתונים זהה לשלך: כל הזמנה שלא הושלמה, בכל סטטוס (פתוח, בייצור, ממתין לחומר, בבדיקת איכות). הזמנה \"באיחור\" היא הזמנה פתוחה שתאריך היעד שלה לפני 2026-09-22.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1101,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 1097,
+     "output_tokens": 62,
+     "model_latency_s": 2.068,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 150
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1798,
+     "uncached_input": 2,
+     "cache_read": 1097,
+     "cache_write": 699,
+     "output_tokens": 204,
+     "model_latency_s": 2.586,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 150,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2189,
+     "uncached_input": 2,
+     "cache_read": 1796,
+     "cache_write": 391,
+     "output_tokens": 163,
+     "model_latency_s": 2.45,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 150,
+      "model_calls": 125,
+      "skill_body": 629,
+      "script_output": 175
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2730,
+     "uncached_input": 2,
+     "cache_read": 2187,
+     "cache_write": 541,
+     "output_tokens": 359,
+     "model_latency_s": 3.547,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 150,
+      "model_calls": 162,
+      "skill_body": 629,
+      "script_output": 175,
+      "skill_reference": 372
+     }
+    }
+   ],
+   "audited_calls": 12,
+   "offcontext_tokens": 24320,
+   "offcontext_tool_results": 12,
+   "unloaded_tokens": 2156,
+   "unloaded_files": 6,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md",
+    "skills/factory-analyst/references/definitions.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h03",
+   "task": "top_downtime",
+   "lang": "en",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 4,
+   "tool_calls": 3,
+   "input_tokens_total": 7412,
+   "uncached_input_total": 10,
+   "cache_read_total": 4798,
+   "cache_write_total": 2604,
+   "output_tokens_total": 597,
+   "peak_context": 2606,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 78,
+    "model_calls": 190,
+    "skill_body": 629,
+    "script_output": 174,
+    "skill_reference": 372,
+    "final": 217
+   },
+   "model_latency_s": 7.263,
+   "tool_latency_s": 4.904,
+   "cost_usd": 0.02596,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-01', 'CNC-03']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 1027 +/- 0"
+    },
+    {
+     "check": "number CNC-01 minutes",
+     "ok": true,
+     "detail": "want 883 +/- 0"
+    },
+    {
+     "check": "number CNC-03 minutes",
+     "ok": true,
+     "detail": "want 875 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "These are the three machines with the most unplanned downtime from 2026-08-01 to 2026-08-15:\n\n1. **CNC-05** (line B): 1027 minutes\n2. **CNC-01** (line A): 883 minutes\n3. **CNC-03** (line A): 875 minutes\n\nWork orders for their lines as of 2026-08-20:\n\n| Line | Open | Late |\n|---|---|---|\n| A (CNC-01, CNC-03) | 22 | 5 |\n| B (CNC-05) | 12 | 2 |\n\n\"Open\" means what you asked for: any status except completed. \"Late\" means an open order whose due date is before 2026-08-20.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1029,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 1025,
+     "output_tokens": 62,
+     "model_latency_s": 0.959,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 78
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1726,
+     "uncached_input": 2,
+     "cache_read": 1025,
+     "cache_write": 699,
+     "output_tokens": 139,
+     "model_latency_s": 1.584,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 78,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2051,
+     "uncached_input": 2,
+     "cache_read": 1724,
+     "cache_write": 325,
+     "output_tokens": 177,
+     "model_latency_s": 2.308,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 78,
+      "model_calls": 125,
+      "skill_body": 629,
+      "script_output": 174
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2606,
+     "uncached_input": 2,
+     "cache_read": 2049,
+     "cache_write": 555,
+     "output_tokens": 219,
+     "model_latency_s": 2.412,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 78,
+      "model_calls": 190,
+      "skill_body": 629,
+      "script_output": 174,
+      "skill_reference": 372
+     }
+    }
+   ],
+   "audited_calls": 12,
+   "offcontext_tokens": 23015,
+   "offcontext_tool_results": 12,
+   "unloaded_tokens": 2156,
+   "unloaded_files": 6,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md",
+    "skills/factory-analyst/references/definitions.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h04",
+   "task": "oee_day",
+   "lang": "he",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 3,
+   "tool_calls": 3,
+   "input_tokens_total": 5211,
+   "uncached_input_total": 8,
+   "cache_read_total": 2745,
+   "cache_write_total": 2458,
+   "output_tokens_total": 858,
+   "peak_context": 2460,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 76,
+    "model_calls": 140,
+    "skill_body": 629,
+    "script_output": 69,
+    "skill_reference": 372,
+    "final": 558
+   },
+   "model_latency_s": 12.126,
+   "tool_latency_s": 5.052,
+   "cost_usd": 0.030031,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.753 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.898 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.862 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.973 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**CNC-02 ב-2026-08-05: ה-OEE היה 75.3%.**\n\n| רכיב | ערך |\n|---|---|\n| זמינות | 89.8% |\n| ביצועים | 86.2% |\n| איכות | 97.3% |\n\n**הרכיב הכי חלש הוא הביצועים (86.2%).** כשהמכונה עבדה, היא עבדה לאט יותר ממחזור העבודה האידיאלי שלה. הסיבות האפשריות הן מחזורים איטיים או עצירות קצרות (מיקרו-עצירות). כאן כדאי להתחיל לבדוק.\n\n**מה זה אומר על המכונה:**\n- **זמינות:** המכונה הייתה מושבתת בערך עשירית מהזמן המתוכנן. זה כולל תקלות, המתנה לחומר או החלפות (setup). זה לא מעט, אבל זה פחות בעייתי מהביצועים.\n- **איכות:** האיכות טובה, ורק חלק קטן מהתפוקה הלך לפסולת.\n- **בשורה התחתונה:** הבעיה העיקרית היא קצב העבודה ולא השבתות או פסולת. כדאי לבדוק מה קורה במחזורים עצמם, למשל פרמטרי חיתוך, בלאי כלים, טעינה ופריקה או עצירות קצרות שלא נרשמות כהשבתה.\n\nהנתונים לא מראים מה בדיוק גרם לירידה בביצועים, ולכן הסיבות שלמעלה הן רק כיווני בדיקה.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1027,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 1023,
+     "output_tokens": 62,
+     "model_latency_s": 1.49,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 76
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1724,
+     "uncached_input": 2,
+     "cache_read": 1023,
+     "cache_write": 699,
+     "output_tokens": 236,
+     "model_latency_s": 2.828,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script",
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 76,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2460,
+     "uncached_input": 2,
+     "cache_read": 1722,
+     "cache_write": 736,
+     "output_tokens": 560,
+     "model_latency_s": 7.808,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 76,
+      "model_calls": 140,
+      "skill_body": 629,
+      "script_output": 69,
+      "skill_reference": 372
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 220,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2156,
+   "unloaded_files": 6,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md",
+    "skills/factory-analyst/references/definitions.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h05",
+   "task": "oee_day",
+   "lang": "en",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 3,
+   "tool_calls": 3,
+   "input_tokens_total": 5078,
+   "uncached_input_total": 8,
+   "cache_read_total": 2693,
+   "cache_write_total": 2377,
+   "output_tokens_total": 683,
+   "peak_context": 2379,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 50,
+    "model_calls": 140,
+    "skill_body": 629,
+    "script_output": 69,
+    "skill_reference": 372,
+    "final": 273
+   },
+   "model_latency_s": 10.963,
+   "tool_latency_s": 3.226,
+   "cost_usd": 0.026116,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.769 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.964 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.812 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.982 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "I can't confirm from the plant data whether CNC-04 was \"near world class\" on 2026-09-03, because the plant's reference files don't set a world-class target. Its OEE that day was **76.9%**.\n\n| Factor | Value |\n|---|---|\n| Availability | 96.4% |\n| Performance | 81.2% |\n| Quality | 98.2% |\n| **OEE** | **76.9%** |\n\nOEE is availability × performance × quality.\n\n**Weakest factor: Performance (81.2%).** It means that while CNC-04 was running, it ran slower than its ideal cycle time. Typical causes are slow cycles or micro-stops. Availability and quality were both high: the machine was rarely stopped and made very little scrap. Most of the OEE loss came from running slow, so cycle speed and micro-stops are the place to look first.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1001,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 997,
+     "output_tokens": 62,
+     "model_latency_s": 2.111,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 50
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1698,
+     "uncached_input": 2,
+     "cache_read": 997,
+     "cache_write": 699,
+     "output_tokens": 181,
+     "model_latency_s": 3.868,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script",
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 50,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2379,
+     "uncached_input": 2,
+     "cache_read": 1696,
+     "cache_write": 681,
+     "output_tokens": 440,
+     "model_latency_s": 4.984,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 50,
+      "model_calls": 140,
+      "skill_body": 629,
+      "script_output": 69,
+      "skill_reference": 372
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 220,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2156,
+   "unloaded_files": 6,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md",
+    "skills/factory-analyst/references/definitions.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h06",
+   "task": "oee_day",
+   "lang": "he",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 4733,
+   "uncached_input_total": 8,
+   "cache_read_total": 2785,
+   "cache_write_total": 1940,
+   "output_tokens_total": 495,
+   "peak_context": 1942,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 96,
+    "model_calls": 103,
+    "skill_body": 629,
+    "script_output": 69,
+    "final": 284
+   },
+   "model_latency_s": 7.23,
+   "tool_latency_s": 3.951,
+   "cost_usd": 0.020189,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.741 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 1.0 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.75 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.988 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "ה-OEE של CNC-08 ב-2026-09-10 היה **0.741 (74.1%)**.\n\n| מדד | ערך |\n|---|---|\n| זמינות | 1.0 (100%) |\n| ביצועים | 0.75 (75%) |\n| איכות | 0.988 (98.8%) |\n\n**הכי חלש: ביצועים (0.75).**\n\nהזמינות של 100% מתאימה למה שמנהל המשמרת אומר, שהמכונה לא עצרה באותו יום. לכן הירידה ב-OEE באה מקצב הייצור. המכונה עבדה לאורך כל היום, אבל ייצרה בערך 75% ממה שהייתה אמורה לייצר. הנתונים לא מראים למה זה קרה. אפשר לבדוק את זה בנפרד.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1047,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 1043,
+     "output_tokens": 62,
+     "model_latency_s": 1.819,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 96
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1744,
+     "uncached_input": 2,
+     "cache_read": 1043,
+     "cache_write": 699,
+     "output_tokens": 121,
+     "model_latency_s": 1.915,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 96,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1942,
+     "uncached_input": 2,
+     "cache_read": 1742,
+     "cache_write": 198,
+     "output_tokens": 312,
+     "model_latency_s": 3.496,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 96,
+      "model_calls": 103,
+      "skill_body": 629,
+      "script_output": 69
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 220,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h07",
+   "task": "oee_day",
+   "lang": "en",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 3,
+   "tool_calls": 3,
+   "input_tokens_total": 5081,
+   "uncached_input_total": 8,
+   "cache_read_total": 2695,
+   "cache_write_total": 2378,
+   "output_tokens_total": 488,
+   "peak_context": 2380,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 51,
+    "model_calls": 140,
+    "skill_body": 629,
+    "script_output": 69,
+    "skill_reference": 372,
+    "final": 243
+   },
+   "model_latency_s": 6.936,
+   "tool_latency_s": 2.868,
+   "cost_usd": 0.022221,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.786 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.939 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.867 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.965 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**CNC-06 on 2026-07-22: OEE = 78.6%**\n\n| Factor | Value |\n|---|---|\n| Availability | 93.9% |\n| Performance | **86.7%** (lowest) |\n| Quality | 96.5% |\n\n**Performance is the weakest factor.** It is calculated as ideal cycle time × total parts made ÷ run time. It shows how fast the machine produced compared with its ideal speed during the time it was actually running. A score of 86.7% means it ran slower than its ideal cycle, because of slow cycles or micro-stops (very short pauses).\n\nAvailability (how much of the planned time the machine actually ran) and quality (good parts out of all parts made) are both higher. Performance is the place to look first.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1002,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 998,
+     "output_tokens": 62,
+     "model_latency_s": 1.72,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 51
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1699,
+     "uncached_input": 2,
+     "cache_read": 998,
+     "cache_write": 699,
+     "output_tokens": 181,
+     "model_latency_s": 2.244,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script",
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 51,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 2380,
+     "uncached_input": 2,
+     "cache_read": 1697,
+     "cache_write": 681,
+     "output_tokens": 245,
+     "model_latency_s": 2.972,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 51,
+      "model_calls": 140,
+      "skill_body": 629,
+      "script_output": 69,
+      "skill_reference": 372
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 220,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2156,
+   "unloaded_files": 6,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md",
+    "skills/factory-analyst/references/definitions.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h08",
+   "task": "stock_risk",
+   "lang": "he",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 4813,
+   "uncached_input_total": 8,
+   "cache_read_total": 2825,
+   "cache_write_total": 1980,
+   "output_tokens_total": 688,
+   "peak_context": 1982,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 116,
+    "model_calls": 75,
+    "skill_body": 629,
+    "script_output": 133,
+    "final": 511
+   },
+   "model_latency_s": 12.594,
+   "tool_latency_s": 2.638,
+   "cost_usd": 0.024257,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number below reorder point",
+     "ok": true,
+     "detail": "want 3 +/- 0"
+    },
+    {
+     "check": "number TL-IN-01 days of cover",
+     "ok": true,
+     "detail": "want 4.8 +/- 0.05"
+    },
+    {
+     "check": "number TL-IN-01 lead time",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number RM-CB-12 days of cover",
+     "ok": true,
+     "detail": "want 6.1 +/- 0.05"
+    },
+    {
+     "check": "number RM-CB-12 lead time",
+     "ok": true,
+     "detail": "want 21 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**3 פריטים** במלאי נמצאים כרגע בנקודת ההזמנה או מתחתיה. **2 מהם ייגמרו לפני שמשלוח מהספק יכול להגיע**, ואותם צריך להזמין קודם:\n\n| מק״ט | תיאור | ימי כיסוי | זמן אספקה (ימים) | פער |\n|---|---|---|---|---|\n| RM-CB-12 | מוט קרביד 12 מ״מ | 6.1 | 21 | כ־15 ימים בלי מלאי |\n| TL-IN-01 | אינסרט חריטה CNMG | 4.8 | 5 | פחות מיום בלי מלאי |\n\n- **RM-CB-12 הוא הדחוף ביותר.** גם אם תזמין היום, המלאי ייגמר הרבה לפני שהמשלוח יגיע. כדאי לבדוק משלוח מזורז או ספק חלופי.\n- **TL-IN-01:** הפער קטן. הזמנה היום תצמצם את הזמן בלי מלאי למינימום.\n\nהפריט השלישי מתחת לנקודת ההזמנה לא מופיע בפירוט, כי לפי הסקריפט המלאי שלו עדיין מספיק עד שמשלוח יגיע. הסקריפט לא החזיר את המק״ט שלו ואת ימי הכיסוי שלו, ולכן אין לי מספרים להציג עבורו.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1067,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 1063,
+     "output_tokens": 62,
+     "model_latency_s": 5.018,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 116
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1764,
+     "uncached_input": 2,
+     "cache_read": 1063,
+     "cache_write": 699,
+     "output_tokens": 80,
+     "model_latency_s": 1.231,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 116,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1982,
+     "uncached_input": 2,
+     "cache_read": 1762,
+     "cache_write": 218,
+     "output_tokens": 546,
+     "model_latency_s": 6.345,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 116,
+      "model_calls": 75,
+      "skill_body": 629,
+      "script_output": 133
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 614,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h09",
+   "task": "late_line",
+   "lang": "he",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 4668,
+   "uncached_input_total": 8,
+   "cache_read_total": 2755,
+   "cache_write_total": 1905,
+   "output_tokens_total": 282,
+   "peak_context": 1907,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 81,
+    "model_calls": 100,
+    "skill_body": 629,
+    "script_output": 52,
+    "final": 100
+   },
+   "model_latency_s": 4.93,
+   "tool_latency_s": 3.012,
+   "cost_usd": 0.015748,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 30 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "נכון ל-2026-08-25 יש בקו B **2 הזמנות עבודה** שעברו את תאריך היעד ועדיין לא הושלמו.\n\nההזמנה שמאחרת הכי הרבה היא **WO-26075**, באיחור של **30 ימים**.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 1032,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 1028,
+     "output_tokens": 62,
+     "model_latency_s": 1.518,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 81
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1729,
+     "uncached_input": 2,
+     "cache_read": 1028,
+     "cache_write": 699,
+     "output_tokens": 118,
+     "model_latency_s": 1.563,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 81,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1907,
+     "uncached_input": 2,
+     "cache_read": 1727,
+     "cache_write": 178,
+     "output_tokens": 102,
+     "model_latency_s": 1.849,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 81,
+      "model_calls": 100,
+      "skill_body": 629,
+      "script_output": 52
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 1272,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h10",
+   "task": "late_line",
+   "lang": "en",
+   "approach": "skill",
+   "mode": "live",
+   "rounds": 3,
+   "tool_calls": 2,
+   "input_tokens_total": 4560,
+   "uncached_input_total": 8,
+   "cache_read_total": 2683,
+   "cache_write_total": 1869,
+   "output_tokens_total": 240,
+   "peak_context": 1871,
+   "final_context": {
+    "system": 85,
+    "skill_metadata": 174,
+    "tool_definitions": 385,
+    "user": 45,
+    "model_calls": 100,
+    "skill_body": 629,
+    "script_output": 52,
+    "final": 58
+   },
+   "model_latency_s": 5.874,
+   "tool_latency_s": 3.979,
+   "cost_usd": 0.014714,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 46 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "As of 2026-09-20, Line A has **6 work orders** that are past their due date and still not completed.\n\nThe most overdue one is **WO-26043**, which is **46 days** late.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 996,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 992,
+     "output_tokens": 62,
+     "model_latency_s": 1.827,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 45
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1693,
+     "uncached_input": 2,
+     "cache_read": 992,
+     "cache_write": 699,
+     "output_tokens": 118,
+     "model_latency_s": 2.768,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_script"
+     ],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 45,
+      "model_calls": 36,
+      "skill_body": 629
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1871,
+     "uncached_input": 2,
+     "cache_read": 1691,
+     "cache_write": 178,
+     "output_tokens": 60,
+     "model_latency_s": 1.279,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 85,
+      "skill_metadata": 174,
+      "tool_definitions": 385,
+      "user": 45,
+      "model_calls": 100,
+      "skill_body": 629,
+      "script_output": 52
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 1940,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2528,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "skills/factory-analyst/SKILL.md"
+   ],
+   "stayed_out": "script source, unread references, and the raw tool results the scripts consumed"
+  },
+  {
+   "qid": "h01",
+   "task": "top_downtime",
+   "lang": "en",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 8,
+   "tool_calls": 11,
+   "input_tokens_total": 26877,
+   "uncached_input_total": 18,
+   "cache_read_total": 19746,
+   "cache_write_total": 7113,
+   "output_tokens_total": 2638,
+   "peak_context": 7115,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 98,
+    "model_calls": 1852,
+    "dir_listing": 104,
+    "source_read": 1701,
+    "script_output": 1491,
+    "error": 537,
+    "final": 454
+   },
+   "model_latency_s": 24.925,
+   "tool_latency_s": 37.476,
+   "cost_usd": 0.092346,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-04', 'CNC-01']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 2690 +/- 0"
+    },
+    {
+     "check": "number CNC-04 minutes",
+     "ok": true,
+     "detail": "want 1913 +/- 0"
+    },
+    {
+     "check": "number CNC-01 minutes",
+     "ok": true,
+     "detail": "want 1782 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "The three machines with the most unplanned downtime from 2026-07-15 to 2026-08-14 are CNC-05, CNC-04 and CNC-01. Between them they sit on both production lines, A and B. As of 2026-09-01, those lines have **34 open work orders, and 7 of them are late**.\n\n**Unplanned downtime ranking (2026-07-15 to 2026-08-14)**\n\n| Rank | Machine | Line | Unplanned downtime (min) |\n|---|---|---|---|\n| 1 | CNC-05 | B | 2,690 |\n| 2 | CNC-04 | A | 1,913 |\n| 3 | CNC-01 | A | 1,782 |\n\nPlanned downtime is left out. CNC-03 came fourth with 1,617 minutes.\n\n**Work orders as of 2026-09-01**\n\n| Line | Open (not completed) | Late |\n|---|---|---|\n| A | 22 | 5 |\n| B | 12 | 2 |\n| **Total** | **34** | **7** |\n\n- **Late orders:** I counted orders past their due date and not yet completed. The plant's own late-orders report gives the same 5 and 2.\n- **Whole plant:** Every machine belongs to line A or B, so these totals cover all open and late orders in the plant, not just the ones tied to these three machines. Work orders are tracked by line, not by machine.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 923,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 919,
+     "output_tokens": 49,
+     "model_latency_s": 0.848,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 98
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 986,
+     "uncached_input": 2,
+     "cache_read": 919,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 1.389,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 98,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1138,
+     "uncached_input": 2,
+     "cache_read": 984,
+     "cache_write": 152,
+     "output_tokens": 173,
+     "model_latency_s": 1.649,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 98,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2286,
+     "uncached_input": 2,
+     "cache_read": 1136,
+     "cache_write": 1148,
+     "output_tokens": 307,
+     "model_latency_s": 2.779,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 98,
+      "model_calls": 150,
+      "dir_listing": 104,
+      "source_read": 891
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 3694,
+     "uncached_input": 2,
+     "cache_read": 2284,
+     "cache_write": 1408,
+     "output_tokens": 234,
+     "model_latency_s": 2.523,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 98,
+      "model_calls": 455,
+      "dir_listing": 104,
+      "source_read": 891,
+      "script_output": 1096
+     }
+    },
+    {
+     "round": 6,
+     "input_tokens": 4822,
+     "uncached_input": 2,
+     "cache_read": 3692,
+     "cache_write": 1128,
+     "output_tokens": 543,
+     "model_latency_s": 4.557,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 98,
+      "model_calls": 556,
+      "dir_listing": 104,
+      "source_read": 1701,
+      "script_output": 1096
+     }
+    },
+    {
+     "round": 7,
+     "input_tokens": 5913,
+     "uncached_input": 2,
+     "cache_read": 4820,
+     "cache_write": 1091,
+     "output_tokens": 802,
+     "model_latency_s": 6.48,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 98,
+      "model_calls": 1042,
+      "dir_listing": 104,
+      "source_read": 1701,
+      "script_output": 1096,
+      "error": 537
+     }
+    },
+    {
+     "round": 8,
+     "input_tokens": 7115,
+     "uncached_input": 2,
+     "cache_read": 5911,
+     "cache_write": 1202,
+     "output_tokens": 478,
+     "model_latency_s": 4.7,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 98,
+      "model_calls": 1852,
+      "dir_listing": 104,
+      "source_read": 1701,
+      "script_output": 1491,
+      "error": 537
+     }
+    }
+   ],
+   "audited_calls": 17,
+   "offcontext_tokens": 95738,
+   "offcontext_tool_results": 17,
+   "unloaded_tokens": 1512,
+   "unloaded_files": 7,
+   "loaded_files": [
+    "servers/factory/downtime_events.py",
+    "servers/factory/downtime_pareto.py",
+    "servers/factory/get_work_orders.py",
+    "servers/factory/late_work_orders.py",
+    "servers/factory/list_datasets.py",
+    "servers/factory/machine_oee.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h02",
+   "task": "top_downtime",
+   "lang": "he",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 10,
+   "tool_calls": 12,
+   "input_tokens_total": 40843,
+   "uncached_input_total": 22,
+   "cache_read_total": 31838,
+   "cache_write_total": 8983,
+   "output_tokens_total": 3176,
+   "peak_context": 8985,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 150,
+    "model_calls": 1979,
+    "dir_listing": 104,
+    "source_read": 1456,
+    "script_output": 3840,
+    "final": 648
+   },
+   "model_latency_s": 30.476,
+   "tool_latency_s": 15.57,
+   "cost_usd": 0.114891,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-04', 'CNC-07']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 1674 +/- 0"
+    },
+    {
+     "check": "number CNC-04 minutes",
+     "ok": true,
+     "detail": "want 1060 +/- 0"
+    },
+    {
+     "check": "number CNC-07 minutes",
+     "ok": true,
+     "detail": "want 925 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 9 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**3 המכונות עם הכי הרבה דקות השבתה לא מתוכננת בין 2026-09-08 ל-2026-09-21:**\n1. **CNC-05** (קו B): 1,674 דקות\n2. **CNC-04** (קו A): 1,060 דקות\n3. **CNC-07** (קו B): 925 דקות\n\nהמכונות האלה נמצאות בקווים A ו-B, כלומר בשני הקווים של המפעל.\n\n**הזמנות פתוחות נכון ל-2026-09-22 (כל הזמנה שלא הושלמה, בכל סטטוס):**\n\n| קו | פתוחות | באיחור (תאריך היעד לפני 22/9) |\n|---|---|---|\n| A | 25 | 10 |\n| B | 13 | 6 |\n| **סה\"כ** | **38** | **16** |\n\n**למה המספרים שונים ממה שהמערכת מראה עכשיו:** בדקתי את המצב כפי שהיה ב-22/9, לפי תאריך הפתיחה ותאריך ההשלמה של כל הזמנה, ולא לפי הסטטוס הנוכחי:\n- הוספתי 5 הזמנות שהושלמו רק אחרי 22/9: 4 בקו A ואחת בקו B. אחת מהן, WO-26103 בקו A, כבר הייתה באיחור ב-22/9.\n- לא כללתי את WO-26072 בקו A, כי היא נפתחה רק ב-23/9.\n\nאם סופרים רק לפי הסטטוס הנוכחי, יוצאות 34 הזמנות פתוחות (22 בקו A ו-12 בקו B), ומתוכן 15 באיחור (9 בקו A ו-6 בקו B). דוח האיחורים של המערכת לתאריך 22/9 מחזיר אותו מספר, 15.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 975,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 971,
+     "output_tokens": 49,
+     "model_latency_s": 0.951,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1038,
+     "uncached_input": 2,
+     "cache_read": 971,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 0.886,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1190,
+     "uncached_input": 2,
+     "cache_read": 1036,
+     "cache_write": 152,
+     "output_tokens": 173,
+     "model_latency_s": 1.772,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2338,
+     "uncached_input": 2,
+     "cache_read": 1188,
+     "cache_write": 1148,
+     "output_tokens": 321,
+     "model_latency_s": 2.735,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 150,
+      "dir_listing": 104,
+      "source_read": 891
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 3509,
+     "uncached_input": 2,
+     "cache_read": 2336,
+     "cache_write": 1171,
+     "output_tokens": 144,
+     "model_latency_s": 1.483,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 466,
+      "dir_listing": 104,
+      "source_read": 891,
+      "script_output": 845
+     }
+    },
+    {
+     "round": 6,
+     "input_tokens": 4276,
+     "uncached_input": 2,
+     "cache_read": 3507,
+     "cache_write": 767,
+     "output_tokens": 300,
+     "model_latency_s": 2.64,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 530,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 845
+     }
+    },
+    {
+     "round": 7,
+     "input_tokens": 4670,
+     "uncached_input": 2,
+     "cache_read": 4274,
+     "cache_write": 394,
+     "output_tokens": 579,
+     "model_latency_s": 4.571,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 845,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 934
+     }
+    },
+    {
+     "round": 8,
+     "input_tokens": 5520,
+     "uncached_input": 2,
+     "cache_read": 4668,
+     "cache_write": 850,
+     "output_tokens": 369,
+     "model_latency_s": 3.652,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 1464,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 1200
+     }
+    },
+    {
+     "round": 9,
+     "input_tokens": 8342,
+     "uncached_input": 2,
+     "cache_read": 5518,
+     "cache_write": 2822,
+     "output_tokens": 446,
+     "model_latency_s": 4.557,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 1792,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 3648
+     }
+    },
+    {
+     "round": 10,
+     "input_tokens": 8985,
+     "uncached_input": 2,
+     "cache_read": 8340,
+     "cache_write": 643,
+     "output_tokens": 743,
+     "model_latency_s": 7.229,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 150,
+      "model_calls": 1979,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 3840
+     }
+    }
+   ],
+   "audited_calls": 10,
+   "offcontext_tokens": 149870,
+   "offcontext_tool_results": 10,
+   "unloaded_tokens": 1757,
+   "unloaded_files": 8,
+   "loaded_files": [
+    "servers/factory/downtime_events.py",
+    "servers/factory/get_work_orders.py",
+    "servers/factory/late_work_orders.py",
+    "servers/factory/machine_oee.py",
+    "servers/factory/search_records.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h03",
+   "task": "top_downtime",
+   "lang": "en",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 9,
+   "tool_calls": 11,
+   "input_tokens_total": 33182,
+   "uncached_input_total": 20,
+   "cache_read_total": 26461,
+   "cache_write_total": 6701,
+   "output_tokens_total": 2602,
+   "peak_context": 6703,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 78,
+    "model_calls": 1471,
+    "dir_listing": 104,
+    "source_read": 1456,
+    "script_output": 2268,
+    "final": 615
+   },
+   "model_latency_s": 28.889,
+   "tool_latency_s": 10.313,
+   "cost_usd": 0.090917,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_in_order",
+     "ok": true,
+     "detail": "order ['CNC-05', 'CNC-01', 'CNC-03']"
+    },
+    {
+     "check": "number CNC-05 minutes",
+     "ok": true,
+     "detail": "want 1027 +/- 0"
+    },
+    {
+     "check": "number CNC-01 minutes",
+     "ok": true,
+     "detail": "want 883 +/- 0"
+    },
+    {
+     "check": "number CNC-03 minutes",
+     "ok": true,
+     "detail": "want 875 +/- 0"
+    },
+    {
+     "check": "number line A open",
+     "ok": true,
+     "detail": "want 22 +/- 0"
+    },
+    {
+     "check": "number line A late",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number line B open",
+     "ok": true,
+     "detail": "want 12 +/- 0"
+    },
+    {
+     "check": "number line B late",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "The three machines with the most unplanned downtime from 1 to 15 August 2026 were CNC-05, CNC-01 and CNC-03. All downtime events in that period fall between 2 and 13 August.\n\n| Rank | Machine | Line | Unplanned downtime (min) |\n|---|---|---|---|\n| 1 | CNC-05 (Walter grinder) | B | 1,027 |\n| 2 | CNC-01 (DMG 5-axis machining center) | A | 883 |\n| 3 | CNC-03 (Okuma lathe) | A | 875 |\n\nCNC-01 and CNC-03 are only 8 minutes apart. The next machines are CNC-06 with 813 and CNC-04 with 806.\n\n**Work orders for lines A and B as of 2026-08-20:**\n\n| Line | Open (status not completed) | Open as of 08-20 (reconstructed) | Late (past due, not completed) |\n|---|---|---|---|\n| A | 22 | 37 | 5 |\n| B | 12 | 8 | 2 |\n\n**Open work orders:** There are two ways to count these, and the results differ:\n- **By current status, as you defined it:** the system only records each order's status today, not on 20 August. On that basis line A has 22 open orders and line B has 12. This count includes orders created after 20 August; the latest was created on 2026-09-23.\n- **As of 20 August:** I counted orders created on or before 20 August that weren't finished by that date. That gives 37 for line A and 8 for line B. If you need the open count on 20 August itself, this is probably the better figure.\n\n**Late work orders:** The plant's late-orders report for 2026-08-20 lists 7 orders: 5 on line A and 2 on line B. I got the same result counting from the order dates myself. The latest is WO-26075 on line B, 25 days late and waiting for material.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 903,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 899,
+     "output_tokens": 49,
+     "model_latency_s": 2.048,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 966,
+     "uncached_input": 2,
+     "cache_read": 899,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 1.142,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1118,
+     "uncached_input": 2,
+     "cache_read": 964,
+     "cache_write": 152,
+     "output_tokens": 173,
+     "model_latency_s": 1.787,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 2266,
+     "uncached_input": 2,
+     "cache_read": 1116,
+     "cache_write": 1148,
+     "output_tokens": 308,
+     "model_latency_s": 2.948,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 150,
+      "dir_listing": 104,
+      "source_read": 891
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 3925,
+     "uncached_input": 2,
+     "cache_read": 2264,
+     "cache_write": 1659,
+     "output_tokens": 156,
+     "model_latency_s": 1.884,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 456,
+      "dir_listing": 104,
+      "source_read": 891,
+      "script_output": 1346
+     }
+    },
+    {
+     "round": 6,
+     "input_tokens": 4704,
+     "uncached_input": 2,
+     "cache_read": 3923,
+     "cache_write": 779,
+     "output_tokens": 613,
+     "model_latency_s": 5.806,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 520,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 1346
+     }
+    },
+    {
+     "round": 7,
+     "input_tokens": 6185,
+     "uncached_input": 2,
+     "cache_read": 4702,
+     "cache_write": 1481,
+     "output_tokens": 198,
+     "model_latency_s": 2.401,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 1155,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 2209
+     }
+    },
+    {
+     "round": 8,
+     "input_tokens": 6412,
+     "uncached_input": 2,
+     "cache_read": 6183,
+     "cache_write": 227,
+     "output_tokens": 251,
+     "model_latency_s": 2.673,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 1286,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 2233
+     }
+    },
+    {
+     "round": 9,
+     "input_tokens": 6703,
+     "uncached_input": 2,
+     "cache_read": 6410,
+     "cache_write": 291,
+     "output_tokens": 802,
+     "model_latency_s": 8.2,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 78,
+      "model_calls": 1471,
+      "dir_listing": 104,
+      "source_read": 1456,
+      "script_output": 2268
+     }
+    }
+   ],
+   "audited_calls": 9,
+   "offcontext_tokens": 102666,
+   "offcontext_tool_results": 9,
+   "unloaded_tokens": 1757,
+   "unloaded_files": 8,
+   "loaded_files": [
+    "servers/factory/downtime_events.py",
+    "servers/factory/get_work_orders.py",
+    "servers/factory/late_work_orders.py",
+    "servers/factory/machine_oee.py",
+    "servers/factory/search_records.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h04",
+   "task": "oee_day",
+   "lang": "he",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 5,
+   "tool_calls": 4,
+   "input_tokens_total": 6652,
+   "uncached_input_total": 12,
+   "cache_read_total": 4481,
+   "cache_write_total": 2159,
+   "output_tokens_total": 1254,
+   "peak_context": 2161,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 76,
+    "model_calls": 275,
+    "dir_listing": 104,
+    "source_read": 329,
+    "script_output": 454,
+    "final": 846
+   },
+   "model_latency_s": 16.48,
+   "tool_latency_s": 2.204,
+   "cost_usd": 0.036819,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.753 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.898 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.862 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.973 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**CNC-02 ב-2026-08-05: ה-OEE היה 75.3%.** הרכיב הכי חלש הוא הביצועים (86.2%). כלומר הבעיה העיקרית היא שהמכונה עבדה לאט מהקצב האידיאלי, ופחות שהיא עמדה או ייצרה פסולים.\n\n| רכיב | ערך | פירוט |\n|---|---|---|\n| זמינות | 89.8% | 808 דקות ריצה מתוך 900 מתוכננות (92 דקות השבתה) |\n| **ביצועים** | **86.2%** | **הנמוך מהשלושה** |\n| איכות | 97.3% | 428 יחידות טובות מתוך 440 (12 פסולים) |\n| **OEE** | **75.3%** | |\n\n**מה זה אומר על המכונה:**\n- **מהירות:** בזמן שהמכונה רצה, היא ייצרה בערך 14% פחות ממה שהיא אמורה לייצר בזמן מחזור אידיאלי. הסיבות האפשריות הן עצירות קצרות שלא נרשמו כהשבתה, הורדה ידנית של הקצב (feed/speed override), החלפות כלים או המתנה לחומר או למפעיל. זו השערה. הנתונים מראים רק שהקצב נמוך, לא את הסיבה.\n- **זמינות:** סבירה, אבל 92 דקות השבתה ביום אחד הן לא מעט.\n- **איכות:** גבוהה. הפסולים הם לא הבעיה כאן.\n\n**ההבדל בין המשמרות בולט:**\n- **בוקר:** ‏OEE ‏83.4%, זמינות 95.1%, ביצועים 90.3%, השבתה של 22 דקות.\n- **ערב:** ‏OEE ‏67.2%, זמינות 84.4%, ביצועים 81.7%, השבתה של 70 דקות.\n\nרוב הירידה נובעת ממשמרת הערב, ושם גם הזמינות וגם הביצועים נמוכים יותר. כדאי לבדוק מה קורה בערב: אם יש פחות מפעילים, בעיות בהחלפת כלים או אספקת חומר.\n\nאם תרצה, אוכל לבדוק את אירועי ההשבתה של CNC-02 באותו יום כדי לראות מה גרם ל-70 הדקות בערב.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 901,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 897,
+     "output_tokens": 49,
+     "model_latency_s": 1.495,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 76
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 964,
+     "uncached_input": 2,
+     "cache_read": 897,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 1.153,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 76,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1116,
+     "uncached_input": 2,
+     "cache_read": 962,
+     "cache_write": 152,
+     "output_tokens": 59,
+     "model_latency_s": 1.059,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 76,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 1510,
+     "uncached_input": 2,
+     "cache_read": 1114,
+     "cache_write": 394,
+     "output_tokens": 192,
+     "model_latency_s": 2.055,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 76,
+      "model_calls": 82,
+      "dir_listing": 104,
+      "source_read": 329
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 2161,
+     "uncached_input": 2,
+     "cache_read": 1508,
+     "cache_write": 651,
+     "output_tokens": 902,
+     "model_latency_s": 10.718,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 76,
+      "model_calls": 275,
+      "dir_listing": 104,
+      "source_read": 329,
+      "script_output": 454
+     }
+    }
+   ],
+   "audited_calls": 2,
+   "offcontext_tokens": 564,
+   "offcontext_tool_results": 2,
+   "unloaded_tokens": 2884,
+   "unloaded_files": 12,
+   "loaded_files": [
+    "servers/factory/machine_oee.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h05",
+   "task": "oee_day",
+   "lang": "en",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 5,
+   "tool_calls": 4,
+   "input_tokens_total": 6222,
+   "uncached_input_total": 12,
+   "cache_read_total": 4377,
+   "cache_write_total": 1833,
+   "output_tokens_total": 765,
+   "peak_context": 1835,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 50,
+    "model_calls": 195,
+    "dir_listing": 104,
+    "source_read": 329,
+    "script_output": 220,
+    "final": 426
+   },
+   "model_latency_s": 9.361,
+   "tool_latency_s": 2.307,
+   "cost_usd": 0.025388,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.769 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.964 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.812 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.982 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "No. On 2026-09-03 CNC-04 had an **OEE of 76.9%**, about 8 points below the usual world-class benchmark of about 85%. That benchmark is a common industry figure, not something the plant data provides.\n\n| Factor | CNC-04 value | Typical world-class target |\n|---|---|---|\n| Availability | 96.4% (868 of 900 planned min running, 32 min downtime) | ~90% ✅ |\n| Performance | **81.2%** | ~95% ❌ |\n| Quality | 98.2% (692 good of 705, 13 scrap) | ~99.9% (slightly below) |\n| **OEE** | **76.9%** | ~85% |\n\n**The weakest factor is performance (81.2%).** It measures how fast the machine ran while it was running, compared with its ideal cycle time. CNC-04 was rarely stopped, but while running it made only about 81% of the parts it could have at ideal speed. That points to slower cycles than standard, short stops that weren't logged as downtime, or reduced speeds or feeds.\n\nTo get close to world class, the most useful step is to find out why the cycles are slow, for example by checking cycle times against the standard and looking for unlogged short stops. Availability is already above the benchmark, and quality is good but could be slightly better.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 875,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 871,
+     "output_tokens": 49,
+     "model_latency_s": 0.927,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 50
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 938,
+     "uncached_input": 2,
+     "cache_read": 871,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 0.931,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 50,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1090,
+     "uncached_input": 2,
+     "cache_read": 936,
+     "cache_write": 152,
+     "output_tokens": 59,
+     "model_latency_s": 0.969,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 50,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 1484,
+     "uncached_input": 2,
+     "cache_read": 1088,
+     "cache_write": 394,
+     "output_tokens": 126,
+     "model_latency_s": 1.474,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 50,
+      "model_calls": 82,
+      "dir_listing": 104,
+      "source_read": 329
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 1835,
+     "uncached_input": 2,
+     "cache_read": 1482,
+     "cache_write": 351,
+     "output_tokens": 479,
+     "model_latency_s": 5.06,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 50,
+      "model_calls": 195,
+      "dir_listing": 104,
+      "source_read": 329,
+      "script_output": 220
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 220,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2884,
+   "unloaded_files": 12,
+   "loaded_files": [
+    "servers/factory/machine_oee.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h06",
+   "task": "oee_day",
+   "lang": "he",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 5,
+   "tool_calls": 5,
+   "input_tokens_total": 7320,
+   "uncached_input_total": 12,
+   "cache_read_total": 4970,
+   "cache_write_total": 2338,
+   "output_tokens_total": 929,
+   "peak_context": 2340,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 96,
+    "model_calls": 290,
+    "dir_listing": 104,
+    "source_read": 630,
+    "script_output": 205,
+    "final": 488
+   },
+   "model_latency_s": 17.662,
+   "tool_latency_s": 2.202,
+   "cost_usd": 0.031312,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.741 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 1.0 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.75 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.988 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "מנהל המשמרת צודק: CNC-08 לא עצרה בכלל ב-2026-09-10. לא נרשמו לה אירועי השבתה, זמן העבודה היה 900 דקות מתוך 900 מתוכננות, וזמן ההשבתה היה 0 דקות.\n\n**ה-OEE של CNC-08 באותו יום היה 74.1%:**\n\n| מדד | ערך | איך מחושב |\n|---|---|---|\n| זמינות | 100% | זמן עבודה חלקי זמן מתוכנן: 900/900 דקות |\n| ביצועים | 75.0% | זמן מחזור אידיאלי כפול כמות, חלקי זמן העבודה |\n| איכות | 98.8% | 889 חלקים טובים מתוך 900 (11 פסולים) |\n\n**ביצועים הם המדד הכי חלש (75%).** המכונה עבדה כל הזמן וכמעט בלי פסולים, אבל ייצרה רק כ-75% ממה שהייתה אמורה לייצר לפי זמן המחזור האידיאלי. סיבות אפשריות הן עבודה במהירות נמוכה, מחזורים איטיים יותר מהתקן או עצירות קצרות שלא נרשמו כהשבתה. בהתאם, השיפור צריך להתמקד בקצב העבודה ולא בזמינות או באיכות.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 921,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 917,
+     "output_tokens": 49,
+     "model_latency_s": 1.897,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 96
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 984,
+     "uncached_input": 2,
+     "cache_read": 917,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 4.8,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 96,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1136,
+     "uncached_input": 2,
+     "cache_read": 982,
+     "cache_write": 152,
+     "output_tokens": 115,
+     "model_latency_s": 1.862,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 96,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 1939,
+     "uncached_input": 2,
+     "cache_read": 1134,
+     "cache_write": 803,
+     "output_tokens": 191,
+     "model_latency_s": 2.26,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 96,
+      "model_calls": 115,
+      "dir_listing": 104,
+      "source_read": 630
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 2340,
+     "uncached_input": 2,
+     "cache_read": 1937,
+     "cache_write": 401,
+     "output_tokens": 522,
+     "model_latency_s": 6.843,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 96,
+      "model_calls": 290,
+      "dir_listing": 104,
+      "source_read": 630,
+      "script_output": 205
+     }
+    }
+   ],
+   "audited_calls": 2,
+   "offcontext_tokens": 256,
+   "offcontext_tool_results": 2,
+   "unloaded_tokens": 2583,
+   "unloaded_files": 11,
+   "loaded_files": [
+    "servers/factory/downtime_events.py",
+    "servers/factory/machine_oee.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h07",
+   "task": "oee_day",
+   "lang": "en",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 5,
+   "tool_calls": 4,
+   "input_tokens_total": 6231,
+   "uncached_input_total": 12,
+   "cache_read_total": 4381,
+   "cache_write_total": 1838,
+   "output_tokens_total": 748,
+   "peak_context": 1840,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 51,
+    "model_calls": 201,
+    "dir_listing": 104,
+    "source_read": 329,
+    "script_output": 220,
+    "final": 421
+   },
+   "model_latency_s": 9.501,
+   "tool_latency_s": 2.233,
+   "cost_usd": 0.025074,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number oee",
+     "ok": true,
+     "detail": "want 0.786 +/- 0.002"
+    },
+    {
+     "check": "number availability",
+     "ok": true,
+     "detail": "want 0.939 +/- 0.002"
+    },
+    {
+     "check": "number performance",
+     "ok": true,
+     "detail": "want 0.867 +/- 0.002"
+    },
+    {
+     "check": "number quality",
+     "ok": true,
+     "detail": "want 0.965 +/- 0.002"
+    },
+    {
+     "check": "terms ['performance', 'ביצועים']",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "On 2026-07-22, CNC-06 had an **OEE of 78.6%**. Here is how that breaks down:\n\n| Factor | Value | Calculation |\n|---|---|---|\n| Availability | **93.9%** | 845 min running ÷ 900 min planned (55 min of downtime) |\n| Performance | **86.7%** | ideal cycle time × 314 parts ÷ 845 min running |\n| Quality | **96.5%** | 303 good parts ÷ 314 total (11 scrapped) |\n\nMultiplying the three gives 0.939 × 0.867 × 0.965 ≈ 0.786, which matches the OEE.\n\n**Performance is the weakest factor at 86.7%.** It measures how fast the machine ran while it was running, compared with its ideal cycle time. It counts how many parts the machine actually made in its 845 running minutes against how many it could have made at the ideal rate. A low score means speed was lost to things like slow cycles, short stops that weren't logged as downtime, reduced feeds and speeds, or idle time between parts. It doesn't include the logged downtime, which counts against availability, or the scrapped parts, which count against quality.\n\nSo on that day, CNC-06 lost more output to running below its ideal speed than to downtime or scrap.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 876,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 872,
+     "output_tokens": 49,
+     "model_latency_s": 0.938,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 51
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 939,
+     "uncached_input": 2,
+     "cache_read": 872,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 1.048,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 51,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1091,
+     "uncached_input": 2,
+     "cache_read": 937,
+     "cache_write": 152,
+     "output_tokens": 59,
+     "model_latency_s": 1.127,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 51,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 1485,
+     "uncached_input": 2,
+     "cache_read": 1089,
+     "cache_write": 394,
+     "output_tokens": 130,
+     "model_latency_s": 1.681,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 51,
+      "model_calls": 82,
+      "dir_listing": 104,
+      "source_read": 329
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 1840,
+     "uncached_input": 2,
+     "cache_read": 1483,
+     "cache_write": 355,
+     "output_tokens": 458,
+     "model_latency_s": 4.707,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 51,
+      "model_calls": 201,
+      "dir_listing": 104,
+      "source_read": 329,
+      "script_output": 220
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 220,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2884,
+   "unloaded_files": 12,
+   "loaded_files": [
+    "servers/factory/machine_oee.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h08",
+   "task": "stock_risk",
+   "lang": "he",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 6,
+   "tool_calls": 5,
+   "input_tokens_total": 8781,
+   "uncached_input_total": 14,
+   "cache_read_total": 6462,
+   "cache_write_total": 2305,
+   "output_tokens_total": 1470,
+   "peak_context": 2307,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 116,
+    "model_calls": 299,
+    "dir_listing": 104,
+    "source_read": 147,
+    "script_output": 564,
+    "final": 917
+   },
+   "model_latency_s": 16.682,
+   "tool_latency_s": 4.063,
+   "cost_usd": 0.042273,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number below reorder point",
+     "ok": true,
+     "detail": "want 3 +/- 0"
+    },
+    {
+     "check": "number TL-IN-01 days of cover",
+     "ok": true,
+     "detail": "want 4.8 +/- 0.05"
+    },
+    {
+     "check": "number TL-IN-01 lead time",
+     "ok": true,
+     "detail": "want 5 +/- 0"
+    },
+    {
+     "check": "number RM-CB-12 days of cover",
+     "ok": true,
+     "detail": "want 6.1 +/- 0.05"
+    },
+    {
+     "check": "number RM-CB-12 lead time",
+     "ok": true,
+     "detail": "want 21 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "**3 פריטים נמצאים בנקודת ההזמנה או מתחתיה. 2 מהם ייגמרו לפני שמשלוח מהספק יספיק להגיע, ולכן צריך להזמין אותם היום.**\n\n| מק״ט | תיאור | במלאי / נקודת הזמנה | צריכה יומית | ימי כיסוי | זמן אספקה | ייגמר לפני המשלוח? | כמות מוצעת להזמנה |\n|---|---|---|---|---|---|---|---|\n| RM-CB-12 | מוט קרביד 12 מ״מ | 230 / 300 | 38 | **6.1** | **21 ימים** | **כן**, חסרים כ-14.9 ימים | 1,168 |\n| TL-IN-01 | אינסרט חריטה CNMG | 67 / 120 | 14 | **4.8** | **5 ימים** | **כן**, חסרים כ-0.2 ימים | 243 |\n| CO-EM-01 | נוזל קירור | 540 / 600 ליטר | 70 ליטר | **7.7** | **7 ימים** | לא, נשארים כ-0.7 ימים | 1,150 ליטר |\n\n**סדר עדיפויות:**\n1. **מוט קרביד (RM-CB-12) הוא הדחוף ביותר.** המלאי יספיק לכ-6 ימים, אבל המשלוח מגיע רק אחרי 21 ימים. גם אם מזמינים היום, יהיו כ-15 ימים בלי מלאי, כלומר חוסר של כ-568 יחידות. הזמנה רגילה לא תספיק. כדאי לבדוק עם \"ספק קרביד בע״מ\" משלוח מזורז או ספק חלופי.\n2. **אינסרט CNMG (TL-IN-01).** הפער קטן, כ-0.2 ימים (חוסר של כ-3 יחידות). אם מזמינים מ\"כלי חיתוך יבוא\" היום, החוסר יהיה זניח. כל יום עיכוב מגדיל אותו.\n3. **נוזל קירור (CO-EM-01).** הוא מתחת לנקודת ההזמנה, אבל אם מזמינים עכשיו המשלוח יגיע לפני שהמלאי ייגמר. יישארו כ-50 ליטר בלבד, אז לא כדאי לדחות את ההזמנה.\n\nהחישוב מניח שהצריכה היומית תישאר כמו הממוצע. עלויות היחידה מוסתרות במערכת, ולכן לא חישבתי את עלות ההזמנות.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 941,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 937,
+     "output_tokens": 49,
+     "model_latency_s": 1.063,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 116
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 1004,
+     "uncached_input": 2,
+     "cache_read": 937,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 1.049,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 116,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1156,
+     "uncached_input": 2,
+     "cache_read": 1002,
+     "cache_write": 152,
+     "output_tokens": 61,
+     "model_latency_s": 0.932,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 116,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 1370,
+     "uncached_input": 2,
+     "cache_read": 1154,
+     "cache_write": 214,
+     "output_tokens": 108,
+     "model_latency_s": 1.281,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 116,
+      "model_calls": 84,
+      "dir_listing": 104,
+      "source_read": 147
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 2003,
+     "uncached_input": 2,
+     "cache_read": 1368,
+     "cache_write": 633,
+     "output_tokens": 255,
+     "model_latency_s": 2.737,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 116,
+      "model_calls": 171,
+      "dir_listing": 104,
+      "source_read": 147,
+      "script_output": 520
+     }
+    },
+    {
+     "round": 6,
+     "input_tokens": 2307,
+     "uncached_input": 2,
+     "cache_read": 2001,
+     "cache_write": 304,
+     "output_tokens": 945,
+     "model_latency_s": 9.62,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 116,
+      "model_calls": 299,
+      "dir_listing": 104,
+      "source_read": 147,
+      "script_output": 564
+     }
+    }
+   ],
+   "audited_calls": 2,
+   "offcontext_tokens": 1228,
+   "offcontext_tool_results": 2,
+   "unloaded_tokens": 3066,
+   "unloaded_files": 12,
+   "loaded_files": [
+    "servers/factory/inventory_alerts.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h09",
+   "task": "late_line",
+   "lang": "he",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 5,
+   "tool_calls": 5,
+   "input_tokens_total": 7941,
+   "uncached_input_total": 12,
+   "cache_read_total": 4872,
+   "cache_write_total": 3057,
+   "output_tokens_total": 782,
+   "peak_context": 3059,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 81,
+    "model_calls": 215,
+    "dir_listing": 104,
+    "source_read": 590,
+    "script_output": 1052,
+    "final": 391
+   },
+   "model_latency_s": 9.737,
+   "tool_latency_s": 2.161,
+   "cost_usd": 0.031947,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 2 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 30 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "נכון ל-2026-08-25 יש **2 הזמנות עבודה בקו B** שעבר תאריך היעד שלהן והן עדיין לא הושלמו:\n\n| הזמנה | מוצר | כמות | תאריך יעד | סטטוס | ימי איחור |\n|---|---|---|---|---|---|\n| **WO-26075** | מקדח קרביד 12 מ״מ (P-1002) | 1,000 | 2026-07-26 | ממתין לחומר | **30** |\n| WO-26092 | מקדח קרביד 12 מ״מ (P-1002) | 100 | 2026-08-06 | ממתין לחומר | 19 |\n\n**ההזמנה שמאחרת הכי הרבה היא WO-26075, באיחור של 30 ימים.**\n\nשתי ההזמנות הן של אותו מוצר ושתיהן ממתינות לחומר. כנראה שמחסור בחומר הגלם למקדח הקרביד הוא מה שמעכב אותן.\n\nבכל המפעל יש 7 הזמנות באיחור, ו-5 האחרות שייכות לקו A.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 906,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 902,
+     "output_tokens": 49,
+     "model_latency_s": 1.193,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 81
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 969,
+     "uncached_input": 2,
+     "cache_read": 902,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 1.311,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 81,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1121,
+     "uncached_input": 2,
+     "cache_read": 967,
+     "cache_write": 152,
+     "output_tokens": 117,
+     "model_latency_s": 1.342,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 81,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 1886,
+     "uncached_input": 2,
+     "cache_read": 1119,
+     "cache_write": 765,
+     "output_tokens": 116,
+     "model_latency_s": 1.329,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 81,
+      "model_calls": 117,
+      "dir_listing": 104,
+      "source_read": 590
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 3059,
+     "uncached_input": 2,
+     "cache_read": 1884,
+     "cache_write": 1173,
+     "output_tokens": 448,
+     "model_latency_s": 4.562,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 81,
+      "model_calls": 215,
+      "dir_listing": 104,
+      "source_read": 590,
+      "script_output": 1052
+     }
+    }
+   ],
+   "audited_calls": 1,
+   "offcontext_tokens": 1272,
+   "offcontext_tool_results": 1,
+   "unloaded_tokens": 2623,
+   "unloaded_files": 11,
+   "loaded_files": [
+    "servers/factory/get_work_orders.py",
+    "servers/factory/late_work_orders.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  },
+  {
+   "qid": "h10",
+   "task": "late_line",
+   "lang": "en",
+   "approach": "code_exec",
+   "mode": "live",
+   "rounds": 7,
+   "tool_calls": 7,
+   "input_tokens_total": 14974,
+   "uncached_input_total": 16,
+   "cache_read_total": 10616,
+   "cache_write_total": 4342,
+   "output_tokens_total": 1106,
+   "peak_context": 4344,
+   "final_context": {
+    "system": 123,
+    "tool_definitions": 390,
+    "user": 45,
+    "model_calls": 633,
+    "dir_listing": 104,
+    "source_read": 590,
+    "script_output": 1886,
+    "final": 293
+   },
+   "model_latency_s": 12.642,
+   "tool_latency_s": 13.095,
+   "cost_usd": 0.046017,
+   "cost_usd_ideal_cache": null,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ids_all",
+     "ok": true,
+     "detail": "all present"
+    },
+    {
+     "check": "number late count",
+     "ok": true,
+     "detail": "want 6 +/- 0"
+    },
+    {
+     "check": "number days late",
+     "ok": true,
+     "detail": "want 46 +/- 0"
+    }
+   ],
+   "error": null,
+   "stop_details": null,
+   "final_answer": "As of 2026-09-20, **6 work orders on Line A** are past their due date and not completed.\n\n**Most overdue: WO-26043**, which is **46 days late**. It's for 250 units of P-3001 (threaded insert M12, \"תותב הברגה M12\"), was due 2026-08-05 and is waiting for material.\n\n| Order | Days late | Status |\n|---|---|---|\n| WO-26043 | 46 | Waiting for material |\n| WO-26090 | 44 | Waiting for material |\n| WO-26053 | 41 | In production |\n| WO-26096 | 38 | In production |\n| WO-26023 | 32 | In production |\n| WO-26038 | 2 | Waiting for material |\n\nHalf of these orders (3 of 6) are held up waiting for material, including the two most overdue ones.\n\nThe plant has 11 late orders in total; the other 5 are on Line B.",
+   "per_round": [
+    {
+     "round": 1,
+     "input_tokens": 870,
+     "uncached_input": 4,
+     "cache_read": 0,
+     "cache_write": 866,
+     "output_tokens": 49,
+     "model_latency_s": 1.003,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45
+     }
+    },
+    {
+     "round": 2,
+     "input_tokens": 933,
+     "uncached_input": 2,
+     "cache_read": 866,
+     "cache_write": 65,
+     "output_tokens": 52,
+     "model_latency_s": 1.177,
+     "stop_reason": "tool_use",
+     "calls": [
+      "list_dir"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 23,
+      "dir_listing": 9
+     }
+    },
+    {
+     "round": 3,
+     "input_tokens": 1085,
+     "uncached_input": 2,
+     "cache_read": 931,
+     "cache_write": 152,
+     "output_tokens": 117,
+     "model_latency_s": 1.444,
+     "stop_reason": "tool_use",
+     "calls": [
+      "read_file",
+      "read_file"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 49,
+      "dir_listing": 104
+     }
+    },
+    {
+     "round": 4,
+     "input_tokens": 1850,
+     "uncached_input": 2,
+     "cache_read": 1083,
+     "cache_write": 765,
+     "output_tokens": 206,
+     "model_latency_s": 1.924,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 117,
+      "dir_listing": 104,
+      "source_read": 590
+     }
+    },
+    {
+     "round": 5,
+     "input_tokens": 2119,
+     "uncached_input": 2,
+     "cache_read": 1848,
+     "cache_write": 269,
+     "output_tokens": 119,
+     "model_latency_s": 1.517,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 307,
+      "dir_listing": 104,
+      "source_read": 590,
+      "script_output": 58
+     }
+    },
+    {
+     "round": 6,
+     "input_tokens": 3773,
+     "uncached_input": 2,
+     "cache_read": 2117,
+     "cache_write": 1654,
+     "output_tokens": 268,
+     "model_latency_s": 2.62,
+     "stop_reason": "tool_use",
+     "calls": [
+      "run_python"
+     ],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 408,
+      "dir_listing": 104,
+      "source_read": 590,
+      "script_output": 1588
+     }
+    },
+    {
+     "round": 7,
+     "input_tokens": 4344,
+     "uncached_input": 2,
+     "cache_read": 3771,
+     "cache_write": 571,
+     "output_tokens": 295,
+     "model_latency_s": 2.957,
+     "stop_reason": "end_turn",
+     "calls": [],
+     "context": {
+      "system": 123,
+      "tool_definitions": 390,
+      "user": 45,
+      "model_calls": 633,
+      "dir_listing": 104,
+      "source_read": 590,
+      "script_output": 1886
+     }
+    }
+   ],
+   "audited_calls": 3,
+   "offcontext_tokens": 5820,
+   "offcontext_tool_results": 3,
+   "unloaded_tokens": 2623,
+   "unloaded_files": 11,
+   "loaded_files": [
+    "servers/factory/get_work_orders.py",
+    "servers/factory/late_work_orders.py"
+   ],
+   "stayed_out": "unread wrapper files, and every tool result the code processed (only its printed output entered the context)"
+  }
+ ]
+}

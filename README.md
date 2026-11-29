@@ -32,6 +32,8 @@ Live run on Claude Opus 5.5 (28 Nov 2026, after fixing the eval set): 45/45 for 
 
 The first live run scored 37/45, and none of its 8 failures had a wrong number. Three came from an ambiguous question ("open orders"), five from the grader or the question spec. I fixed the set and the grader, added tests, and ran it again. Both runs are kept in `report/`.
 
+Held-out run (29 Nov 2026): to check that 45/45 was not the result of tuning the set to the model, I wrote 10 new questions and committed them before any run on them (`tasks/specs_holdout.yaml`, commit c31e972). They are the same four tasks with new dates, machines and wording. Score: 28/30 for $1.70. Agent Skill got 10/10, agent-written code 10/10, MCP tools 8/10. Both misses are the open-orders count in h01 and h02. The model rebuilt the state on the as_of date, while the ground truth counts current status. The question wording allows both readings. The score stays as is, and a fix gets a new set.
+
 Limits: the data is synthetic (8 CNC machines, 86 days), two runs are not statistics, and the `run_python` subprocess is not a real sandbox.
 
 A step-by-step walkthrough of what enters the context, with exact numbers, is in [docs/HOW_CONTEXT_WORKS.md](docs/HOW_CONTEXT_WORKS.md) (Hebrew). The rest of this README is in Hebrew.
@@ -94,6 +96,24 @@ A step-by-step walkthrough of what enters the context, with exact numbers, is in
 מה זה אומר: ה-eval תפס בעיות בסט עצמו, לא רק במודל. הציון של הריצה הראשונה נשאר 37/45. לא שיניתי אותו בדיעבד.
 
 </details>
+
+## סט held-out: 10 שאלות חדשות (29.11.2026)
+
+45/45 הגיע אחרי שתיקנתי את הסט לפי התשובות של הריצה הראשונה. כדי לבדוק שהציון לא נבע מהתאמת הסט למודל, כתבתי 10 שאלות חדשות ונעלתי אותן ב-commit לפני כל ריצה עליהן (`tasks/specs_holdout.yaml`, commit c31e972). אותן ארבע משימות, עם תאריכים, מכונות וניסוח חדשים. הכלל נכתב בראש הקובץ: התוצאה מדווחת כמו שהיא, ותיקון הוא סט חדש, לא עריכה של הסט הזה.
+
+| | A. MCP tools | B. Agent Skill | C. Agent-written code |
+|---|---:|---:|---:|
+| עוברות את ה-grader | 8/10 | 10/10 | 10/10 |
+| סבבים, ממוצע | 2.9 | 3.3 | 6.5 |
+| context בקריאה הגדולה, ממוצע | 11,775 | 2,294 | 4,069 |
+| סכום input לשאלה, ממוצע | 26,531 | 5,693 | 15,902 |
+| עלות בפועל לשאלה | $0.092 | $0.024 | $0.054 |
+
+עלות כוללת: $1.70 (ההערכה מראש הייתה $4.10). התוצאות: `report/results-live-holdout.json`. סדר הגישות זהה לשתי הריצות הקודמות.
+
+שני הכישלונות (h01 ו-h02, שניהם ב-MCP) הם באותה בדיקה: מספר ההזמנות הפתוחות לפי קו. הדירוג, הדקות וההזמנות באיחור נכונים. ה-ground truth סופר "פתוחה" לפי הסטטוס הנוכחי (22 בקו A, 12 בקו B), בלי תלות ב-as_of. המודל שחזר את המצב בתאריך ה-as_of לפי תאריכי יצירה והשלמה, וב-h01 גם כתב בעצמו שהטבלה שומרת רק סטטוס נוכחי. הניסוח "as of ... how many open" מאפשר את שתי הקריאות, כך שזו עמימות בסט ולא רק טעות של המודל.
+
+עוד דבר שמצאתי: ב-h02 הבדיקה "line A open = 22" עברה במקרה. 22 הוא מספר ההזמנות בסטטוס "בייצור" בכל המפעל. זו בדיוק המגבלה של ה-grader שמתוארת למטה.
 
 ## תוצאות (offline, טוקנים נספרו ב-API)
 
@@ -161,13 +181,13 @@ $env:ANTHROPIC_API_KEY = "..."   # או ant auth login
 
 בלי `--i-accept-cost` הסקריפט מסרב. בלי credentials הוא מסרב. לפני ההרצה הוא עושה קריאות `count_tokens` חינמיות, מדפיס הערכת עלות, ועוצר אם היא מעל `--max-usd`. המודל: `claude-opus-5-5` עם adaptive thinking, בלי `budget_tokens`, בלי `temperature`, ובלי `tool_choice` מאולץ. הוא מטפל ב-`stop_reason` של `tool_use`, `end_turn`, `pause_turn`, `max_tokens` ו-`refusal` (כולל `stop_details`). התוצאות נשמרות ב-`report/results-live.json` ולא דורסות את ה-offline. המחירים בקובץ `config.py` עם תאריך.
 
-דרך קצרה: `run-live.ps1` טוען את המפתח מ-`.env` לחלון הנוכחי בלבד. בלי פרמטרים הוא רק מדפיס הערכת עלות ועוצר (חינם). עם `-Run -MaxUsd 7` הוא מריץ בתשלום. ה-log נשמר ב-`runs\live.log`.
+דרך קצרה: `run-live.ps1` טוען את המפתח מ-`.env` לחלון הנוכחי בלבד. בלי פרמטרים הוא רק מדפיס הערכת עלות ועוצר (חינם). עם `-Run -MaxUsd 7` הוא מריץ בתשלום. עם `-Set holdout` הוא מריץ את 10 שאלות ה-held-out. ה-log נשמר ב-`runs\live.log`. לא להריץ שני חלונות במקביל: הם כותבים לאותו log, והשני נכשל.
 
 ## מגבלות, בכנות
 
 - הנתונים סינתטיים: קובץ דוגמה של 8 מכונות ו-86 ימים. בנתונים אמיתיים הפער לטובת קוד ו-Skill יגדל, כי התוצאות גדולות יותר.
 - הטוקנים נספרו ב-API, אבל על מסלולי ייחוס ולא על מה שמודל באמת עושה. ב-MCP הספירה האמיתית גבוהה בכ-60% מההערכה הקודמת (len/3.5), כי התוצאות שלו מלאות בעברית.
-- מצב live רץ פעמיים (28.11.2026, $2.29 ו-$2.46). שתי ריצות הן לא סטטיסטיקה: התוצאה יכולה להשתנות בין ריצות. בין הריצות שיניתי גם את הסט, אז הן לא חזרה על אותה בדיקה.
+- מצב live רץ שלוש פעמים: פעמיים על 15 השאלות (28.11.2026, $2.29 ו-$2.46) ופעם אחת על סט ה-held-out (29.11.2026, $1.70). כל שאלה רצה פעם אחת בכל ריצה, וזו לא סטטיסטיקה: התוצאה יכולה להשתנות בין ריצות. בין שתי הריצות הראשונות שיניתי את הסט, אז הן לא חזרה על אותה בדיקה. סט ה-held-out בודק ניסוחים ופרמטרים חדשים, לא משימות חדשות.
 - ה-offline מריץ מסלולי ייחוס שכתבתי, לא את Claude. 15/15 מוכיח שהכלים, המסלולים וה-grader נכונים. הוא לא אומר כמה פעמים Claude עצמו יענה נכון.
 - ה-output לא כולל thinking. בהרצה אמיתית ה-output וה-latency יהיו גבוהים יותר.
 - ה-subprocess של `run_python` הוא לא sandbox. הוא חוסם רשת ומסנן משתני סביבה ב-best effort בלבד. בפרודקשן: anthropics/sandbox-runtime, container או E2B.
