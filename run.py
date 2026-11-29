@@ -10,6 +10,7 @@ context window at every model call, and grades the reference answers.
 Live (paid, real Claude calls; never runs without the flag and credentials):
 
     .venv\Scripts\python run.py --mode live --i-accept-cost [--max-usd 5]
+    .venv\Scripts\python run.py --set holdout ...     the 10 held-out questions instead of the 15
 
 Live mode first makes free count_tokens calls, prints an estimated cost, and
 stops if the estimate is above --max-usd. Results go to report/results-live.json
@@ -43,7 +44,7 @@ def select(args) -> tuple[list[Any], list[dict[str, Any]]]:
     unknown = [n for n in names if n not in APPROACHES]
     if unknown:
         sys.exit(f"unknown approach {unknown}; choose from {list(APPROACHES)}")
-    qs = load()
+    qs = load(args.set)
     if args.questions:
         want = set(args.questions.split(","))
         qs = [q for q in qs if q["id"] in want]
@@ -74,9 +75,9 @@ def offline(args) -> int:
     approaches, qs = select(args)
     print(f"Offline replay: {len(approaches)} approaches x {len(qs)} questions  [{tokens.label()}]")
     results = run_all(approaches, qs, OfflineDriver)
-    out = REPORT / (args.out or "results.json")
+    out = REPORT / (args.out or ("results.json" if args.set == "main" else f"results-{args.set}.json"))
     REPORT.mkdir(exist_ok=True)
-    out.write_text(json.dumps({"meta": meta("offline"), "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
+    out.write_text(json.dumps({"meta": {**meta("offline"), "set": args.set}, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
     passed = sum(r["passed"] for r in results)
     print(f"\n{passed}/{len(results)} reference answers pass the grader. Saved {out.relative_to(REPORT.parent)}")
     return 0 if passed == len(results) else 1
@@ -128,8 +129,8 @@ def live(args) -> int:
     tokens._state["mode"] = None  # count again with the API for the context breakdown
     results = run_all(approaches, qs, lambda: LiveDriver(client))
     REPORT.mkdir(exist_ok=True)
-    out = REPORT / (args.out or "results-live.json")
-    out.write_text(json.dumps({"meta": meta("live"), "results": results}, ensure_ascii=False, indent=1, default=str),
+    out = REPORT / (args.out or ("results-live.json" if args.set == "main" else f"results-live-{args.set}.json"))
+    out.write_text(json.dumps({"meta": {**meta("live"), "set": args.set}, "results": results}, ensure_ascii=False, indent=1, default=str),
                    encoding="utf-8")
     spent = sum(r["cost_usd"] for r in results)
     print(f"\n{sum(r['passed'] for r in results)}/{len(results)} answers pass. Spent ${spent:.2f}. Saved {out}")
@@ -140,8 +141,10 @@ def main(argv: list[str] | None = None) -> int:
     utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=["offline", "live"], default="offline")
+    ap.add_argument("--set", choices=["main", "holdout"], default="main",
+                    help="main = the 15 questions of runs 1 and 2; holdout = 10 new questions frozen before any run")
     ap.add_argument("--approach", default="all", help="all, or a comma list of mcp_tools,skill,code_exec")
-    ap.add_argument("--questions", default="", help="comma list of question ids, default all 15")
+    ap.add_argument("--questions", default="", help="comma list of question ids, default all in the set")
     ap.add_argument("--tokens", choices=["auto", "estimate"], default="auto",
                     help="offline: auto tries the free count_tokens endpoint, estimate never touches the network")
     ap.add_argument("--out", default="", help="file name under report/")

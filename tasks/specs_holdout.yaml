@@ -1,0 +1,76 @@
+# Held-out set: 10 questions written on 2026-11-29, after both live runs and before any run on them.
+# Same four tasks and the same definitions as tasks/specs.yaml, but new dates, machines and wording,
+# so a pass here is not the result of tuning the set to answers the model already gave.
+# Rule: this file, the grader and the ground truth are frozen before the first run on it.
+# Whatever the run scores is reported as is; a fix after the run gets a new set, not an edit here.
+# It does not test new task types: the four tasks are the same.
+- id: h01
+  task: top_downtime
+  lang: en
+  params: {date_from: "2026-07-15", date_to: "2026-08-14", as_of: "2026-09-01", top: 3}
+  text: >-
+    I run the plant review on Monday. For the window 2026-07-15 to 2026-08-14, rank the 3 machines with the
+    most unplanned downtime minutes. Then, as of 2026-09-01, how many open work orders (any status except
+    completed) and how many late ones sit on the lines those machines belong to?
+- id: h02
+  task: top_downtime
+  lang: he
+  params: {date_from: "2026-09-08", date_to: "2026-09-21", as_of: "2026-09-22", top: 3}
+  text: >-
+    תסתכל על השבועיים 2026-09-08 עד 2026-09-21. אילו 3 מכונות עמדו הכי הרבה דקות בהשבתה לא מתוכננת, לפי הסדר?
+    ובקווים שלהן, נכון ל-2026-09-22: כמה הזמנות פתוחות (כל הזמנה שלא הושלמה, בכל סטטוס) וכמה מהן באיחור?
+- id: h03
+  task: top_downtime
+  lang: en
+  params: {date_from: "2026-08-01", date_to: "2026-08-15", as_of: "2026-08-20", top: 3}
+  text: >-
+    First half of August (2026-08-01 to 2026-08-15): which three machines had the most unplanned downtime
+    minutes, in order? Also give open work orders (any status except completed) and late work orders as of
+    2026-08-20 for each of their lines.
+- id: h04
+  task: oee_day
+  lang: he
+  params: {machine: CNC-02, day: "2026-08-05"}
+  text: >-
+    איך עבדה CNC-02 ב-2026-08-05? תן OEE עם זמינות, ביצועים ואיכות, תגיד איזה רכיב הכי חלש ומה זה אומר על המכונה.
+- id: h05
+  task: oee_day
+  lang: en
+  params: {machine: CNC-04, day: "2026-09-03"}
+  text: >-
+    Was CNC-04 near world class on 2026-09-03? Give its OEE with availability, performance and quality,
+    and name the weakest of the three and what it means.
+- id: h06
+  task: oee_day
+  lang: he
+  params: {machine: CNC-08, day: "2026-09-10"}
+  text: >-
+    מנהל המשמרת אומר ש-CNC-08 לא עצרה בכלל ב-2026-09-10. מה היה ה-OEE שלה באותו יום, עם זמינות, ביצועים ואיכות,
+    ואיזה מהשלושה הכי חלש?
+- id: h07
+  task: oee_day
+  lang: en
+  params: {machine: CNC-06, day: "2026-07-22"}
+  text: >-
+    Break down the OEE of CNC-06 on 2026-07-22 into availability, performance and quality.
+    Which one is the weakest, and what does that factor measure?
+- id: h08
+  task: stock_risk
+  lang: he
+  params: {}
+  asks_below_rop: true
+  text: >-
+    אני צריך לדעת מה להזמין דחוף. כמה פריטים במלאי נמצאים בנקודת ההזמנה או מתחתיה, ואילו מהם ייגמרו לפני
+    שמשלוח מהספק יספיק להגיע? לכל אחד תן ימי כיסוי מול זמן אספקה.
+- id: h09
+  task: late_line
+  lang: he
+  params: {line: B, as_of: "2026-08-25"}
+  text: נכון ל-2026-08-25, כמה הזמנות עבודה בקו B כבר עברו את תאריך היעד ולא הושלמו, ואיזו מהן מאחרת הכי הרבה ובכמה ימים?
+- id: h10
+  task: late_line
+  lang: en
+  params: {line: A, as_of: "2026-09-20"}
+  text: >-
+    Line A status as of 2026-09-20: how many work orders are past their due date and not completed,
+    and which single order is the most overdue, by how many days?
